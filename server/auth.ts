@@ -70,13 +70,12 @@ export function isAuthenticated(req: Request, res: Response, next: NextFunction)
 
 export function registerAuthRoutes(app: Express) {
   const registerSchema = z.object({
-    username: z.string().min(3).max(30),
     email: z.string().email(),
     password: z.string().min(4),
   });
 
   const loginSchema = z.object({
-    username: z.string(),
+    email: z.string().email(),
     password: z.string(),
   });
 
@@ -87,12 +86,7 @@ export function registerAuthRoutes(app: Express) {
         return res.status(400).json({ message: "Invalid input", errors: parsed.error.errors });
       }
 
-      const { username, email, password } = parsed.data;
-
-      const existingUser = await db.select().from(users).where(eq(users.username, username)).limit(1);
-      if (existingUser.length > 0) {
-        return res.status(400).json({ message: "Username already taken" });
-      }
+      const { email, password } = parsed.data;
 
       const existingEmail = await db.select().from(users).where(eq(users.email, email)).limit(1);
       if (existingEmail.length > 0) {
@@ -101,7 +95,6 @@ export function registerAuthRoutes(app: Express) {
 
       const passwordHash = await hashPassword(password);
       const [newUser] = await db.insert(users).values({
-        username,
         email,
         passwordHash,
       } as any).returning();
@@ -110,7 +103,6 @@ export function registerAuthRoutes(app: Express) {
       
       res.status(201).json({
         id: newUser.id,
-        username: newUser.username,
         email: newUser.email,
       });
     } catch (error) {
@@ -126,27 +118,26 @@ export function registerAuthRoutes(app: Express) {
         return res.status(400).json({ message: "Invalid input" });
       }
 
-      const { username, password } = parsed.data;
+      const { email, password } = parsed.data;
 
-      const [user] = await db.select().from(users).where(eq(users.username, username)).limit(1);
+      const [user] = await db.select().from(users).where(eq(users.email, email)).limit(1);
       if (!user) {
-        return res.status(401).json({ message: "Invalid username or password" });
+        return res.status(401).json({ message: "Invalid email or password" });
       }
 
       if (!user.passwordHash) {
-        return res.status(401).json({ message: "Invalid username or password" });
+        return res.status(401).json({ message: "Invalid email or password" });
       }
 
       const isValid = await verifyPassword(password, user.passwordHash);
       if (!isValid) {
-        return res.status(401).json({ message: "Invalid username or password" });
+        return res.status(401).json({ message: "Invalid email or password" });
       }
 
       req.session.userId = user.id;
       
       res.json({
         id: user.id,
-        username: user.username,
         email: user.email,
       });
     } catch (error) {
@@ -179,7 +170,6 @@ export function registerAuthRoutes(app: Express) {
 
       res.json({
         id: user.id,
-        username: user.username,
         email: user.email,
       });
     } catch (error) {

@@ -3,7 +3,6 @@ import { apiRequest } from "@/lib/queryClient";
 
 interface User {
   id: string;
-  username: string;
   email: string;
 }
 
@@ -44,7 +43,7 @@ export function useAuth() {
   });
 
   const loginMutation = useMutation({
-    mutationFn: async (data: { username: string; password: string }) => {
+    mutationFn: async (data: { email: string; password: string }) => {
       const response = await apiRequest("POST", "/api/auth/login", data);
       return response.json();
     },
@@ -55,7 +54,7 @@ export function useAuth() {
   });
 
   const registerMutation = useMutation({
-    mutationFn: async (data: { username: string; email: string; password: string }) => {
+    mutationFn: async (data: { email: string; password: string }) => {
       const response = await apiRequest("POST", "/api/auth/register", data);
       return response.json();
     },

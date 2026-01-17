@@ -8,9 +8,6 @@ export function UserHeader() {
   const { user, logout, isLoggingOut } = useAuth();
 
   const getInitials = () => {
-    if (user?.username) {
-      return user.username.slice(0, 2).toUpperCase();
-    }
     if (user?.email) {
       return user.email[0].toUpperCase();
     }
@@ -18,9 +15,6 @@ export function UserHeader() {
   };
 
   const getDisplayName = () => {
-    if (user?.username) {
-      return user.username;
-    }
     if (user?.email) {
       return user.email.split("@")[0];
     }
