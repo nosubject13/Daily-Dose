@@ -144,7 +144,7 @@ export default function DailyInventoryPage() {
                           onOpenChange={(open) => setOpenSections(prev => ({ ...prev, [q.id]: open }))}
                         >
                           <CollapsibleTrigger asChild>
-                            <Button variant="link" size="sm" className="p-0 h-auto text-xs text-muted-foreground">
+                            <Button variant="ghost" size="sm" className="p-0 h-auto text-xs text-muted-foreground">
                               {openSections[q.id] ? "Hide reflection" : "Add reflection/details..."}
                             </Button>
                           </CollapsibleTrigger>

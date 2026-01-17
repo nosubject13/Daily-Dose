@@ -82,7 +82,12 @@ export default function Dashboard() {
               {todayLoading ? (
                 <Skeleton className="h-96 w-full" />
               ) : (
-                <DailyCheckinForm existingEntry={todayEntry} />
+                <div className="text-center p-8 bg-card rounded-lg border border-dashed">
+                  <p className="text-muted-foreground mb-4">Ready for your daily inventory?</p>
+                  <Link href="/inventory">
+                    <Button>Start Daily Inventory</Button>
+                  </Link>
+                </div>
               )}
             </TabsContent>
 
