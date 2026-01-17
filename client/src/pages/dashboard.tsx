@@ -55,15 +55,6 @@ export default function Dashboard() {
             />
           )}
 
-          <div className="flex justify-center">
-            <Link href="/inventory">
-              <Button size="lg" className="w-full sm:w-auto gap-2" data-testid="button-daily-inventory">
-                <ListTodo className="w-5 h-5" />
-                Daily Inventory
-              </Button>
-            </Link>
-          </div>
-
           {showSobrietySetup && <SobrietyDateSetup />}
 
           <Tabs defaultValue="today" className="w-full">
