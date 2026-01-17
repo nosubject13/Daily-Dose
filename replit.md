@@ -30,7 +30,7 @@ Preferred communication style: Simple, everyday language.
 - **Key Tables**:
   - `users` and `sessions`: Required for Replit Auth
   - `user_profiles`: Stores sobriety date and streak information
-  - `daily_entries`: Stores daily check-in responses with boolean questions and notes
+  - `daily_entries`: Stores daily check-in responses with boolean questions, elaboration text for morally wrong answers, and notes
 
 ### Authentication Flow
 - Uses Replit's OIDC provider for authentication
@@ -60,3 +60,14 @@ Preferred communication style: Simple, everyday language.
 - **Forms**: React Hook Form with Zod validation (via drizzle-zod)
 - **Date Handling**: date-fns for date calculations
 - **Session Store**: connect-pg-simple for PostgreSQL session storage
+
+### External Data Sources
+- **Just for Today Meditation**: Daily content fetched from https://www.jftna.org/jft/ (cached daily on server)
+
+## Recent Changes
+
+### January 2026
+- Added "Just for Today" meditation section that displays daily content from jftna.org
+- Added conditional elaboration text boxes: when a question is answered "morally wrong", a text field appears asking for elaboration
+  - Questions where YES = wrong: wasResentful, wasDishonest, owesApology, actedFromFear, keptSomethingSecret
+  - Questions where NO = wrong: promptlyAdmittedWrong, thoughtOfOthers, wasKindAndLoving, reachedOutToRecovery, connectedWithHigherPower
