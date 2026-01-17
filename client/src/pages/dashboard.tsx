@@ -9,7 +9,9 @@ import { SobrietyDateSetup } from "@/components/sobriety-date-setup";
 import { EntryHistory } from "@/components/entry-history";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { ClipboardCheck, History } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { ClipboardCheck, History, ListTodo } from "lucide-react";
+import { Link } from "wouter";
 import type { UserProfile, DailyEntry } from "@shared/schema";
 
 export default function Dashboard() {
@@ -52,6 +54,15 @@ export default function Dashboard() {
               longestStreak={profile?.longestStreak || 0}
             />
           )}
+
+          <div className="flex justify-center">
+            <Link href="/inventory">
+              <Button size="lg" className="w-full sm:w-auto gap-2" data-testid="button-daily-inventory">
+                <ListTodo className="w-5 h-5" />
+                Daily Inventory
+              </Button>
+            </Link>
+          </div>
 
           {showSobrietySetup && <SobrietyDateSetup />}
 

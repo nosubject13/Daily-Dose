@@ -8,6 +8,7 @@ import { useAuth } from "@/hooks/use-auth";
 import NotFound from "@/pages/not-found";
 import Landing from "@/pages/landing";
 import Dashboard from "@/pages/dashboard";
+import DailyInventory from "@/pages/daily-inventory";
 import Login from "@/pages/login";
 import Register from "@/pages/register";
 import ForgotPassword from "@/pages/forgot-password";
@@ -36,6 +37,9 @@ function Router() {
     <Switch>
       <Route path="/">
         {user ? <Dashboard /> : <Landing />}
+      </Route>
+      <Route path="/inventory">
+        {user ? <DailyInventory /> : <Login />}
       </Route>
       <Route path="/login">
         {user ? <Dashboard /> : <Login />}
