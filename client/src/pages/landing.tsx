@@ -1,3 +1,4 @@
+import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -17,9 +18,9 @@ export default function Landing() {
             </div>
             <div className="flex items-center gap-2">
               <ThemeToggle />
-              <Button asChild data-testid="button-login-nav">
-                <a href="/api/login">Sign In</a>
-              </Button>
+              <Link href="/login">
+                <Button data-testid="button-login-nav">Sign In</Button>
+              </Link>
             </div>
           </div>
         </div>
@@ -40,9 +41,9 @@ export default function Landing() {
               </div>
               
               <div className="flex flex-col sm:flex-row gap-4">
-                <Button size="lg" asChild data-testid="button-get-started">
-                  <a href="/api/login">Get Started</a>
-                </Button>
+                <Link href="/register">
+                  <Button size="lg" data-testid="button-get-started">Get Started</Button>
+                </Link>
                 <Button size="lg" variant="outline" asChild data-testid="button-learn-more">
                   <a href="#features">Learn More</a>
                 </Button>

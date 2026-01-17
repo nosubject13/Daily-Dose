@@ -1,15 +1,15 @@
 import { useAuth } from "@/hooks/use-auth";
 import { Button } from "@/components/ui/button";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { Sparkles, LogOut } from "lucide-react";
+import { Sparkles, LogOut, Loader2 } from "lucide-react";
 
 export function UserHeader() {
-  const { user } = useAuth();
+  const { user, logout, isLoggingOut } = useAuth();
 
   const getInitials = () => {
-    if (user?.firstName && user?.lastName) {
-      return `${user.firstName[0]}${user.lastName[0]}`.toUpperCase();
+    if (user?.username) {
+      return user.username.slice(0, 2).toUpperCase();
     }
     if (user?.email) {
       return user.email[0].toUpperCase();
@@ -18,8 +18,8 @@ export function UserHeader() {
   };
 
   const getDisplayName = () => {
-    if (user?.firstName) {
-      return user.firstName;
+    if (user?.username) {
+      return user.username;
     }
     if (user?.email) {
       return user.email.split("@")[0];
@@ -50,7 +50,6 @@ export function UserHeader() {
               </div>
               
               <Avatar className="w-8 h-8">
-                <AvatarImage src={user?.profileImageUrl || undefined} alt={getDisplayName()} />
                 <AvatarFallback className="text-xs bg-primary/10">
                   {getInitials()}
                 </AvatarFallback>
@@ -59,12 +58,16 @@ export function UserHeader() {
               <Button
                 variant="ghost"
                 size="icon"
-                asChild
+                onClick={() => logout()}
+                disabled={isLoggingOut}
                 data-testid="button-logout"
+                title="Sign out"
               >
-                <a href="/api/logout" title="Sign out">
+                {isLoggingOut ? (
+                  <Loader2 className="w-4 h-4 animate-spin" />
+                ) : (
                   <LogOut className="w-4 h-4" />
-                </a>
+                )}
               </Button>
             </div>
           </div>

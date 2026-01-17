@@ -8,6 +8,10 @@ import { useAuth } from "@/hooks/use-auth";
 import NotFound from "@/pages/not-found";
 import Landing from "@/pages/landing";
 import Dashboard from "@/pages/dashboard";
+import Login from "@/pages/login";
+import Register from "@/pages/register";
+import ForgotPassword from "@/pages/forgot-password";
+import ResetPassword from "@/pages/reset-password";
 import { Loader2 } from "lucide-react";
 
 function LoadingScreen() {
@@ -32,6 +36,18 @@ function Router() {
     <Switch>
       <Route path="/">
         {user ? <Dashboard /> : <Landing />}
+      </Route>
+      <Route path="/login">
+        {user ? <Dashboard /> : <Login />}
+      </Route>
+      <Route path="/register">
+        {user ? <Dashboard /> : <Register />}
+      </Route>
+      <Route path="/forgot-password">
+        {user ? <Dashboard /> : <ForgotPassword />}
+      </Route>
+      <Route path="/reset-password">
+        <ResetPassword />
       </Route>
       <Route component={NotFound} />
     </Switch>
