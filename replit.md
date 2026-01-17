@@ -21,25 +21,26 @@ Preferred communication style: Simple, everyday language.
 ### Backend Architecture
 - **Framework**: Express.js running on Node.js with TypeScript
 - **API Pattern**: RESTful JSON API with endpoints prefixed with `/api`
-- **Authentication**: Custom username/password authentication with crypto.scrypt password hashing
+- **Authentication**: Custom email/password authentication with crypto.scrypt password hashing
 - **Session Management**: Express sessions stored in PostgreSQL via connect-pg-simple (sameSite: lax, httpOnly: true)
 
 ### Data Storage
 - **Database**: PostgreSQL with Drizzle ORM
 - **Schema Location**: `shared/schema.ts` contains all table definitions
 - **Key Tables**:
-  - `users`: Stores username, email, and password hash
+  - `users`: Stores email and password hash (email used as login identifier)
   - `sessions`: Session storage for authenticated users
   - `password_reset_tokens`: Stores reset tokens with 1-hour expiration
   - `user_profiles`: Stores sobriety date and streak information
   - `daily_entries`: Stores daily check-in responses with boolean questions, elaboration text for morally wrong answers, and notes
 
 ### Authentication Flow
-- Custom username/password authentication (minimum 4 character password)
+- Custom email/password authentication (minimum 4 character password)
 - Password hashing with crypto.scrypt and random salt
 - Session-based auth with secure cookies (30-day expiration)
 - Protected routes check authentication via `isAuthenticated` middleware (uses req.session.userId)
 - Password reset flow using Resend email service with 1-hour token expiration
+- Display name derived from email prefix (part before @)
 
 ### Build System
 - Development: Vite dev server with HMR, proxied through Express
@@ -54,9 +55,10 @@ Preferred communication style: Simple, everyday language.
 - Drizzle Kit for schema migrations
 
 ### Authentication
-- Custom username/password authentication
+- Custom email/password authentication (no separate username field)
 - Requires `SESSION_SECRET` environment variable (enforced in production)
 - Password reset emails via Resend integration
+- Password visibility toggles on login/register forms
 
 ### Third-Party Libraries
 - **UI**: Radix UI primitives, Lucide icons, class-variance-authority

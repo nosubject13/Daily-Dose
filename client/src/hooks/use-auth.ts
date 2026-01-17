@@ -49,7 +49,9 @@ export function useAuth() {
     },
     onSuccess: (user) => {
       queryClient.setQueryData(["/api/auth/user"], user);
-      queryClient.invalidateQueries();
+      // Invalidate user-specific data queries (profile, entries) but NOT the auth query we just set
+      queryClient.invalidateQueries({ queryKey: ["/api/profile"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/entries"] });
     },
   });
 
@@ -60,7 +62,9 @@ export function useAuth() {
     },
     onSuccess: (user) => {
       queryClient.setQueryData(["/api/auth/user"], user);
-      queryClient.invalidateQueries();
+      // Invalidate user-specific data queries (profile, entries) but NOT the auth query we just set
+      queryClient.invalidateQueries({ queryKey: ["/api/profile"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/entries"] });
     },
   });
 
