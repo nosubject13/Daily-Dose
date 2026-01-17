@@ -5,6 +5,81 @@ import { setupAuth, isAuthenticated, registerAuthRoutes } from "./replit_integra
 import { insertDailyEntrySchema } from "@shared/schema";
 import { z } from "zod";
 
+const jftCache: { date: string; content: JFTContent | null } = { date: "", content: null };
+
+interface JFTContent {
+  date: string;
+  title: string;
+  page: string;
+  quote: string;
+  source: string;
+  reading: string;
+  justForToday: string;
+}
+
+async function fetchJFT(): Promise<JFTContent | null> {
+  const today = new Date().toISOString().split('T')[0];
+  
+  if (jftCache.date === today && jftCache.content) {
+    return jftCache.content;
+  }
+  
+  try {
+    const response = await fetch('https://www.jftna.org/jft/');
+    const html = await response.text();
+    
+    const dateMatch = html.match(/<h2>([^<]+)<\/h2>/);
+    const titleMatch = html.match(/<h1>([^<]+)<\/h1>/);
+    const pageMatch = html.match(/>Page\s+(\d+)</);
+    const quoteMatch = html.match(/"<i>([^<]+)<\/i>"/);
+    const sourceMatch = html.match(/Basic Text,\s*p\.\s*(\d+)/);
+    
+    const readingStartIndex = html.indexOf('Basic Text, p.');
+    const readingEndIndex = html.indexOf('<b>Just for Today:');
+    let reading = "";
+    if (readingStartIndex !== -1 && readingEndIndex !== -1) {
+      const readingSection = html.substring(readingStartIndex, readingEndIndex);
+      const tdMatch = readingSection.match(/<td[^>]*>([^<]+(?:<[^>]+>[^<]*)*)<\/td>/s);
+      if (tdMatch) {
+        reading = tdMatch[1];
+      } else {
+        const afterSource = html.indexOf('<br><br>', readingStartIndex);
+        if (afterSource !== -1) {
+          reading = html.substring(afterSource + 8, readingEndIndex);
+        }
+      }
+    }
+    
+    const jftMatch = html.match(/<b>Just for Today:\s*<\/b>([^<]+)/);
+    
+    reading = reading
+      .replace(/<br\s*\/?><br\s*\/?>/gi, '\n\n')
+      .replace(/<br\s*\/?>/gi, ' ')
+      .replace(/<\/?i>/gi, '')
+      .replace(/<[^>]+>/g, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+    
+    const content: JFTContent = {
+      date: dateMatch?.[1]?.trim() || "",
+      title: titleMatch?.[1]?.trim() || "",
+      page: pageMatch?.[1] || "",
+      quote: quoteMatch?.[1]?.replace(/\.\.\./g, '...').replace(/\s+/g, ' ').trim() || "",
+      source: sourceMatch ? `Basic Text, p. ${sourceMatch[1]}` : "",
+      reading: reading,
+      justForToday: jftMatch?.[1]?.trim() || "",
+    };
+    
+    jftCache.date = today;
+    jftCache.content = content;
+    
+    return content;
+  } catch (error) {
+    console.error("Error fetching JFT:", error);
+    return null;
+  }
+}
+
 function calculateStreak(entries: Array<{ entryDate: string | Date }>, today: string): { currentStreak: number; isStreakActive: boolean } {
   if (!entries.length) return { currentStreak: 0, isStreakActive: false };
   
@@ -66,6 +141,19 @@ export async function registerRoutes(
 ): Promise<Server> {
   await setupAuth(app);
   registerAuthRoutes(app);
+
+  app.get("/api/jft", async (req, res) => {
+    try {
+      const content = await fetchJFT();
+      if (!content) {
+        return res.status(503).json({ message: "Unable to fetch daily meditation" });
+      }
+      res.json(content);
+    } catch (error) {
+      console.error("Error in /api/jft:", error);
+      res.status(500).json({ message: "Failed to fetch daily meditation" });
+    }
+  });
 
   app.get("/api/profile", isAuthenticated, async (req: any, res) => {
     try {
@@ -148,6 +236,16 @@ export async function registerRoutes(
     wasKindAndLoving: z.boolean(),
     reachedOutToRecovery: z.boolean(),
     connectedWithHigherPower: z.boolean(),
+    wasResentfulElaboration: z.string().nullable().optional(),
+    wasDishonestElaboration: z.string().nullable().optional(),
+    promptlyAdmittedWrongElaboration: z.string().nullable().optional(),
+    owesApologyElaboration: z.string().nullable().optional(),
+    actedFromFearElaboration: z.string().nullable().optional(),
+    keptSomethingSecretElaboration: z.string().nullable().optional(),
+    thoughtOfOthersElaboration: z.string().nullable().optional(),
+    wasKindAndLovingElaboration: z.string().nullable().optional(),
+    reachedOutToRecoveryElaboration: z.string().nullable().optional(),
+    connectedWithHigherPowerElaboration: z.string().nullable().optional(),
     notes: z.string().nullable().optional(),
   });
 
@@ -163,6 +261,16 @@ export async function registerRoutes(
     wasKindAndLoving: z.boolean().optional(),
     reachedOutToRecovery: z.boolean().optional(),
     connectedWithHigherPower: z.boolean().optional(),
+    wasResentfulElaboration: z.string().nullable().optional(),
+    wasDishonestElaboration: z.string().nullable().optional(),
+    promptlyAdmittedWrongElaboration: z.string().nullable().optional(),
+    owesApologyElaboration: z.string().nullable().optional(),
+    actedFromFearElaboration: z.string().nullable().optional(),
+    keptSomethingSecretElaboration: z.string().nullable().optional(),
+    thoughtOfOthersElaboration: z.string().nullable().optional(),
+    wasKindAndLovingElaboration: z.string().nullable().optional(),
+    reachedOutToRecoveryElaboration: z.string().nullable().optional(),
+    connectedWithHigherPowerElaboration: z.string().nullable().optional(),
     notes: z.string().nullable().optional(),
   });
 

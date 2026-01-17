@@ -16,6 +16,7 @@ interface DailyCheckinFormProps {
 }
 
 type AnswersState = Record<QuestionId, boolean | null>;
+type ElaborationsState = Record<string, string>;
 
 const initialAnswers: AnswersState = {
   wasResentful: null,
@@ -29,6 +30,15 @@ const initialAnswers: AnswersState = {
   reachedOutToRecovery: null,
   connectedWithHigherPower: null,
 };
+
+const getElaborationKey = (questionId: string) => `${questionId}Elaboration`;
+
+function isWrongAnswer(questionId: QuestionId, answer: boolean | null): boolean {
+  if (answer === null) return false;
+  const question = TENTH_STEP_QUESTIONS.find(q => q.id === questionId);
+  if (!question) return false;
+  return question.yesIsNegative ? answer : !answer;
+}
 
 export function DailyCheckinForm({ existingEntry }: DailyCheckinFormProps) {
   const { toast } = useToast();
@@ -51,15 +61,34 @@ export function DailyCheckinForm({ existingEntry }: DailyCheckinFormProps) {
     }
     return initialAnswers;
   });
+
+  const [elaborations, setElaborations] = useState<ElaborationsState>(() => {
+    if (existingEntry) {
+      return {
+        wasResentfulElaboration: existingEntry.wasResentfulElaboration || "",
+        wasDishonestElaboration: existingEntry.wasDishonestElaboration || "",
+        promptlyAdmittedWrongElaboration: existingEntry.promptlyAdmittedWrongElaboration || "",
+        owesApologyElaboration: existingEntry.owesApologyElaboration || "",
+        actedFromFearElaboration: existingEntry.actedFromFearElaboration || "",
+        keptSomethingSecretElaboration: existingEntry.keptSomethingSecretElaboration || "",
+        thoughtOfOthersElaboration: existingEntry.thoughtOfOthersElaboration || "",
+        wasKindAndLovingElaboration: existingEntry.wasKindAndLovingElaboration || "",
+        reachedOutToRecoveryElaboration: existingEntry.reachedOutToRecoveryElaboration || "",
+        connectedWithHigherPowerElaboration: existingEntry.connectedWithHigherPowerElaboration || "",
+      };
+    }
+    return {};
+  });
   
   const [notes, setNotes] = useState(existingEntry?.notes || "");
 
   const mutation = useMutation({
-    mutationFn: async (data: { answers: AnswersState; notes: string }) => {
+    mutationFn: async (data: { answers: AnswersState; elaborations: ElaborationsState; notes: string }) => {
       const today = new Date().toISOString().split('T')[0];
       return apiRequest(existingEntry ? "PATCH" : "POST", "/api/entries", {
         entryDate: today,
         ...data.answers,
+        ...data.elaborations,
         notes: data.notes,
       });
     },
@@ -83,6 +112,15 @@ export function DailyCheckinForm({ existingEntry }: DailyCheckinFormProps) {
 
   const handleAnswerChange = (questionId: QuestionId, value: boolean) => {
     setAnswers(prev => ({ ...prev, [questionId]: value }));
+    if (!isWrongAnswer(questionId, value)) {
+      const elaborationKey = getElaborationKey(questionId);
+      setElaborations(prev => ({ ...prev, [elaborationKey]: "" }));
+    }
+  };
+
+  const handleElaborationChange = (questionId: string, value: string) => {
+    const elaborationKey = getElaborationKey(questionId);
+    setElaborations(prev => ({ ...prev, [elaborationKey]: value }));
   };
 
   const allAnswered = Object.values(answers).every(a => a !== null);
@@ -97,7 +135,7 @@ export function DailyCheckinForm({ existingEntry }: DailyCheckinFormProps) {
       });
       return;
     }
-    mutation.mutate({ answers, notes });
+    mutation.mutate({ answers, elaborations, notes });
   };
 
   if (existingEntry && !mutation.isSuccess) {
@@ -149,46 +187,63 @@ export function DailyCheckinForm({ existingEntry }: DailyCheckinFormProps) {
       <CardContent>
         <form onSubmit={handleSubmit} className="space-y-6">
           <div className="space-y-4">
-            {TENTH_STEP_QUESTIONS.map((q) => (
-              <div key={q.id} className="p-4 rounded-lg bg-muted/30 space-y-3">
-                <div className="flex items-start gap-3">
-                  <span className="flex-shrink-0 w-6 h-6 rounded-full bg-primary/10 text-primary text-sm font-medium flex items-center justify-center">
-                    {q.number}
-                  </span>
-                  <Label className="text-sm leading-relaxed cursor-pointer flex-1">
-                    {q.question}
-                  </Label>
+            {TENTH_STEP_QUESTIONS.map((q) => {
+              const showElaboration = isWrongAnswer(q.id, answers[q.id]);
+              const elaborationKey = getElaborationKey(q.id);
+              
+              return (
+                <div key={q.id} className="p-4 rounded-lg bg-muted/30 space-y-3">
+                  <div className="flex items-start gap-3">
+                    <span className="flex-shrink-0 w-6 h-6 rounded-full bg-primary/10 text-primary text-sm font-medium flex items-center justify-center">
+                      {q.number}
+                    </span>
+                    <Label className="text-sm leading-relaxed cursor-pointer flex-1">
+                      {q.question}
+                    </Label>
+                  </div>
+                  <RadioGroup
+                    value={answers[q.id] === null ? "" : answers[q.id] ? "yes" : "no"}
+                    onValueChange={(val) => handleAnswerChange(q.id, val === "yes")}
+                    className="flex gap-4 pl-9"
+                  >
+                    <div className="flex items-center gap-2">
+                      <RadioGroupItem
+                        value="yes"
+                        id={`${q.id}-yes`}
+                        data-testid={`radio-${q.id}-yes`}
+                      />
+                      <Label htmlFor={`${q.id}-yes`} className="text-sm cursor-pointer flex items-center gap-1">
+                        <Check className="w-4 h-4 text-accent" />
+                        Yes
+                      </Label>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <RadioGroupItem
+                        value="no"
+                        id={`${q.id}-no`}
+                        data-testid={`radio-${q.id}-no`}
+                      />
+                      <Label htmlFor={`${q.id}-no`} className="text-sm cursor-pointer flex items-center gap-1">
+                        <X className="w-4 h-4 text-destructive" />
+                        No
+                      </Label>
+                    </div>
+                  </RadioGroup>
+                  
+                  {showElaboration && (
+                    <div className="pl-9 pt-2">
+                      <Textarea
+                        placeholder="Please elaborate..."
+                        value={elaborations[elaborationKey] || ""}
+                        onChange={(e) => handleElaborationChange(q.id, e.target.value)}
+                        className="min-h-[80px] resize-none bg-background"
+                        data-testid={`textarea-elaboration-${q.id}`}
+                      />
+                    </div>
+                  )}
                 </div>
-                <RadioGroup
-                  value={answers[q.id] === null ? "" : answers[q.id] ? "yes" : "no"}
-                  onValueChange={(val) => handleAnswerChange(q.id, val === "yes")}
-                  className="flex gap-4 pl-9"
-                >
-                  <div className="flex items-center gap-2">
-                    <RadioGroupItem
-                      value="yes"
-                      id={`${q.id}-yes`}
-                      data-testid={`radio-${q.id}-yes`}
-                    />
-                    <Label htmlFor={`${q.id}-yes`} className="text-sm cursor-pointer flex items-center gap-1">
-                      <Check className="w-4 h-4 text-accent" />
-                      Yes
-                    </Label>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <RadioGroupItem
-                      value="no"
-                      id={`${q.id}-no`}
-                      data-testid={`radio-${q.id}-no`}
-                    />
-                    <Label htmlFor={`${q.id}-no`} className="text-sm cursor-pointer flex items-center gap-1">
-                      <X className="w-4 h-4 text-destructive" />
-                      No
-                    </Label>
-                  </div>
-                </RadioGroup>
-              </div>
-            ))}
+              );
+            })}
           </div>
 
           <div className="space-y-2">

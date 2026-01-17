@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useAuth } from "@/hooks/use-auth";
 import { UserHeader } from "@/components/user-header";
 import { CleanTimeDisplay } from "@/components/clean-time-display";
+import { JustForToday } from "@/components/just-for-today";
 import { StreakDisplay } from "@/components/streak-display";
 import { DailyCheckinForm } from "@/components/daily-checkin-form";
 import { SobrietyDateSetup } from "@/components/sobriety-date-setup";
@@ -37,6 +38,8 @@ export default function Dashboard() {
           ) : profile?.sobrietyDate ? (
             <CleanTimeDisplay sobrietyDate={profile.sobrietyDate} />
           ) : null}
+
+          <JustForToday />
 
           {profileLoading ? (
             <div className="grid grid-cols-2 gap-4">
