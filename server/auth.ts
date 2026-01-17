@@ -36,6 +36,11 @@ function generateToken(): string {
 export function setupAuth(app: Express) {
   const pool = new Pool({ connectionString: process.env.DATABASE_URL });
   
+  const sessionSecret = process.env.SESSION_SECRET;
+  if (!sessionSecret && process.env.NODE_ENV === "production") {
+    throw new Error("SESSION_SECRET is required in production");
+  }
+  
   app.use(
     session({
       store: new PgSession({ 
@@ -43,12 +48,13 @@ export function setupAuth(app: Express) {
         tableName: "sessions",
         createTableIfMissing: false,
       }),
-      secret: process.env.SESSION_SECRET || "development-secret",
+      secret: sessionSecret || "development-secret-change-in-prod",
       resave: false,
       saveUninitialized: false,
       cookie: {
         secure: process.env.NODE_ENV === "production",
         httpOnly: true,
+        sameSite: "lax",
         maxAge: 30 * 24 * 60 * 60 * 1000, // 30 days
       },
     })
@@ -124,6 +130,10 @@ export function registerAuthRoutes(app: Express) {
 
       const [user] = await db.select().from(users).where(eq(users.username, username)).limit(1);
       if (!user) {
+        return res.status(401).json({ message: "Invalid username or password" });
+      }
+
+      if (!user.passwordHash) {
         return res.status(401).json({ message: "Invalid username or password" });
       }
 

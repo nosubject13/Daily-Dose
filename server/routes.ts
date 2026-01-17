@@ -39,7 +39,7 @@ async function fetchJFT(): Promise<JFTContent | null> {
     let reading = "";
     if (readingStartIndex !== -1 && readingEndIndex !== -1) {
       const readingSection = html.substring(readingStartIndex, readingEndIndex);
-      const tdMatch = readingSection.match(/<td[^>]*>([^<]+(?:<[^>]+>[^<]*)*)<\/td>/s);
+      const tdMatch = readingSection.match(/<td[^>]*>([\s\S]*?)<\/td>/);
       if (tdMatch) {
         reading = tdMatch[1];
       } else {
@@ -123,8 +123,8 @@ async function updateStreakForUser(userId: string) {
   const profile = await storage.getProfile(userId);
   if (profile) {
     const longestStreak = Math.max(profile.longestStreak || 0, currentStreak);
-    const lastEntryDate = entries.length > 0 ? 
-      (typeof entries[0].entryDate === 'string' ? entries[0].entryDate : entries[0].entryDate.toISOString().split('T')[0]) 
+    const lastEntryDate = entries.length > 0 && entries[0].entryDate ? 
+      (typeof entries[0].entryDate === 'string' ? entries[0].entryDate : (entries[0].entryDate as Date).toISOString().split('T')[0]) 
       : null;
     
     await storage.updateProfile(userId, {
@@ -157,7 +157,7 @@ export async function registerRoutes(
 
   app.get("/api/profile", isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.session.userId;
       let profile = await storage.getProfile(userId);
       
       if (!profile) {
@@ -173,7 +173,7 @@ export async function registerRoutes(
 
   app.patch("/api/profile", isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.session.userId;
       const { sobrietyDate } = req.body;
       
       if (sobrietyDate) {
@@ -202,7 +202,7 @@ export async function registerRoutes(
 
   app.get("/api/entries/today", isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.session.userId;
       const today = new Date().toISOString().split('T')[0];
       
       const entry = await storage.getEntry(userId, today);
@@ -215,7 +215,7 @@ export async function registerRoutes(
 
   app.get("/api/entries", isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.session.userId;
       const entries = await storage.getEntries(userId);
       res.json(entries);
     } catch (error) {
@@ -276,7 +276,7 @@ export async function registerRoutes(
 
   app.post("/api/entries", isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.session.userId;
       const parsed = createEntrySchema.safeParse(req.body);
       
       if (!parsed.success) {
@@ -307,7 +307,7 @@ export async function registerRoutes(
 
   app.patch("/api/entries", isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.session.userId;
       const parsed = updateEntrySchema.safeParse(req.body);
       
       if (!parsed.success) {
