@@ -101,7 +101,7 @@ export default function Dashboard() {
                     </div>
                   )}
                   <Link href="/inventory">
-                    <Button>Start Daily Inventory</Button>
+                    <Button>Daily Inventory</Button>
                   </Link>
                 </div>
               )}
