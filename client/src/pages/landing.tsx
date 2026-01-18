@@ -2,7 +2,7 @@ import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { Heart, Calendar, TrendingUp, Shield, Sparkles, Users } from "lucide-react";
+import { Heart, Calendar, TrendingUp, Shield, Sparkles, Users, BookOpen } from "lucide-react";
 
 export default function Landing() {
   return (
@@ -18,6 +18,12 @@ export default function Landing() {
             </div>
             <div className="flex items-center gap-2">
               <ThemeToggle />
+              <Link href="/jft">
+                <Button variant="ghost" className="gap-2" data-testid="button-jft-nav">
+                  <BookOpen className="w-4 h-4" />
+                  Just For Today
+                </Button>
+              </Link>
               <Link href="/login">
                 <Button data-testid="button-login-nav">Sign In</Button>
               </Link>
