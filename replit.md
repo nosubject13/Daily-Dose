@@ -67,7 +67,7 @@ Preferred communication style: Simple, everyday language.
 - **Session Store**: connect-pg-simple for PostgreSQL session storage
 
 ### External Data Sources
-- **Just for Today Meditation**: Daily content fetched from https://www.jftna.org/jft/ (cached daily on server)
+- **Just for Today Meditation**: Daily content fetched from https://www.jftna.org/jft/ (cached daily on server). The scraper is configured to extract the full text of the reading, including the header, quote, source, main reading body, and "Just for Today" closing statement.
 
 ## Recent Changes
 
