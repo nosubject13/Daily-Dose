@@ -86,23 +86,61 @@ export default function Dashboard() {
               {todayLoading ? (
                 <Skeleton className="h-96 w-full" />
               ) : (
-                <div className="text-center p-8 bg-card rounded-lg border border-dashed space-y-4">
-                  {!profileLoading && profile && (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="text-center p-8 bg-card rounded-lg border border-dashed space-y-4">
+                    {!profileLoading && profile && (
+                      <div className="flex justify-center gap-4 mb-2">
+                        <div className="flex flex-col items-center">
+                          <span className="text-2xl font-bold text-primary">{profile.currentStreak}</span>
+                          <span className="text-xs text-muted-foreground uppercase tracking-wider">Current Streak</span>
+                        </div>
+                        <div className="border-r border-primary/10" />
+                        <div className="flex flex-col items-center">
+                          <span className="text-2xl font-bold text-primary">{profile.longestStreak}</span>
+                          <span className="text-xs text-muted-foreground uppercase tracking-wider">Best Streak</span>
+                        </div>
+                      </div>
+                    )}
+                    <Link href="/inventory">
+                      <Button className="w-full">10th Step Inventory</Button>
+                    </Link>
+                  </div>
+
+                  <div className="text-center p-8 bg-card rounded-lg border border-dashed space-y-4">
                     <div className="flex justify-center gap-4 mb-2">
                       <div className="flex flex-col items-center">
-                        <span className="text-2xl font-bold text-primary">{profile.currentStreak}</span>
+                        <span className="text-2xl font-bold text-primary">{profile?.currentStreak || 0}</span>
                         <span className="text-xs text-muted-foreground uppercase tracking-wider">Current Streak</span>
                       </div>
-                      <div className="border-r border-primary/10" />
+                    </div>
+                    <Link href="/gratitude">
+                      <Button variant="outline" className="w-full">Gratitude List</Button>
+                    </Link>
+                  </div>
+
+                  <div className="text-center p-8 bg-card rounded-lg border border-dashed space-y-4">
+                    <div className="flex justify-center gap-4 mb-2">
                       <div className="flex flex-col items-center">
-                        <span className="text-2xl font-bold text-primary">{profile.longestStreak}</span>
-                        <span className="text-xs text-muted-foreground uppercase tracking-wider">Best Streak</span>
+                        <span className="text-2xl font-bold text-primary">{profile?.currentStreak || 0}</span>
+                        <span className="text-xs text-muted-foreground uppercase tracking-wider">Current Streak</span>
                       </div>
                     </div>
-                  )}
-                  <Link href="/inventory">
-                    <Button>10th Step Inventory</Button>
-                  </Link>
+                    <Link href="/morning">
+                      <Button variant="outline" className="w-full">Morning Check-in</Button>
+                    </Link>
+                  </div>
+
+                  <div className="text-center p-8 bg-card rounded-lg border border-dashed space-y-4">
+                    <div className="flex justify-center gap-4 mb-2">
+                      <div className="flex flex-col items-center">
+                        <span className="text-2xl font-bold text-primary">{profile?.currentStreak || 0}</span>
+                        <span className="text-xs text-muted-foreground uppercase tracking-wider">Current Streak</span>
+                      </div>
+                    </div>
+                    <Link href="/spot">
+                      <Button variant="outline" className="w-full">Spot Check-in</Button>
+                    </Link>
+                  </div>
                 </div>
               )}
             </TabsContent>
