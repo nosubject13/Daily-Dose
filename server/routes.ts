@@ -31,26 +31,30 @@ async function fetchSPAD(): Promise<SPADContent | null> {
     const response = await fetch('https://www.spadna.org/');
     const html = await response.text();
     
-    // SPAD has a different structure. 
-    // Usually it's in a specific div or section
+    // SPAD structure extraction
     const dateMatch = html.match(/<h2[^>]*>([^<]+)<\/h2>/i);
     const titleMatch = html.match(/<h1[^>]*>([^<]+)<\/h1>/i);
     
-    // Extracting SPAD content - this might need refinement based on actual HTML
-    // Looking at common patterns for SPAD
     const quoteMatch = html.match(/<blockquote[^>]*>([\s\S]*?)<\/blockquote>/i);
     const sourceMatch = html.match(/<cite[^>]*>([\s\S]*?)<\/cite>/i) || html.match(/<p class="source"[^>]*>([\s\S]*?)<\/p>/i);
     
-    // For the reading, we'll look for content between the source/quote and the "Just for Today" closing
-    const readingEndIndex = html.indexOf('Just for today:');
+    // Find the reading content
+    // Based on the web_fetch results, the reading is often between the quote/source and the separator (———)
+    const readingSeparator = '———';
+    const readingSeparatorIndex = html.indexOf(readingSeparator);
+    const justForTodayIndex = html.indexOf('Just for today:');
+    
     let reading = "";
-    if (readingEndIndex !== -1) {
-      // Try to find the start after the source
+    if (readingSeparatorIndex !== -1) {
+      // Content before the separator
       const readingStart = sourceMatch ? html.indexOf(sourceMatch[0]) + sourceMatch[0].length : html.indexOf('</h1>') + 5;
-      reading = html.substring(readingStart, readingEndIndex);
+      reading = html.substring(readingStart, readingSeparatorIndex);
+    } else if (justForTodayIndex !== -1) {
+      const readingStart = sourceMatch ? html.indexOf(sourceMatch[0]) + sourceMatch[0].length : html.indexOf('</h1>') + 5;
+      reading = html.substring(readingStart, justForTodayIndex);
     }
 
-    const jftMatch = html.match(/Just for today:([\s\S]*?)(?:<\/p>|<div>|$)/i);
+    const jftMatch = html.match(/Just for today:([\s\S]*?)(?:<\/p>|<div>|———|$)/i);
 
     const clean = (text: string) => text
       ?.replace(/<br\s*\/?>/gi, '\n')
