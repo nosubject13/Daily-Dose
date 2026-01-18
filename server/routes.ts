@@ -54,18 +54,30 @@ async function fetchSPAD(): Promise<SPADContent | null> {
       reading = html.substring(readingStart, justForTodayIndex);
     }
 
-    const jftMatch = html.match(/Just for today:([\s\S]*?)(?:<\/p>|<div>|———|$)/i);
+    const jftMatch = html.match(/Just for today:([\s\S]*?)(?:<\/p>|<div>|———|$)/i) || 
+                   html.match(/———[\s\S]*?———[\s\S]*?([\s\S]*?)(?:<\/p>|<div>|$)/i) ||
+                   html.match(/Regardless of the circumstances[\s\S]*?today/i);
 
     const clean = (text: string) => text
       ?.replace(/<br\s*\/?>/gi, '\n')
       .replace(/<[^>]+>/g, '')
       .replace(/&nbsp;/g, ' ')
       .replace(/[ \t]+/g, ' ')
+      .replace(/———/g, '')
       .split('\n')
       .map(line => line.trim())
       .filter(line => line.length > 0)
       .join('\n\n')
       .trim() || "";
+
+    // If the regex didn't catch the full "Just for today" reflection, try a fallback for that specific line
+    let justForToday = clean(jftMatch?.[0] || "");
+    if (!justForToday.toLowerCase().includes("regardless of the circumstances") && html.includes("Regardless of the circumstances")) {
+      const fallbackMatch = html.match(/Regardless of the circumstances[\s\S]*?today/i);
+      if (fallbackMatch) {
+        justForToday = clean(fallbackMatch[0]);
+      }
+    }
 
     return {
       date: dateMatch?.[1]?.trim() || "",
@@ -73,7 +85,7 @@ async function fetchSPAD(): Promise<SPADContent | null> {
       quote: clean(quoteMatch?.[1] || ""),
       source: clean(sourceMatch?.[1] || ""),
       reading: clean(reading),
-      justForToday: clean(jftMatch?.[1] || ""),
+      justForToday: justForToday,
     };
   } catch (error) {
     console.error("Error fetching SPAD:", error);
