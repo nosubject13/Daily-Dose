@@ -17,6 +17,66 @@ interface JFTContent {
   justForToday: string;
 }
 
+interface SPADContent {
+  date: string;
+  title: string;
+  quote: string;
+  source: string;
+  reading: string;
+  justForToday: string;
+}
+
+async function fetchSPAD(): Promise<SPADContent | null> {
+  try {
+    const response = await fetch('https://www.spadna.org/');
+    const html = await response.text();
+    
+    // SPAD has a different structure. 
+    // Usually it's in a specific div or section
+    const dateMatch = html.match(/<h2[^>]*>([^<]+)<\/h2>/i);
+    const titleMatch = html.match(/<h1[^>]*>([^<]+)<\/h1>/i);
+    
+    // Extracting SPAD content - this might need refinement based on actual HTML
+    // Looking at common patterns for SPAD
+    const quoteMatch = html.match(/<blockquote[^>]*>([\s\S]*?)<\/blockquote>/i);
+    const sourceMatch = html.match(/<cite[^>]*>([\s\S]*?)<\/cite>/i) || html.match(/<p class="source"[^>]*>([\s\S]*?)<\/p>/i);
+    
+    // For the reading, we'll look for content between the source/quote and the "Just for Today" closing
+    const readingEndIndex = html.indexOf('Just for today:');
+    let reading = "";
+    if (readingEndIndex !== -1) {
+      // Try to find the start after the source
+      const readingStart = sourceMatch ? html.indexOf(sourceMatch[0]) + sourceMatch[0].length : html.indexOf('</h1>') + 5;
+      reading = html.substring(readingStart, readingEndIndex);
+    }
+
+    const jftMatch = html.match(/Just for today:([\s\S]*?)(?:<\/p>|<div>|$)/i);
+
+    const clean = (text: string) => text
+      ?.replace(/<br\s*\/?>/gi, '\n')
+      .replace(/<[^>]+>/g, '')
+      .replace(/&nbsp;/g, ' ')
+      .replace(/[ \t]+/g, ' ')
+      .split('\n')
+      .map(line => line.trim())
+      .filter(line => line.length > 0)
+      .join('\n\n')
+      .trim() || "";
+
+    return {
+      date: dateMatch?.[1]?.trim() || "",
+      title: titleMatch?.[1]?.trim() || "",
+      quote: clean(quoteMatch?.[1] || ""),
+      source: clean(sourceMatch?.[1] || ""),
+      reading: clean(reading),
+      justForToday: clean(jftMatch?.[1] || ""),
+    };
+  } catch (error) {
+    console.error("Error fetching SPAD:", error);
+    return null;
+  }
+}
+
 async function fetchJFT(): Promise<JFTContent | null> {
   const today = new Date().toISOString().split('T')[0];
   
@@ -152,6 +212,19 @@ export async function registerRoutes(
       res.json(content);
     } catch (error) {
       console.error("Error in /api/jft:", error);
+      res.status(500).json({ message: "Failed to fetch daily meditation" });
+    }
+  });
+
+  app.get("/api/spad", async (req, res) => {
+    try {
+      const content = await fetchSPAD();
+      if (!content) {
+        return res.status(503).json({ message: "Unable to fetch daily meditation" });
+      }
+      res.json(content);
+    } catch (error) {
+      console.error("Error in /api/spad:", error);
       res.status(500).json({ message: "Failed to fetch daily meditation" });
     }
   });

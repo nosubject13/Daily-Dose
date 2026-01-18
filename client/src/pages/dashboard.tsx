@@ -50,6 +50,15 @@ export default function Dashboard() {
                 </div>
               </Button>
             </Link>
+            <Link href="/spad">
+              <Button variant="outline" className="w-full h-auto py-4 flex-col gap-2">
+                <Sparkles className="w-6 h-6" />
+                <div className="flex flex-col text-left">
+                  <span className="font-bold">SPAD</span>
+                  <span className="text-xs text-muted-foreground font-normal">Spiritual Principle a Day</span>
+                </div>
+              </Button>
+            </Link>
           </div>
 
           {profileLoading ? (

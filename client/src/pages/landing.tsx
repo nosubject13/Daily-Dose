@@ -19,9 +19,15 @@ export default function Landing() {
             <div className="flex items-center gap-2">
               <ThemeToggle />
               <Link href="/jft">
-                <Button variant="ghost" className="gap-2" data-testid="button-jft-nav">
+                <Button variant="ghost" className="hidden sm:flex gap-2" data-testid="button-jft-nav">
                   <BookOpen className="w-4 h-4" />
-                  Just For Today
+                  JFT
+                </Button>
+              </Link>
+              <Link href="/spad">
+                <Button variant="ghost" className="hidden sm:flex gap-2" data-testid="button-spad-nav">
+                  <Sparkles className="w-4 h-4" />
+                  SPAD
                 </Button>
               </Link>
               <Link href="/login">
