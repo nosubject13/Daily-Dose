@@ -100,7 +100,6 @@ export default function Dashboard() {
                       </div>
                     </div>
                   )}
-                  <p className="text-muted-foreground">Ready for your daily inventory?</p>
                   <Link href="/inventory">
                     <Button>Start Daily Inventory</Button>
                   </Link>
