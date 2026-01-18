@@ -1,18 +1,20 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { insertDailyEntrySchema, type DailyEntry } from "@shared/schema";
+import { insertDailyEntrySchema, type DailyEntry, type UserProfile } from "@shared/schema";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQueryClient, useQuery } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { Loader2, ArrowLeft } from "lucide-react";
 import { useLocation } from "wouter";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { useState } from "react";
+import { StreakDisplay } from "@/components/streak-display";
+import { Skeleton } from "@/components/ui/skeleton";
 
 const inventoryQuestions = [
   { id: "amICleanToday", label: "Am I clean today?", type: "boolean" },
@@ -63,6 +65,10 @@ export default function DailyInventoryPage() {
   const queryClient = useQueryClient();
   const [openSections, setOpenSections] = useState<Record<string, boolean>>({});
 
+  const { data: profile, isLoading: profileLoading } = useQuery<UserProfile>({
+    queryKey: ["/api/profile"],
+  });
+
   const form = useForm({
     resolver: zodResolver(insertDailyEntrySchema),
     defaultValues: {
@@ -96,6 +102,15 @@ export default function DailyInventoryPage() {
         <Button variant="ghost" onClick={() => setLocation("/")} className="gap-2">
           <ArrowLeft className="w-4 h-4" /> Back to Dashboard
         </Button>
+
+        {profileLoading ? (
+          <Skeleton className="h-20 w-full" />
+        ) : (
+          <StreakDisplay
+            currentStreak={profile?.currentStreak || 0}
+            longestStreak={profile?.longestStreak || 0}
+          />
+        )}
 
         <Card>
           <CardHeader>
