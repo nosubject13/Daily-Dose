@@ -1,10 +1,16 @@
 import { 
   userProfiles, 
   dailyEntries, 
+  gratitudeEntries,
+  morningCheckins,
+  spotCheckins,
   type UserProfile, 
   type InsertUserProfile,
   type DailyEntry,
-  type InsertDailyEntry
+  type InsertDailyEntry,
+  type GratitudeEntry,
+  type MorningCheckin,
+  type SpotCheckin
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, and, desc } from "drizzle-orm";
@@ -30,35 +36,6 @@ export interface IStorage {
 }
 
 export class DatabaseStorage implements IStorage {
-  // ... existing methods ...
-
-  async getGratitudeEntry(userId: string, date: string): Promise<GratitudeEntry | undefined> {
-    const [entry] = await db.select().from(gratitudeEntries).where(and(eq(gratitudeEntries.userId, userId), eq(gratitudeEntries.entryDate, date)));
-    return entry;
-  }
-  async createGratitudeEntry(entry: any): Promise<GratitudeEntry> {
-    const [newEntry] = await db.insert(gratitudeEntries).values(entry).returning();
-    return newEntry;
-  }
-
-  async getMorningCheckin(userId: string, date: string): Promise<MorningCheckin | undefined> {
-    const [checkin] = await db.select().from(morningCheckins).where(and(eq(morningCheckins.userId, userId), eq(morningCheckins.entryDate, date)));
-    return checkin;
-  }
-  async createMorningCheckin(checkin: any): Promise<MorningCheckin> {
-    const [newCheckin] = await db.insert(morningCheckins).values(checkin).returning();
-    return newCheckin;
-  }
-
-  async getSpotCheckin(userId: string, date: string): Promise<SpotCheckin | undefined> {
-    const [checkin] = await db.select().from(spotCheckins).where(and(eq(spotCheckins.userId, userId), eq(spotCheckins.entryDate, date)));
-    return checkin;
-  }
-  async createSpotCheckin(checkin: any): Promise<SpotCheckin> {
-    const [newCheckin] = await db.insert(spotCheckins).values(checkin).returning();
-    return newCheckin;
-  }
-}
   async getProfile(userId: string): Promise<UserProfile | undefined> {
     const [profile] = await db.select().from(userProfiles).where(eq(userProfiles.userId, userId));
     return profile || undefined;
@@ -106,6 +83,33 @@ export class DatabaseStorage implements IStorage {
       .where(and(eq(dailyEntries.userId, userId), eq(dailyEntries.entryDate, date)))
       .returning();
     return updatedEntry || undefined;
+  }
+
+  async getGratitudeEntry(userId: string, date: string): Promise<GratitudeEntry | undefined> {
+    const [entry] = await db.select().from(gratitudeEntries).where(and(eq(gratitudeEntries.userId, userId), eq(gratitudeEntries.entryDate, date)));
+    return entry;
+  }
+  async createGratitudeEntry(entry: any): Promise<GratitudeEntry> {
+    const [newEntry] = await db.insert(gratitudeEntries).values(entry).returning();
+    return newEntry;
+  }
+
+  async getMorningCheckin(userId: string, date: string): Promise<MorningCheckin | undefined> {
+    const [checkin] = await db.select().from(morningCheckins).where(and(eq(morningCheckins.userId, userId), eq(morningCheckins.entryDate, date)));
+    return checkin;
+  }
+  async createMorningCheckin(checkin: any): Promise<MorningCheckin> {
+    const [newCheckin] = await db.insert(morningCheckins).values(checkin).returning();
+    return newCheckin;
+  }
+
+  async getSpotCheckin(userId: string, date: string): Promise<SpotCheckin | undefined> {
+    const [checkin] = await db.select().from(spotCheckins).where(and(eq(spotCheckins.userId, userId), eq(spotCheckins.entryDate, date)));
+    return checkin;
+  }
+  async createSpotCheckin(checkin: any): Promise<SpotCheckin> {
+    const [newCheckin] = await db.insert(spotCheckins).values(checkin).returning();
+    return newCheckin;
   }
 }
 

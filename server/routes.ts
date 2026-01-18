@@ -478,5 +478,71 @@ export async function registerRoutes(
     }
   });
 
+  app.get("/api/gratitude/today", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.session.userId;
+      const today = new Date().toISOString().split('T')[0];
+      const entry = await storage.getGratitudeEntry(userId, today);
+      res.json(entry || null);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch gratitude entry" });
+    }
+  });
+
+  app.post("/api/gratitude", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.session.userId;
+      const entry = await storage.createGratitudeEntry({ ...req.body, userId });
+      await updateStreakForUser(userId);
+      res.status(201).json(entry);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to create gratitude entry" });
+    }
+  });
+
+  app.get("/api/morning/today", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.session.userId;
+      const today = new Date().toISOString().split('T')[0];
+      const checkin = await storage.getMorningCheckin(userId, today);
+      res.json(checkin || null);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch morning checkin" });
+    }
+  });
+
+  app.post("/api/morning", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.session.userId;
+      const checkin = await storage.createMorningCheckin({ ...req.body, userId });
+      await updateStreakForUser(userId);
+      res.status(201).json(checkin);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to create morning checkin" });
+    }
+  });
+
+  app.get("/api/spot/today", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.session.userId;
+      const today = new Date().toISOString().split('T')[0];
+      const checkin = await storage.getSpotCheckin(userId, today);
+      res.json(checkin || null);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch spot checkin" });
+    }
+  });
+
+  app.post("/api/spot", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.session.userId;
+      const checkin = await storage.createSpotCheckin({ ...req.body, userId });
+      await updateStreakForUser(userId);
+      res.status(201).json(checkin);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to create spot checkin" });
+    }
+  });
+
   return httpServer;
 }
