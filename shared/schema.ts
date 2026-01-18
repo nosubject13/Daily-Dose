@@ -131,11 +131,58 @@ export const insertUserProfileSchema = createInsertSchema(userProfiles).omit({
   id: true,
 });
 
-export const insertDailyEntrySchema = createInsertSchema(dailyEntries).omit({
-  id: true,
+export const gratitudeEntries = pgTable("gratitude_entries", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").notNull(),
+  entryDate: date("entry_date").notNull(),
+  item1: text("item1"),
+  item2: text("item2"),
+  item3: text("item3"),
+  item4: text("item4"),
+  item5: text("item5"),
 });
 
-export type InsertUserProfile = z.infer<typeof insertUserProfileSchema>;
-export type UserProfile = typeof userProfiles.$inferSelect;
-export type InsertDailyEntry = z.infer<typeof insertDailyEntrySchema>;
-export type DailyEntry = typeof dailyEntries.$inferSelect;
+export const morningCheckins = pgTable("morning_checkins", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").notNull(),
+  entryDate: date("entry_date").notNull(),
+  focusOnClean: boolean("focus_on_clean"),
+  askForGuidance: boolean("ask_for_guidance"),
+  willingToStayClean: boolean("willing_to_stay_clean"),
+  planForMeetings: text("plan_for_meetings"),
+  prayerOrMeditation: boolean("prayer_or_meditation"),
+});
+
+export const spotCheckins = pgTable("spot_checkins", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").notNull(),
+  entryDate: date("entry_date").notNull(),
+  wasIClean: boolean("was_i_clean"),
+  gratefulToBeAlive: boolean("grateful_to_be_alive"),
+  oweAmends: boolean("owe_amends"),
+  didIObsess: boolean("did_i_obsess"),
+  focusedOnPresent: boolean("focused_on_present"),
+  lostSpiritualPerspective: boolean("lost_spiritual_perspective"),
+  holdingResentments: boolean("holding_resentments"),
+  doForOthers: text("do_for_others"),
+});
+
+export const gratitudeEntriesRelations = relations(gratitudeEntries, ({ one }) => ({
+  user: one(userProfiles, { fields: [gratitudeEntries.userId], references: [userProfiles.userId] }),
+}));
+
+export const morningCheckinsRelations = relations(morningCheckins, ({ one }) => ({
+  user: one(userProfiles, { fields: [morningCheckins.userId], references: [userProfiles.userId] }),
+}));
+
+export const spotCheckinsRelations = relations(spotCheckins, ({ one }) => ({
+  user: one(userProfiles, { fields: [spotCheckins.userId], references: [userProfiles.userId] }),
+}));
+
+export const insertGratitudeEntrySchema = createInsertSchema(gratitudeEntries).omit({ id: true });
+export const insertMorningCheckinSchema = createInsertSchema(morningCheckins).omit({ id: true });
+export const insertSpotCheckinSchema = createInsertSchema(spotCheckins).omit({ id: true });
+
+export type GratitudeEntry = typeof gratitudeEntries.$inferSelect;
+export type MorningCheckin = typeof morningCheckins.$inferSelect;
+export type SpotCheckin = typeof spotCheckins.$inferSelect;

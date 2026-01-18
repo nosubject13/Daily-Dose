@@ -18,9 +18,47 @@ export interface IStorage {
   getEntries(userId: string): Promise<DailyEntry[]>;
   createEntry(entry: InsertDailyEntry): Promise<DailyEntry>;
   updateEntry(userId: string, date: string, updates: Partial<InsertDailyEntry>): Promise<DailyEntry | undefined>;
+  
+  getGratitudeEntry(userId: string, date: string): Promise<GratitudeEntry | undefined>;
+  createGratitudeEntry(entry: any): Promise<GratitudeEntry>;
+  
+  getMorningCheckin(userId: string, date: string): Promise<MorningCheckin | undefined>;
+  createMorningCheckin(checkin: any): Promise<MorningCheckin>;
+  
+  getSpotCheckin(userId: string, date: string): Promise<SpotCheckin | undefined>;
+  createSpotCheckin(checkin: any): Promise<SpotCheckin>;
 }
 
 export class DatabaseStorage implements IStorage {
+  // ... existing methods ...
+
+  async getGratitudeEntry(userId: string, date: string): Promise<GratitudeEntry | undefined> {
+    const [entry] = await db.select().from(gratitudeEntries).where(and(eq(gratitudeEntries.userId, userId), eq(gratitudeEntries.entryDate, date)));
+    return entry;
+  }
+  async createGratitudeEntry(entry: any): Promise<GratitudeEntry> {
+    const [newEntry] = await db.insert(gratitudeEntries).values(entry).returning();
+    return newEntry;
+  }
+
+  async getMorningCheckin(userId: string, date: string): Promise<MorningCheckin | undefined> {
+    const [checkin] = await db.select().from(morningCheckins).where(and(eq(morningCheckins.userId, userId), eq(morningCheckins.entryDate, date)));
+    return checkin;
+  }
+  async createMorningCheckin(checkin: any): Promise<MorningCheckin> {
+    const [newCheckin] = await db.insert(morningCheckins).values(checkin).returning();
+    return newCheckin;
+  }
+
+  async getSpotCheckin(userId: string, date: string): Promise<SpotCheckin | undefined> {
+    const [checkin] = await db.select().from(spotCheckins).where(and(eq(spotCheckins.userId, userId), eq(spotCheckins.entryDate, date)));
+    return checkin;
+  }
+  async createSpotCheckin(checkin: any): Promise<SpotCheckin> {
+    const [newCheckin] = await db.insert(spotCheckins).values(checkin).returning();
+    return newCheckin;
+  }
+}
   async getProfile(userId: string): Promise<UserProfile | undefined> {
     const [profile] = await db.select().from(userProfiles).where(eq(userProfiles.userId, userId));
     return profile || undefined;
