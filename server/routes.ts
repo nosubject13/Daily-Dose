@@ -79,13 +79,19 @@ async function fetchSPAD(): Promise<SPADContent | null> {
       }
     }
 
+    // Remove copyright information if it accidentally got captured
+    const removeCopyright = (text: string) => text
+      .replace(/Copyright\s*©[\s\S]*?Rights\s*Reserved/gi, '')
+      .replace(/\[Copyright[\s\S]*?\]\(https:\/\/www\.na\.org\/\)/gi, '')
+      .trim();
+
     return {
       date: dateMatch?.[1]?.trim() || "",
       title: titleMatch?.[1]?.trim() || "",
       quote: clean(quoteMatch?.[1] || ""),
       source: clean(sourceMatch?.[1] || ""),
-      reading: clean(reading),
-      reflection: justForToday,
+      reading: removeCopyright(clean(reading)),
+      reflection: removeCopyright(justForToday),
     };
   } catch (error) {
     console.error("Error fetching SPAD:", error);
