@@ -34,34 +34,31 @@ async function fetchJFT(): Promise<JFTContent | null> {
     const quoteMatch = html.match(/"<i>([^<]+)<\/i>"/);
     const sourceMatch = html.match(/Basic Text,\s*p\.\s*(\d+)/);
     
-    const readingStartIndex = html.indexOf('Basic Text, p.');
+    const readingStartIndex = html.indexOf('Basic Text, p');
     const readingEndIndex = html.indexOf('<b>Just for Today:');
     let reading = "";
     if (readingStartIndex !== -1 && readingEndIndex !== -1) {
-      const readingSection = html.substring(readingStartIndex, readingEndIndex);
-      // Looking for the main content which is usually in a td
-      const tdMatches = readingSection.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/gi);
-      const texts = Array.from(tdMatches).map(m => m[1]);
-      if (texts.length > 0) {
-        // The reading is usually in the last td or one that contains significant text
-        reading = texts.find(t => t.length > 100) || texts[texts.length - 1];
+      // Find the end of the source line (Basic Text, p. XX)
+      const afterSource = html.indexOf('<br>', readingStartIndex);
+      if (afterSource !== -1) {
+        reading = html.substring(afterSource, readingEndIndex);
       } else {
-        const afterSource = html.indexOf('<br><br>', readingStartIndex);
-        if (afterSource !== -1) {
-          reading = html.substring(afterSource + 8, readingEndIndex);
-        }
+        reading = html.substring(readingStartIndex, readingEndIndex);
       }
     }
     
     const jftMatch = html.match(/<b>Just for Today:\s*<\/b>([^<]+)/);
     
     reading = reading
-      .replace(/<br\s*\/?><br\s*\/?>/gi, '\n\n')
       .replace(/<br\s*\/?>/gi, '\n')
       .replace(/<\/?i>/gi, '')
       .replace(/<[^>]+>/g, '')
       .replace(/&nbsp;/g, ' ')
       .replace(/[ \t]+/g, ' ')
+      .split('\n')
+      .map(line => line.trim())
+      .filter(line => line.length > 0)
+      .join('\n\n')
       .trim();
     
     const content: JFTContent = {
