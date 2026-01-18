@@ -23,7 +23,7 @@ interface SPADContent {
   quote: string;
   source: string;
   reading: string;
-  justForToday: string;
+  reflection: string;
 }
 
 async function fetchSPAD(): Promise<SPADContent | null> {
@@ -85,7 +85,7 @@ async function fetchSPAD(): Promise<SPADContent | null> {
       quote: clean(quoteMatch?.[1] || ""),
       source: clean(sourceMatch?.[1] || ""),
       reading: clean(reading),
-      justForToday: justForToday,
+      reflection: justForToday,
     };
   } catch (error) {
     console.error("Error fetching SPAD:", error);

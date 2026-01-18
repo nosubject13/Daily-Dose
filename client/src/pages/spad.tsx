@@ -12,7 +12,7 @@ interface SPADContent {
   quote: string;
   source: string;
   reading: string;
-  justForToday: string;
+  reflection: string;
 }
 
 export default function SPADPage() {
@@ -82,10 +82,10 @@ export default function SPADPage() {
                 <div className="pt-8 border-t border-primary/10">
                   <div className="bg-primary/5 p-6 rounded-2xl space-y-3 border border-primary/10">
                     <p className="text-sm font-bold text-primary uppercase tracking-widest">
-                      Just for Today:
+                      Today's Reflection:
                     </p>
                     <p className="text-lg text-foreground leading-relaxed font-medium italic">
-                      {spad.justForToday}
+                      {spad.reflection}
                     </p>
                   </div>
                 </div>
