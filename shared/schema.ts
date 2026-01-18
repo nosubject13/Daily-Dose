@@ -118,6 +118,9 @@ export const dailyEntries = pgTable("daily_entries", {
 
 export const userProfilesRelations = relations(userProfiles, ({ many }) => ({
   entries: many(dailyEntries),
+  gratitudeEntries: many(gratitudeEntries),
+  morningCheckins: many(morningCheckins),
+  spotCheckins: many(spotCheckins),
 }));
 
 export const dailyEntriesRelations = relations(dailyEntries, ({ one }) => ({
@@ -126,10 +129,6 @@ export const dailyEntriesRelations = relations(dailyEntries, ({ one }) => ({
     references: [userProfiles.userId],
   }),
 }));
-
-export const insertUserProfileSchema = createInsertSchema(userProfiles).omit({
-  id: true,
-});
 
 export const gratitudeEntries = pgTable("gratitude_entries", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
@@ -179,10 +178,22 @@ export const spotCheckinsRelations = relations(spotCheckins, ({ one }) => ({
   user: one(userProfiles, { fields: [spotCheckins.userId], references: [userProfiles.userId] }),
 }));
 
+export const insertUserProfileSchema = createInsertSchema(userProfiles).omit({
+  id: true,
+});
+
+export const insertDailyEntrySchema = createInsertSchema(dailyEntries).omit({
+  id: true,
+});
+
 export const insertGratitudeEntrySchema = createInsertSchema(gratitudeEntries).omit({ id: true });
 export const insertMorningCheckinSchema = createInsertSchema(morningCheckins).omit({ id: true });
 export const insertSpotCheckinSchema = createInsertSchema(spotCheckins).omit({ id: true });
 
+export type InsertUserProfile = z.infer<typeof insertUserProfileSchema>;
+export type UserProfile = typeof userProfiles.$inferSelect;
+export type InsertDailyEntry = z.infer<typeof insertDailyEntrySchema>;
+export type DailyEntry = typeof dailyEntries.$inferSelect;
 export type GratitudeEntry = typeof gratitudeEntries.$inferSelect;
 export type MorningCheckin = typeof morningCheckins.$inferSelect;
 export type SpotCheckin = typeof spotCheckins.$inferSelect;
