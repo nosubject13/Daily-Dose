@@ -9,7 +9,7 @@ import { EntryHistory } from "@/components/entry-history";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
-import { ClipboardCheck, History, ListTodo, BookOpen } from "lucide-react";
+import { ClipboardCheck, History, ListTodo, BookOpen, Sparkles } from "lucide-react";
 import { Link } from "wouter";
 import type { UserProfile, DailyEntry } from "@shared/schema";
 

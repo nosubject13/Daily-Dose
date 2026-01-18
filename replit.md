@@ -68,11 +68,11 @@ Preferred communication style: Simple, everyday language.
 
 ### External Data Sources
 - **Just for Today Meditation**: Daily content fetched from https://www.jftna.org/jft/ (cached daily on server). The scraper is configured to extract the full text of the reading, including the header, quote, source, main reading body, and "Just for Today" closing statement.
+- **SPAD (Spiritual Principle a Day)**: Daily content fetched from https://www.spadna.org/. The scraper extracts the full daily meditation including title, quote, source, reading, and the "Just for Today" reflection.
 
 ## Recent Changes
-
 ### January 2026
-- Added "Just for Today" meditation section that displays daily content from jftna.org
-- Added conditional elaboration text boxes: when a question is answered "morally wrong", a text field appears asking for elaboration
-  - Questions where YES = wrong: wasResentful, wasDishonest, owesApology, actedFromFear, keptSomethingSecret
-  - Questions where NO = wrong: promptlyAdmittedWrong, thoughtOfOthers, wasKindAndLoving, reachedOutToRecovery, connectedWithHigherPower
+- Added SPAD (Spiritual Principle a Day) dedicated page and navigation.
+- Added "Just for Today" meditation dedicated page.
+- Added "Daily Inventory" button and comprehensive reflection form based on NA literature.
+- Removed the original 10 questions from the main dashboard to prioritize the full inventory.
