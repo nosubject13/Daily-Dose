@@ -39,9 +39,12 @@ async function fetchJFT(): Promise<JFTContent | null> {
     let reading = "";
     if (readingStartIndex !== -1 && readingEndIndex !== -1) {
       const readingSection = html.substring(readingStartIndex, readingEndIndex);
-      const tdMatch = readingSection.match(/<td[^>]*>([\s\S]*?)<\/td>/);
-      if (tdMatch) {
-        reading = tdMatch[1];
+      // Looking for the main content which is usually in a td
+      const tdMatches = readingSection.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/gi);
+      const texts = Array.from(tdMatches).map(m => m[1]);
+      if (texts.length > 0) {
+        // The reading is usually in the last td or one that contains significant text
+        reading = texts.find(t => t.length > 100) || texts[texts.length - 1];
       } else {
         const afterSource = html.indexOf('<br><br>', readingStartIndex);
         if (afterSource !== -1) {
@@ -54,10 +57,11 @@ async function fetchJFT(): Promise<JFTContent | null> {
     
     reading = reading
       .replace(/<br\s*\/?><br\s*\/?>/gi, '\n\n')
-      .replace(/<br\s*\/?>/gi, ' ')
+      .replace(/<br\s*\/?>/gi, '\n')
       .replace(/<\/?i>/gi, '')
       .replace(/<[^>]+>/g, '')
-      .replace(/\s+/g, ' ')
+      .replace(/&nbsp;/g, ' ')
+      .replace(/[ \t]+/g, ' ')
       .trim();
     
     const content: JFTContent = {
