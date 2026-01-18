@@ -66,12 +66,7 @@ export default function Dashboard() {
               <Skeleton className="h-20" />
               <Skeleton className="h-20" />
             </div>
-          ) : (
-            <StreakDisplay
-              currentStreak={profile?.currentStreak || 0}
-              longestStreak={profile?.longestStreak || 0}
-            />
-          )}
+          ) : null}
 
           {showSobrietySetup && <SobrietyDateSetup />}
 
@@ -91,8 +86,21 @@ export default function Dashboard() {
               {todayLoading ? (
                 <Skeleton className="h-96 w-full" />
               ) : (
-                <div className="text-center p-8 bg-card rounded-lg border border-dashed">
-                  <p className="text-muted-foreground mb-4">Ready for your daily inventory?</p>
+                <div className="text-center p-8 bg-card rounded-lg border border-dashed space-y-4">
+                  {!profileLoading && profile && (
+                    <div className="flex justify-center gap-4 mb-2">
+                      <div className="flex flex-col items-center">
+                        <span className="text-2xl font-bold text-primary">{profile.currentStreak}</span>
+                        <span className="text-xs text-muted-foreground uppercase tracking-wider">Current Streak</span>
+                      </div>
+                      <div className="border-r border-primary/10" />
+                      <div className="flex flex-col items-center">
+                        <span className="text-2xl font-bold text-primary">{profile.longestStreak}</span>
+                        <span className="text-xs text-muted-foreground uppercase tracking-wider">Best Streak</span>
+                      </div>
+                    </div>
+                  )}
+                  <p className="text-muted-foreground">Ready for your daily inventory?</p>
                   <Link href="/inventory">
                     <Button>Start Daily Inventory</Button>
                   </Link>
