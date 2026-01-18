@@ -81,8 +81,10 @@ async function fetchSPAD(): Promise<SPADContent | null> {
 
     // Remove copyright information if it accidentally got captured
     const removeCopyright = (text: string) => text
+      .replace(/Copyright\s*\(c\)[\s\S]*?Rights\s*Reserved/gi, '')
       .replace(/Copyright\s*©[\s\S]*?Rights\s*Reserved/gi, '')
       .replace(/\[Copyright[\s\S]*?\]\(https:\/\/www\.na\.org\/\)/gi, '')
+      .replace(/—+\s*—+/g, '') // Remove long horizontal separators
       .trim();
 
     return {
