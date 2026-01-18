@@ -114,7 +114,7 @@ export default function DailyInventoryPage() {
 
         <Card>
           <CardHeader>
-            <CardTitle className="text-2xl font-bold">Daily Inventory</CardTitle>
+            <CardTitle className="text-2xl font-bold">10th Step Inventory</CardTitle>
             <p className="text-muted-foreground italic">Dear God, show me what I have done right and wrong today. Show me how I can better live and serve your will tomorrow.</p>
           </CardHeader>
           <CardContent>
