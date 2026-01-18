@@ -2,7 +2,6 @@ import { useQuery } from "@tanstack/react-query";
 import { useAuth } from "@/hooks/use-auth";
 import { UserHeader } from "@/components/user-header";
 import { CleanTimeDisplay } from "@/components/clean-time-display";
-import { JustForToday } from "@/components/just-for-today";
 import { StreakDisplay } from "@/components/streak-display";
 import { DailyCheckinForm } from "@/components/daily-checkin-form";
 import { SobrietyDateSetup } from "@/components/sobriety-date-setup";
@@ -10,7 +9,7 @@ import { EntryHistory } from "@/components/entry-history";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
-import { ClipboardCheck, History, ListTodo } from "lucide-react";
+import { ClipboardCheck, History, ListTodo, BookOpen } from "lucide-react";
 import { Link } from "wouter";
 import type { UserProfile, DailyEntry } from "@shared/schema";
 
@@ -41,7 +40,17 @@ export default function Dashboard() {
             <CleanTimeDisplay sobrietyDate={profile.sobrietyDate} />
           ) : null}
 
-          <JustForToday />
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <Link href="/jft">
+              <Button variant="outline" className="w-full h-auto py-4 flex-col gap-2">
+                <BookOpen className="w-6 h-6" />
+                <div className="flex flex-col text-left">
+                  <span className="font-bold">Just For Today</span>
+                  <span className="text-xs text-muted-foreground font-normal">Daily Meditation</span>
+                </div>
+              </Button>
+            </Link>
+          </div>
 
           {profileLoading ? (
             <div className="grid grid-cols-2 gap-4">

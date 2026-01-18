@@ -9,6 +9,7 @@ import NotFound from "@/pages/not-found";
 import Landing from "@/pages/landing";
 import Dashboard from "@/pages/dashboard";
 import DailyInventory from "@/pages/daily-inventory";
+import JFTPage from "@/pages/jft";
 import Login from "@/pages/login";
 import Register from "@/pages/register";
 import ForgotPassword from "@/pages/forgot-password";
@@ -40,6 +41,9 @@ function Router() {
       </Route>
       <Route path="/inventory">
         {user ? <DailyInventory /> : <Login />}
+      </Route>
+      <Route path="/jft">
+        <JFTPage />
       </Route>
       <Route path="/login">
         {user ? <Dashboard /> : <Login />}
