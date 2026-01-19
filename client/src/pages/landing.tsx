@@ -1,3 +1,5 @@
+import { useQuery } from "@tanstack/react-query";
+import { useAuth } from "@/hooks/use-auth";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -5,6 +7,12 @@ import { ThemeToggle } from "@/components/theme-toggle";
 import { Heart, Calendar, TrendingUp, Shield, Sparkles, Users, BookOpen } from "lucide-react";
 
 export default function Landing() {
+  const { user } = useAuth();
+  const { data: meetingsData } = useQuery<{ count: number }>({
+    queryKey: ["/api/spot/meetings-count"],
+    enabled: !!user,
+  });
+
   return (
     <div className="min-h-screen bg-background">
       <nav className="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-background/80 border-b">
@@ -75,7 +83,21 @@ export default function Landing() {
 
             <div className="relative">
               <div className="absolute inset-0 bg-gradient-to-br from-primary/20 via-accent/10 to-transparent rounded-3xl blur-3xl" />
-              <Card className="relative bg-card/80 backdrop-blur">
+              <div className="flex flex-col gap-4 relative">
+                {user && (
+                  <Card className="bg-primary/5 border-primary/20 backdrop-blur">
+                    <CardContent className="p-6">
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-2 text-muted-foreground">
+                          <Users className="w-5 h-5 text-primary" />
+                          <span className="font-medium">Meetings (30 Days)</span>
+                        </div>
+                        <span className="text-3xl font-bold text-primary">{meetingsData?.count || 0}</span>
+                      </div>
+                    </CardContent>
+                  </Card>
+                )}
+                <Card className="bg-card/80 backdrop-blur">
                 <CardContent className="p-8 space-y-6">
                   <div className="text-center space-y-2">
                     <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary/10 mb-4">
