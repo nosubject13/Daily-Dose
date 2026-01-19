@@ -108,11 +108,6 @@ export default function Dashboard() {
                           <span className="text-2xl font-bold text-primary">{profile.currentStreak}</span>
                           <span className="text-xs text-muted-foreground uppercase tracking-wider">Current Streak</span>
                         </div>
-                        <div className="border-r border-primary/10" />
-                        <div className="flex flex-col items-center">
-                          <span className="text-2xl font-bold text-primary">{profile.longestStreak}</span>
-                          <span className="text-xs text-muted-foreground uppercase tracking-wider">Best Streak</span>
-                        </div>
                       </div>
                     )}
                     <Link href="/inventory">
@@ -128,7 +123,7 @@ export default function Dashboard() {
                       </div>
                     </div>
                     <Link href="/gratitude">
-                      <Button variant="outline" className="w-full">Gratitude List</Button>
+                      <Button className="w-full">Gratitude List</Button>
                     </Link>
                   </div>
 
@@ -140,7 +135,7 @@ export default function Dashboard() {
                       </div>
                     </div>
                     <Link href="/morning">
-                      <Button variant="outline" className="w-full">Morning Check-in</Button>
+                      <Button className="w-full">Morning Check-in</Button>
                     </Link>
                   </div>
 
@@ -152,7 +147,7 @@ export default function Dashboard() {
                       </div>
                     </div>
                     <Link href="/spot">
-                      <Button variant="outline" className="w-full">Spot Check-in</Button>
+                      <Button className="w-full">Spot Check-in</Button>
                     </Link>
                   </div>
                 </div>
