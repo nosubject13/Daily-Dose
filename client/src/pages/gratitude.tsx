@@ -8,7 +8,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useMutation, useQueryClient, useQuery } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
-import { Loader2, ArrowLeft } from "lucide-react";
+import { Loader2, ArrowLeft, Heart } from "lucide-react";
 import { useLocation } from "wouter";
 import { StreakDisplay } from "@/components/streak-display";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -50,15 +50,15 @@ export default function GratitudePage() {
   });
 
   return (
-    <div className="min-h-screen bg-background pb-8">
+    <div className="min-h-screen bg-gradient-to-br from-background via-background to-muted/30 pb-8">
       <UserHeader />
-      <main className="max-w-2xl mx-auto px-4 pt-8 space-y-6">
-        <Button variant="ghost" onClick={() => setLocation("/")} className="gap-2">
+      <main className="max-w-2xl mx-auto px-4 pt-8 space-y-6 animate-fade-in">
+        <Button variant="ghost" onClick={() => setLocation("/")} className="gap-2" data-testid="button-back">
           <ArrowLeft className="w-4 h-4" /> Back to Dashboard
         </Button>
 
         {profileLoading ? (
-          <Skeleton className="h-20 w-full" />
+          <Skeleton className="h-24 w-full rounded-2xl" />
         ) : (
           <StreakDisplay
             currentStreak={profile?.currentStreak || 0}
@@ -66,10 +66,15 @@ export default function GratitudePage() {
           />
         )}
 
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-2xl font-bold">Gratitude List</CardTitle>
-            <p className="text-muted-foreground italic">List 5 things you are grateful for today.</p>
+        <Card className="glass-card border-0 shadow-lg">
+          <CardHeader className="pb-4">
+            <div className="flex items-center gap-4 mb-2">
+              <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-accent/20 to-accent/10 flex items-center justify-center">
+                <Heart className="w-6 h-6 text-accent" />
+              </div>
+              <CardTitle className="text-2xl font-semibold">Gratitude List</CardTitle>
+            </div>
+            <p className="text-muted-foreground leading-relaxed">List 5 things you are grateful for today.</p>
           </CardHeader>
           <CardContent>
             <Form {...form}>
@@ -81,9 +86,14 @@ export default function GratitudePage() {
                     name={`item${i}` as any}
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Gratitude #{i}</FormLabel>
+                        <FormLabel className="text-sm font-medium text-muted-foreground">Gratitude #{i}</FormLabel>
                         <FormControl>
-                          <Textarea {...field} className="min-h-[80px]" placeholder={`I am grateful for...`} />
+                          <Textarea 
+                            {...field} 
+                            className="min-h-[80px] bg-muted/30 border-border/50 focus:bg-background transition-colors" 
+                            placeholder="I am grateful for..."
+                            data-testid={`input-gratitude-${i}`}
+                          />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -91,7 +101,7 @@ export default function GratitudePage() {
                   />
                 ))}
 
-                <Button type="submit" className="w-full" disabled={mutation.isPending}>
+                <Button type="submit" className="w-full btn-glow" disabled={mutation.isPending} data-testid="button-submit-gratitude">
                   {mutation.isPending ? (
                     <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Saving...</>
                   ) : (

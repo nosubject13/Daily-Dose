@@ -2,7 +2,7 @@ import { useAuth } from "@/hooks/use-auth";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { Sparkles, LogOut, Loader2 } from "lucide-react";
+import { Leaf, LogOut, Loader2 } from "lucide-react";
 
 export function UserHeader() {
   const { user, logout, isLoggingOut } = useAuth();
@@ -22,20 +22,20 @@ export function UserHeader() {
   };
 
   return (
-    <header className="sticky top-0 z-50 backdrop-blur-md bg-background/80 border-b">
+    <header className="sticky top-0 z-50 glass-subtle border-b border-border/50">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-md bg-primary flex items-center justify-center">
-              <Sparkles className="w-5 h-5 text-primary-foreground" />
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-primary to-primary/80 flex items-center justify-center shadow-lg shadow-primary/20">
+              <Leaf className="w-5 h-5 text-primary-foreground" />
             </div>
-            <span className="font-semibold text-lg hidden sm:block">Tenth Step</span>
+            <span className="font-semibold text-lg hidden sm:block tracking-tight">Tenth Step</span>
           </div>
           
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-3">
             <ThemeToggle />
             
-            <div className="flex items-center gap-3 pl-2 border-l">
+            <div className="flex items-center gap-3 pl-3 border-l border-border/50">
               <div className="hidden sm:block text-right">
                 <p className="text-sm font-medium" data-testid="text-username">
                   {getDisplayName()}
@@ -43,8 +43,8 @@ export function UserHeader() {
                 <p className="text-xs text-muted-foreground">Welcome back</p>
               </div>
               
-              <Avatar className="w-8 h-8">
-                <AvatarFallback className="text-xs bg-primary/10">
+              <Avatar className="w-9 h-9 ring-2 ring-primary/10">
+                <AvatarFallback className="text-sm font-medium bg-gradient-to-br from-primary/20 to-accent/20 text-foreground">
                   {getInitials()}
                 </AvatarFallback>
               </Avatar>

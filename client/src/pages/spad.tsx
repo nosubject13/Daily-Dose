@@ -3,7 +3,7 @@ import { UserHeader } from "@/components/user-header";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { ArrowLeft, Loader2 } from "lucide-react";
+import { ArrowLeft, Sparkles } from "lucide-react";
 import { useLocation } from "wouter";
 
 interface SPADContent {
@@ -20,50 +20,52 @@ export default function SPADPage() {
 
   const { data: spad, isLoading, error } = useQuery<SPADContent>({
     queryKey: ["/api/spad"],
-    staleTime: 1000 * 60 * 60 * 24, // 24 hours
+    staleTime: 1000 * 60 * 60 * 24,
   });
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-gradient-to-br from-background via-background to-muted/30 pb-8">
       <UserHeader />
-      <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 animate-fade-in">
         <div className="space-y-6">
-          <Button variant="ghost" onClick={() => setLocation("/")} className="gap-2">
+          <Button variant="ghost" onClick={() => setLocation("/")} className="gap-2" data-testid="button-back">
             <ArrowLeft className="w-4 h-4" /> Back
           </Button>
 
           {isLoading ? (
-            <Card className="overflow-hidden border-none shadow-none bg-accent/5">
+            <Card className="glass-card border-0 shadow-lg overflow-hidden">
               <CardHeader className="space-y-4">
-                <Skeleton className="h-4 w-32" />
-                <Skeleton className="h-8 w-64" />
-                <Skeleton className="h-4 w-24" />
+                <Skeleton className="h-4 w-32 rounded-lg" />
+                <Skeleton className="h-8 w-64 rounded-lg" />
               </CardHeader>
               <CardContent className="space-y-4">
-                <Skeleton className="h-24 w-full" />
-                <Skeleton className="h-48 w-full" />
-                <Skeleton className="h-12 w-full" />
+                <Skeleton className="h-24 w-full rounded-xl" />
+                <Skeleton className="h-48 w-full rounded-xl" />
+                <Skeleton className="h-16 w-full rounded-xl" />
               </CardContent>
             </Card>
           ) : error ? (
-            <div className="text-center p-8 bg-destructive/10 rounded-lg text-destructive">
+            <div className="text-center p-8 bg-destructive/10 rounded-2xl text-destructive">
               Failed to load daily meditation. Please try again later.
             </div>
           ) : spad ? (
-            <Card className="overflow-hidden border-none shadow-lg bg-card">
-              <CardHeader className="text-center space-y-2 pb-8 border-b bg-accent/5">
+            <Card className="glass-card border-0 shadow-xl overflow-hidden">
+              <CardHeader className="text-center space-y-3 pb-8 border-b border-border/50 bg-gradient-to-br from-accent/10 to-transparent">
+                <div className="w-12 h-12 rounded-2xl bg-accent/20 flex items-center justify-center mx-auto mb-2">
+                  <Sparkles className="w-6 h-6 text-accent" />
+                </div>
                 <p className="text-sm font-medium text-primary uppercase tracking-wider">
                   {spad.date}
                 </p>
-                <CardTitle className="text-3xl font-serif md:text-4xl text-foreground">
+                <CardTitle className="text-3xl md:text-4xl font-semibold text-foreground">
                   {spad.title}
                 </CardTitle>
               </CardHeader>
 
               <CardContent className="p-6 md:p-10 space-y-10">
-                <div className="relative">
-                  <div className="absolute -left-4 top-0 text-6xl text-primary/20 font-serif leading-none">"</div>
-                  <blockquote className="text-lg md:text-xl text-foreground/90 font-medium italic leading-relaxed pl-4">
+                <div className="relative rounded-2xl bg-muted/30 p-6">
+                  <div className="absolute -left-2 top-2 text-6xl text-primary/20 font-serif leading-none">"</div>
+                  <blockquote className="text-lg md:text-xl text-foreground/90 font-medium italic leading-relaxed pl-6">
                     {spad.quote}
                   </blockquote>
                   <p className="mt-4 text-sm text-muted-foreground font-medium text-right italic">
@@ -73,16 +75,16 @@ export default function SPADPage() {
 
                 <div className="space-y-6">
                   {spad.reading.split('\n\n').map((paragraph, i) => (
-                    <p key={i} className="text-base md:text-lg text-foreground/80 leading-relaxed indent-4">
+                    <p key={i} className="text-base md:text-lg text-foreground/80 leading-relaxed">
                       {paragraph}
                     </p>
                   ))}
                 </div>
 
-                <div className="pt-8 border-t border-primary/10">
-                  <div className="bg-primary/5 p-6 rounded-2xl space-y-3 border border-primary/10">
+                <div className="pt-8 border-t border-border/50">
+                  <div className="bg-gradient-to-br from-primary/10 to-transparent p-6 rounded-2xl space-y-3">
                     <p className="text-sm font-bold text-primary uppercase tracking-widest">
-                      Today's Reflection:
+                      Today's Reflection
                     </p>
                     <p className="text-lg text-foreground leading-relaxed font-medium italic">
                       {spad.reflection}

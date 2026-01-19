@@ -22,14 +22,14 @@ export function JustForToday() {
 
   if (isLoading) {
     return (
-      <Card>
+      <Card className="glass-card border-0 shadow-lg">
         <CardHeader>
-          <Skeleton className="h-6 w-48" />
+          <Skeleton className="h-6 w-48 rounded-lg" />
         </CardHeader>
         <CardContent className="space-y-4">
-          <Skeleton className="h-4 w-full" />
-          <Skeleton className="h-20 w-full" />
-          <Skeleton className="h-4 w-3/4" />
+          <Skeleton className="h-4 w-full rounded-lg" />
+          <Skeleton className="h-24 w-full rounded-xl" />
+          <Skeleton className="h-4 w-3/4 rounded-lg" />
         </CardContent>
       </Card>
     );
@@ -37,9 +37,11 @@ export function JustForToday() {
 
   if (isError || !jft) {
     return (
-      <Card className="bg-muted/30">
-        <CardContent className="p-6 text-center text-muted-foreground">
-          <BookOpen className="w-8 h-8 mx-auto mb-2 opacity-50" />
+      <Card className="glass-card border-0 shadow-lg">
+        <CardContent className="p-8 text-center text-muted-foreground">
+          <div className="w-12 h-12 rounded-2xl bg-muted/50 flex items-center justify-center mx-auto mb-4">
+            <BookOpen className="w-6 h-6 opacity-50" />
+          </div>
           <p>Unable to load today's meditation. Please try again later.</p>
         </CardContent>
       </Card>
@@ -47,34 +49,34 @@ export function JustForToday() {
   }
 
   return (
-    <Card className="overflow-hidden" data-testid="card-jft">
-      <CardHeader className="bg-gradient-to-r from-primary/10 to-accent/10 pb-4">
+    <Card className="glass-card border-0 shadow-xl overflow-hidden" data-testid="card-jft">
+      <CardHeader className="bg-gradient-to-br from-primary/10 to-transparent pb-6 border-b border-border/50">
         <div className="flex items-start justify-between gap-4">
-          <div className="space-y-1">
-            <p className="text-sm text-muted-foreground" data-testid="text-jft-date">
+          <div className="space-y-2">
+            <p className="text-sm font-medium text-primary uppercase tracking-wider" data-testid="text-jft-date">
               {jft.date}
             </p>
-            <CardTitle className="text-xl" data-testid="text-jft-title">
+            <CardTitle className="text-2xl font-semibold" data-testid="text-jft-title">
               {jft.title}
             </CardTitle>
             {jft.page && (
               <p className="text-sm text-muted-foreground">Page {jft.page}</p>
             )}
           </div>
-          <div className="w-10 h-10 rounded-lg bg-primary/20 flex items-center justify-center flex-shrink-0">
-            <BookOpen className="w-5 h-5 text-primary" />
+          <div className="w-12 h-12 rounded-2xl bg-primary/20 flex items-center justify-center flex-shrink-0 shadow-sm">
+            <BookOpen className="w-6 h-6 text-primary" />
           </div>
         </div>
       </CardHeader>
-      <CardContent className="space-y-6 pt-6">
+      <CardContent className="space-y-8 p-6 md:p-8">
         {jft.quote && (
-          <div className="relative pl-4 border-l-2 border-primary/30">
-            <Quote className="absolute -left-3 -top-1 w-5 h-5 text-primary/40 bg-card" />
-            <blockquote className="text-sm italic text-muted-foreground" data-testid="text-jft-quote">
-              "{jft.quote}"
+          <div className="relative rounded-2xl bg-muted/30 p-6">
+            <div className="absolute -left-2 top-2 text-5xl text-primary/20 font-serif leading-none">"</div>
+            <blockquote className="text-base md:text-lg italic text-foreground/90 leading-relaxed pl-4" data-testid="text-jft-quote">
+              {jft.quote}
             </blockquote>
             {jft.source && (
-              <cite className="text-xs text-muted-foreground/70 mt-1 block not-italic">
+              <cite className="text-sm text-muted-foreground mt-3 block text-right italic">
                 {jft.source}
               </cite>
             )}
@@ -83,19 +85,21 @@ export function JustForToday() {
 
         {jft.reading && (
           <div className="prose prose-sm dark:prose-invert max-w-none">
-            <p className="text-sm leading-relaxed text-foreground/90" data-testid="text-jft-reading">
+            <p className="text-base leading-relaxed text-foreground/80" data-testid="text-jft-reading">
               {jft.reading}
             </p>
           </div>
         )}
 
         {jft.justForToday && (
-          <div className="bg-accent/10 rounded-lg p-4 border border-accent/20">
-            <div className="flex items-start gap-3">
-              <Sparkles className="w-5 h-5 text-accent flex-shrink-0 mt-0.5" />
+          <div className="bg-gradient-to-br from-accent/15 to-transparent rounded-2xl p-6">
+            <div className="flex items-start gap-4">
+              <div className="w-10 h-10 rounded-xl bg-accent/20 flex items-center justify-center flex-shrink-0">
+                <Sparkles className="w-5 h-5 text-accent" />
+              </div>
               <div>
-                <p className="text-sm font-semibold text-accent mb-1">Just for Today</p>
-                <p className="text-sm text-foreground/90" data-testid="text-jft-affirmation">
+                <p className="text-sm font-bold text-accent uppercase tracking-wider mb-2">Just for Today</p>
+                <p className="text-base text-foreground/90 leading-relaxed" data-testid="text-jft-affirmation">
                   {jft.justForToday}
                 </p>
               </div>

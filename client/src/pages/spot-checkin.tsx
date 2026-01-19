@@ -10,7 +10,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useMutation, useQueryClient, useQuery } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
-import { Loader2, ArrowLeft } from "lucide-react";
+import { Loader2, ArrowLeft, Target, Calendar } from "lucide-react";
 import { useLocation } from "wouter";
 import { StreakDisplay } from "@/components/streak-display";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -73,36 +73,46 @@ export default function SpotCheckinPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-background pb-8">
+    <div className="min-h-screen bg-gradient-to-br from-background via-background to-muted/30 pb-8">
       <UserHeader />
-      <main className="max-w-2xl mx-auto px-4 pt-8 space-y-6">
-        <Button variant="ghost" onClick={() => setLocation("/")} className="gap-2">
+      <main className="max-w-2xl mx-auto px-4 pt-8 space-y-6 animate-fade-in">
+        <Button variant="ghost" onClick={() => setLocation("/")} className="gap-2" data-testid="button-back">
           <ArrowLeft className="w-4 h-4" /> Back to Dashboard
         </Button>
 
         {profileLoading || meetingsLoading ? (
-          <Skeleton className="h-20 w-full" />
+          <Skeleton className="h-24 w-full rounded-2xl" />
         ) : (
           <div className="space-y-4">
             <StreakDisplay
               currentStreak={profile?.currentStreak || 0}
               longestStreak={profile?.longestStreak || 0}
             />
-            <Card className="bg-primary/5 border-primary/20">
-              <CardContent className="pt-6">
-                <div className="flex items-center justify-between">
-                  <span className="text-sm font-medium text-muted-foreground">Meetings (Last 30 Days)</span>
-                  <span className="text-2xl font-bold text-primary">{meetingsData?.count || 0}</span>
+            <Card className="glass-card border-0 shadow-sm" data-testid="card-meetings-count">
+              <CardContent className="p-5 bg-gradient-to-br from-primary/10 to-transparent">
+                <div className="flex items-center gap-4 flex-wrap">
+                  <div className="w-12 h-12 rounded-2xl bg-primary/20 flex items-center justify-center">
+                    <Calendar className="w-6 h-6 text-primary" />
+                  </div>
+                  <div>
+                    <span className="text-sm font-medium text-muted-foreground uppercase tracking-wider">Meetings (Last 30 Days)</span>
+                    <p className="text-3xl font-bold text-foreground">{meetingsData?.count || 0}</p>
+                  </div>
                 </div>
               </CardContent>
             </Card>
           </div>
         )}
 
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-2xl font-bold">Spot Check-in</CardTitle>
-            <p className="text-muted-foreground italic">A quick reflection to center yourself throughout the day.</p>
+        <Card className="glass-card border-0 shadow-lg">
+          <CardHeader className="pb-4">
+            <div className="flex items-center gap-4 mb-2">
+              <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-chart-4/20 to-chart-4/10 flex items-center justify-center">
+                <Target className="w-6 h-6 text-chart-4" />
+              </div>
+              <CardTitle className="text-2xl font-semibold">Spot Check-in</CardTitle>
+            </div>
+            <p className="text-muted-foreground leading-relaxed">A quick reflection to center yourself throughout the day.</p>
           </CardHeader>
           <CardContent>
             <Form {...form}>
@@ -113,20 +123,21 @@ export default function SpotCheckinPage() {
                     control={form.control}
                     name={q.id as any}
                     render={({ field }) => (
-                      <FormItem className="space-y-3">
-                        <FormLabel className="text-base">{q.label}</FormLabel>
+                      <FormItem className="space-y-3 pb-6 border-b border-border/50 last:border-0 last:pb-0">
+                        <FormLabel className="text-base font-medium">{q.label}</FormLabel>
                         <FormControl>
                           {q.type === "boolean" ? (
                             <RadioGroup
                               onValueChange={(val) => field.onChange(val === "true")}
                               className="flex gap-4"
+                              data-testid={`radio-${q.id}`}
                             >
                               <FormItem className="flex items-center space-x-2 space-y-0">
-                                <FormControl><RadioGroupItem value="true" /></FormControl>
+                                <FormControl><RadioGroupItem value="true" data-testid={`radio-${q.id}-yes`} /></FormControl>
                                 <FormLabel className="font-normal">Yes</FormLabel>
                               </FormItem>
                               <FormItem className="flex items-center space-x-2 space-y-0">
-                                <FormControl><RadioGroupItem value="false" /></FormControl>
+                                <FormControl><RadioGroupItem value="false" data-testid={`radio-${q.id}-no`} /></FormControl>
                                 <FormLabel className="font-normal">No</FormLabel>
                               </FormItem>
                             </RadioGroup>
@@ -135,9 +146,11 @@ export default function SpotCheckinPage() {
                               type="number" 
                               {...field} 
                               onChange={(e) => field.onChange(parseInt(e.target.value) || 0)}
+                              className="bg-muted/30 border-border/50 focus:bg-background transition-colors"
+                              data-testid={`input-${q.id}`}
                             />
                           ) : (
-                            <Textarea {...field} className="min-h-[100px]" />
+                            <Textarea {...field} className="min-h-[100px] bg-muted/30 border-border/50 focus:bg-background transition-colors" data-testid={`input-${q.id}`} />
                           )}
                         </FormControl>
                         <FormMessage />
@@ -146,7 +159,7 @@ export default function SpotCheckinPage() {
                   />
                 ))}
 
-                <Button type="submit" className="w-full" disabled={mutation.isPending}>
+                <Button type="submit" className="w-full btn-glow" disabled={mutation.isPending} data-testid="button-submit-spot">
                   {mutation.isPending ? (
                     <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Saving...</>
                   ) : (

@@ -1,4 +1,4 @@
-import { Sparkles } from "lucide-react";
+import { Leaf } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 
 interface CleanTimeDisplayProps {
@@ -24,19 +24,19 @@ export function CleanTimeDisplay({ sobrietyDate, className }: CleanTimeDisplayPr
   const days = diffDays % 30;
 
   return (
-    <Card className={`bg-gradient-to-br from-primary/10 via-accent/5 to-background border-primary/20 ${className}`}>
-      <CardContent className="p-6">
-        <div className="flex items-center gap-4">
-          <div className="w-14 h-14 rounded-full bg-primary/20 flex items-center justify-center flex-shrink-0">
-            <Sparkles className="w-7 h-7 text-primary" />
+    <Card className={`glass-card border-0 shadow-sm overflow-hidden ${className}`} data-testid="card-clean-time">
+      <CardContent className="p-6 bg-gradient-to-br from-primary/10 via-primary/5 to-transparent">
+        <div className="flex items-center gap-5 flex-wrap">
+          <div className="w-16 h-16 rounded-2xl bg-primary/20 flex items-center justify-center flex-shrink-0 shadow-sm">
+            <Leaf className="w-8 h-8 text-primary" />
           </div>
           <div className="space-y-1">
-            <p className="text-sm font-medium text-muted-foreground">Clean Time</p>
-            <div className="flex items-baseline gap-2 flex-wrap">
-              <span className="text-3xl font-bold text-primary" data-testid="text-clean-days">
+            <p className="text-sm font-medium text-muted-foreground uppercase tracking-wider">Clean Time</p>
+            <div className="flex items-baseline gap-3 flex-wrap">
+              <span className="text-4xl font-bold text-foreground" data-testid="text-clean-days">
                 {diffDays.toLocaleString()}
               </span>
-              <span className="text-lg text-muted-foreground">days</span>
+              <span className="text-lg font-medium text-muted-foreground">days</span>
             </div>
             {diffDays >= 30 && (
               <p className="text-sm text-muted-foreground" data-testid="text-clean-breakdown">

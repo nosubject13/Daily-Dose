@@ -144,6 +144,7 @@ export function SobrietyDateSetup({ currentDate, onComplete }: SobrietyDateSetup
                   setDate(currentDate);
                   setIsEditing(false);
                 }}
+                data-testid="button-cancel-sobriety-date"
               >
                 Cancel
               </Button>

@@ -9,12 +9,13 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useMutation, useQueryClient, useQuery } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
-import { Loader2, ArrowLeft } from "lucide-react";
+import { Loader2, ArrowLeft, ClipboardCheck } from "lucide-react";
 import { useLocation } from "wouter";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { useState } from "react";
 import { StreakDisplay } from "@/components/streak-display";
 import { Skeleton } from "@/components/ui/skeleton";
+import { UserHeader } from "@/components/user-header";
 
 const inventoryQuestions = [
   { id: "amICleanToday", label: "Am I clean today?", type: "boolean" },
@@ -97,14 +98,15 @@ export default function DailyInventoryPage() {
   });
 
   return (
-    <div className="min-h-screen bg-background p-4 sm:p-8">
-      <div className="max-w-2xl mx-auto space-y-6">
-        <Button variant="ghost" onClick={() => setLocation("/")} className="gap-2">
+    <div className="min-h-screen bg-gradient-to-br from-background via-background to-muted/30 pb-8">
+      <UserHeader />
+      <main className="max-w-2xl mx-auto px-4 pt-8 space-y-6 animate-fade-in">
+        <Button variant="ghost" onClick={() => setLocation("/")} className="gap-2" data-testid="button-back">
           <ArrowLeft className="w-4 h-4" /> Back to Dashboard
         </Button>
 
         {profileLoading ? (
-          <Skeleton className="h-20 w-full" />
+          <Skeleton className="h-24 w-full rounded-2xl" />
         ) : (
           <StreakDisplay
             currentStreak={profile?.currentStreak || 0}
@@ -112,16 +114,21 @@ export default function DailyInventoryPage() {
           />
         )}
 
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-2xl font-bold">10th Step Inventory</CardTitle>
-            <p className="text-muted-foreground italic">Dear God, show me what I have done right and wrong today. Show me how I can better live and serve your will tomorrow.</p>
+        <Card className="glass-card border-0 shadow-lg overflow-hidden">
+          <CardHeader className="pb-4">
+            <div className="flex items-center gap-4 mb-2">
+              <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-primary/20 to-primary/10 flex items-center justify-center">
+                <ClipboardCheck className="w-6 h-6 text-primary" />
+              </div>
+              <CardTitle className="text-2xl font-semibold">10th Step Inventory</CardTitle>
+            </div>
+            <p className="text-muted-foreground italic leading-relaxed">Dear God, show me what I have done right and wrong today. Show me how I can better live and serve your will tomorrow.</p>
           </CardHeader>
           <CardContent>
             <Form {...form}>
               <form onSubmit={form.handleSubmit((data) => mutation.mutate(data))} className="space-y-8">
                 {inventoryQuestions.map((q) => (
-                  <div key={q.id} className="space-y-4 border-b pb-6 last:border-0">
+                  <div key={q.id} className="space-y-4 border-b border-border/50 pb-6 last:border-0">
                     {q.type === 'boolean' ? (
                       <div className="space-y-4">
                         <FormField
@@ -134,16 +141,17 @@ export default function DailyInventoryPage() {
                                 <RadioGroup
                                   onValueChange={(val) => field.onChange(val === "true")}
                                   className="flex gap-4"
+                                  data-testid={`radio-${q.id}`}
                                 >
                                   <FormItem className="flex items-center space-x-2 space-y-0">
                                     <FormControl>
-                                      <RadioGroupItem value="true" />
+                                      <RadioGroupItem value="true" data-testid={`radio-${q.id}-yes`} />
                                     </FormControl>
                                     <FormLabel className="font-normal">Yes</FormLabel>
                                   </FormItem>
                                   <FormItem className="flex items-center space-x-2 space-y-0">
                                     <FormControl>
-                                      <RadioGroupItem value="false" />
+                                      <RadioGroupItem value="false" data-testid={`radio-${q.id}-no`} />
                                     </FormControl>
                                     <FormLabel className="font-normal">No</FormLabel>
                                   </FormItem>
@@ -159,7 +167,7 @@ export default function DailyInventoryPage() {
                           onOpenChange={(open) => setOpenSections(prev => ({ ...prev, [q.id]: open }))}
                         >
                           <CollapsibleTrigger asChild>
-                            <Button variant="ghost" size="sm" className="p-0 h-auto text-xs text-muted-foreground">
+                            <Button variant="ghost" size="sm" className="p-0 h-auto text-xs text-muted-foreground" data-testid={`button-toggle-${q.id}`}>
                               {openSections[q.id] ? "Hide reflection" : "Add reflection/details..."}
                             </Button>
                           </CollapsibleTrigger>
@@ -171,7 +179,7 @@ export default function DailyInventoryPage() {
                                 <FormItem>
                                   <FormLabel className="text-xs">{q.elaborationLabel || "Details"}</FormLabel>
                                   <FormControl>
-                                    <Textarea {...field} className="min-h-[80px]" />
+                                    <Textarea {...field} className="min-h-[80px]" data-testid={`input-${q.id}-elaboration`} />
                                   </FormControl>
                                   <FormMessage />
                                 </FormItem>
@@ -188,7 +196,7 @@ export default function DailyInventoryPage() {
                           <FormItem>
                             <FormLabel className="text-base">{q.label}</FormLabel>
                             <FormControl>
-                              <Textarea {...field} className="min-h-[100px]" />
+                              <Textarea {...field} className="min-h-[100px]" data-testid={`input-${q.id}`} />
                             </FormControl>
                             <FormMessage />
                           </FormItem>
@@ -206,7 +214,7 @@ export default function DailyInventoryPage() {
                       <FormItem>
                         <FormLabel className="text-lg font-semibold">NOTES</FormLabel>
                         <FormControl>
-                          <Textarea {...field} className="min-h-[150px]" />
+                          <Textarea {...field} className="min-h-[150px]" data-testid="input-notes" />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -214,7 +222,7 @@ export default function DailyInventoryPage() {
                   />
                 </div>
 
-                <Button type="submit" className="w-full" disabled={mutation.isPending}>
+                <Button type="submit" className="w-full btn-glow" disabled={mutation.isPending} data-testid="button-submit-inventory">
                   {mutation.isPending ? (
                     <>
                       <Loader2 className="mr-2 h-4 w-4 animate-spin" />
@@ -228,7 +236,7 @@ export default function DailyInventoryPage() {
             </Form>
           </CardContent>
         </Card>
-      </div>
+      </main>
     </div>
   );
 }

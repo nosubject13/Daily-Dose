@@ -77,7 +77,7 @@ export function DailyCheckinForm({ existingEntry }: DailyCheckinFormProps) {
         connectedWithHigherPowerElaboration: existingEntry.connectedWithHigherPowerElaboration || "",
       };
     }
-    return {};
+    return {} as ElaborationsState;
   });
   
   const [notes, setNotes] = useState(existingEntry?.notes || "");
