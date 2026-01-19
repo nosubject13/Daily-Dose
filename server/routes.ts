@@ -522,6 +522,16 @@ export async function registerRoutes(
     }
   });
 
+  app.get("/api/spot/meetings-count", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.session.userId;
+      const count = await storage.getMeetingsCountLast30Days(userId);
+      res.json({ count });
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch meetings count" });
+    }
+  });
+
   app.get("/api/spot/today", isAuthenticated, async (req: any, res) => {
     try {
       const userId = req.session.userId;

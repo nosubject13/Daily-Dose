@@ -33,6 +33,7 @@ export interface IStorage {
   
   getSpotCheckin(userId: string, date: string): Promise<SpotCheckin | undefined>;
   createSpotCheckin(checkin: any): Promise<SpotCheckin>;
+  getMeetingsCountLast30Days(userId: string): Promise<number>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -110,6 +111,24 @@ export class DatabaseStorage implements IStorage {
   async createSpotCheckin(checkin: any): Promise<SpotCheckin> {
     const [newCheckin] = await db.insert(spotCheckins).values(checkin).returning();
     return newCheckin;
+  }
+
+  async getMeetingsCountLast30Days(userId: string): Promise<number> {
+    const thirtyDaysAgo = new Date();
+    thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
+    const dateStr = thirtyDaysAgo.toISOString().split('T')[0];
+
+    const results = await db
+      .select()
+      .from(spotCheckins)
+      .where(
+        and(
+          eq(spotCheckins.userId, userId),
+          sql`${spotCheckins.entryDate} >= ${dateStr}`
+        )
+      );
+    
+    return results.reduce((acc, curr) => acc + (curr.meetingsAttended || 0), 0);
   }
 }
 
