@@ -10,7 +10,10 @@ import {
   type InsertDailyEntry,
   type GratitudeEntry,
   type MorningCheckin,
-  type SpotCheckin
+  type SpotCheckin,
+  insertMorningCheckinSchema,
+  insertSpotCheckinSchema,
+  insertGratitudeEntrySchema
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, and, desc } from "drizzle-orm";

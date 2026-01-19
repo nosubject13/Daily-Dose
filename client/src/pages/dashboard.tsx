@@ -21,6 +21,11 @@ export default function Dashboard() {
     enabled: !!user,
   });
 
+  const { data: meetingsData, isLoading: meetingsLoading } = useQuery<{ count: number }>({
+    queryKey: ["/api/spot/meetings-count"],
+    enabled: !!user,
+  });
+
   const { data: todayEntry, isLoading: todayLoading } = useQuery<DailyEntry | null>({
     queryKey: ["/api/entries/today"],
     enabled: !!user,
@@ -37,7 +42,16 @@ export default function Dashboard() {
           {profileLoading ? (
             <Skeleton className="h-24 w-full" />
           ) : profile?.sobrietyDate ? (
-            <CleanTimeDisplay sobrietyDate={profile.sobrietyDate} />
+            <div className="space-y-4">
+              <CleanTimeDisplay sobrietyDate={profile.sobrietyDate} />
+              <div className="bg-primary/5 border border-primary/20 rounded-lg p-4 flex items-center justify-between">
+                <div className="flex items-center gap-2 text-muted-foreground">
+                  <ListTodo className="w-4 h-4" />
+                  <span className="text-sm font-medium">Meetings (Last 30 Days)</span>
+                </div>
+                <span className="text-2xl font-bold text-primary">{meetingsData?.count || 0}</span>
+              </div>
+            </div>
           ) : null}
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
