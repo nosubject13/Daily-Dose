@@ -28,11 +28,12 @@ export default function MorningCheckinPage() {
     resolver: zodResolver(insertMorningCheckinSchema),
     defaultValues: {
       entryDate: new Date().toISOString().split('T')[0],
-      focusOnClean: null as any,
+      rememberWorstDay: null as any,
+      recoveryPlan: "",
+      focusedOnClean: null as any,
       askForGuidance: null as any,
-      willingToStayClean: null as any,
-      planForMeetings: "",
-      prayerOrMeditation: null as any,
+      willingStayClean: null as any,
+      actSelfless: null as any,
     }
   });
 
@@ -51,11 +52,12 @@ export default function MorningCheckinPage() {
   });
 
   const questions = [
-    { id: "focusOnClean", label: "Am I focused on staying clean just for today?", type: "boolean" },
+    { id: "rememberWorstDay", label: "Do I remember my worst day using?", type: "boolean" },
+    { id: "recoveryPlan", label: "What will I do for my recovery today?", type: "text" },
+    { id: "focusedOnClean", label: "Am I focused on staying clean just for today?", type: "boolean" },
     { id: "askForGuidance", label: "Did I ask for guidance from a Higher Power?", type: "boolean" },
-    { id: "willingToStayClean", label: "Am I willing to do whatever it takes to stay clean?", type: "boolean" },
-    { id: "planForMeetings", label: "What is my plan for meetings today?", type: "text" },
-    { id: "prayerOrMeditation", label: "Did I include prayer or meditation in my morning?", type: "boolean" },
+    { id: "willingStayClean", label: "Am I willing to do whatever it takes to stay clean?", type: "boolean" },
+    { id: "actSelfless", label: "Will I act selfless today and make the world a better place?", type: "boolean" },
   ];
 
   return (

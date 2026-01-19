@@ -145,11 +145,12 @@ export const morningCheckins = pgTable("morning_checkins", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   userId: varchar("user_id").notNull(),
   entryDate: date("entry_date").notNull(),
-  focusOnClean: boolean("focus_on_clean"),
+  rememberWorstDay: boolean("remember_worst_day"),
+  recoveryPlan: text("recovery_plan"),
+  focusedOnClean: boolean("focused_on_clean"),
   askForGuidance: boolean("ask_for_guidance"),
-  willingToStayClean: boolean("willing_to_stay_clean"),
-  planForMeetings: text("plan_for_meetings"),
-  prayerOrMeditation: boolean("prayer_or_meditation"),
+  willingStayClean: boolean("willing_stay_clean"),
+  actSelfless: boolean("act_selfless"),
 });
 
 export const spotCheckins = pgTable("spot_checkins", {
