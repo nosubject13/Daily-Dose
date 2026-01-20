@@ -50,17 +50,17 @@ export default function Dashboard() {
       streak: profile?.currentStreak || 0
     },
     { 
-      href: "/inventory", 
-      icon: ClipboardCheck, 
-      title: "10th Step Inventory", 
-      description: "Daily reflection",
-      streak: profile?.currentStreak || 0
-    },
-    { 
       href: "/spot", 
       icon: Target, 
       title: "Spot Check-in", 
       description: "Quick reflection",
+      streak: profile?.currentStreak || 0
+    },
+    { 
+      href: "/inventory", 
+      icon: ClipboardCheck, 
+      title: "10th Step Inventory", 
+      description: "Daily reflection",
       streak: profile?.currentStreak || 0
     },
   ];
