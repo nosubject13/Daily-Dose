@@ -2,7 +2,7 @@ import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { Heart, Calendar, TrendingUp, Shield, Leaf, Users, BookOpen, Sparkles, ArrowRight } from "lucide-react";
+import { Heart, Calendar, Shield, Leaf, Users, BookOpen, Sparkles, ArrowRight } from "lucide-react";
 
 export default function Landing() {
   return (
@@ -127,7 +127,7 @@ export default function Landing() {
             </p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-6">
+          <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
             <Card className="glass-card hover-elevate border-0 shadow-sm" data-testid="card-feature-checkin">
               <CardContent className="p-6 space-y-4">
                 <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-primary/20 to-primary/10 flex items-center justify-center">
@@ -137,19 +137,6 @@ export default function Landing() {
                 <p className="text-muted-foreground">
                   Answer reflection questions each day based on the NA tenth step. 
                   Build a habit of self-reflection.
-                </p>
-              </CardContent>
-            </Card>
-
-            <Card className="glass-card hover-elevate border-0 shadow-sm" data-testid="card-feature-streak">
-              <CardContent className="p-6 space-y-4">
-                <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-accent/20 to-accent/10 flex items-center justify-center">
-                  <TrendingUp className="w-7 h-7 text-accent" />
-                </div>
-                <h3 className="font-semibold text-lg">Track Your Streak</h3>
-                <p className="text-muted-foreground">
-                  See how many consecutive days you've completed your tenth step. 
-                  Celebrate your consistency.
                 </p>
               </CardContent>
             </Card>
