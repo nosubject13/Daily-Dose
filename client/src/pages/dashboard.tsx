@@ -36,10 +36,10 @@ export default function Dashboard() {
 
   const tools = [
     { 
-      href: "/inventory", 
-      icon: ClipboardCheck, 
-      title: "10th Step Inventory", 
-      description: "Daily reflection",
+      href: "/morning", 
+      icon: Sun, 
+      title: "Morning Check-in", 
+      description: "Start your day right",
       streak: profile?.currentStreak || 0
     },
     { 
@@ -50,10 +50,10 @@ export default function Dashboard() {
       streak: profile?.currentStreak || 0
     },
     { 
-      href: "/morning", 
-      icon: Sun, 
-      title: "Morning Check-in", 
-      description: "Start your day right",
+      href: "/inventory", 
+      icon: ClipboardCheck, 
+      title: "10th Step Inventory", 
+      description: "Daily reflection",
       streak: profile?.currentStreak || 0
     },
     { 
