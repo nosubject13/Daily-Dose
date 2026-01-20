@@ -47,8 +47,8 @@ export default function Dashboard() {
     { 
       href: "/spot", 
       icon: Target, 
-      title: "Spot Check-in", 
-      description: "Quick reflection",
+      title: "Nightly Check-in", 
+      description: "End your day right",
       streak: profile?.currentStreak || 0
     },
     { 

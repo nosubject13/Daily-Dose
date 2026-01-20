@@ -54,7 +54,7 @@ export default function SpotCheckinPage() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/profile"] });
       queryClient.invalidateQueries({ queryKey: ["/api/spot/meetings-count"] });
-      toast({ title: "Spot Check Saved", description: "Your spot check-in has been recorded." });
+      toast({ title: "Nightly Check-in Saved", description: "Your nightly check-in has been recorded." });
       setLocation("/");
     },
     onError: (error: Error) => {
@@ -112,9 +112,9 @@ export default function SpotCheckinPage() {
               <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-chart-4/20 to-chart-4/10 flex items-center justify-center">
                 <Target className="w-6 h-6 text-chart-4" />
               </div>
-              <CardTitle className="text-2xl font-semibold">Spot Check-in</CardTitle>
+              <CardTitle className="text-2xl font-semibold">Nightly Check-in</CardTitle>
             </div>
-            <p className="text-muted-foreground leading-relaxed">A quick reflection to center yourself throughout the day.</p>
+            <p className="text-muted-foreground leading-relaxed">End your day with a quick reflection on your recovery.</p>
           </CardHeader>
           <CardContent>
             <Form {...form}>
@@ -165,7 +165,7 @@ export default function SpotCheckinPage() {
                   {mutation.isPending ? (
                     <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Saving...</>
                   ) : (
-                    "Save Spot Check-in"
+                    "Save Nightly Check-in"
                   )}
                 </Button>
               </form>
