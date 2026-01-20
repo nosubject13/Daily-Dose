@@ -29,7 +29,7 @@ export function UserHeader() {
             <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-primary to-primary/80 flex items-center justify-center shadow-lg shadow-primary/20">
               <Leaf className="w-5 h-5 text-primary-foreground" />
             </div>
-            <span className="font-semibold text-lg hidden sm:block tracking-tight">Tenth Step</span>
+            <span className="font-semibold text-lg hidden sm:block tracking-tight">Daily Dose</span>
           </div>
           
           <div className="flex items-center gap-3">
