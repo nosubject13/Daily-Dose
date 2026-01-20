@@ -10,7 +10,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { ClipboardCheck, History, BookOpen, Sparkles, Heart, Sun, Target, Calendar } from "lucide-react";
+import { ClipboardCheck, History, BookOpen, Sparkles, Heart, Sun, Target } from "lucide-react";
 import { Link } from "wouter";
 import type { UserProfile, DailyEntry } from "@shared/schema";
 
@@ -19,11 +19,6 @@ export default function Dashboard() {
 
   const { data: profile, isLoading: profileLoading } = useQuery<UserProfile>({
     queryKey: ["/api/profile"],
-    enabled: !!user,
-  });
-
-  const { data: meetingsData, isLoading: meetingsLoading } = useQuery<{ count: number }>({
-    queryKey: ["/api/spot/meetings-count"],
     enabled: !!user,
   });
 
@@ -74,38 +69,8 @@ export default function Dashboard() {
           {profileLoading ? (
             <Skeleton className="h-32 w-full rounded-2xl" />
           ) : profile?.sobrietyDate ? (
-            <div className="space-y-6 animate-slide-up">
+            <div className="animate-slide-up">
               <CleanTimeDisplay sobrietyDate={profile.sobrietyDate} />
-              
-              <div className="grid grid-cols-2 gap-4">
-                <Card className="glass-card hover-elevate border-0 shadow-sm" data-testid="card-meetings-30">
-                  <CardContent className="p-5">
-                    <div className="flex items-center gap-3 flex-wrap">
-                      <div className="p-2.5 rounded-xl bg-primary/10">
-                        <Calendar className="w-5 h-5 text-primary" />
-                      </div>
-                      <div>
-                        <p className="text-sm text-muted-foreground">Meetings (30 days)</p>
-                        <p className="text-2xl font-semibold text-foreground" data-testid="text-meetings-count">{meetingsData?.count || 0}</p>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-                
-                <Card className="glass-card hover-elevate border-0 shadow-sm" data-testid="card-current-streak">
-                  <CardContent className="p-5">
-                    <div className="flex items-center gap-3 flex-wrap">
-                      <div className="p-2.5 rounded-xl bg-accent/10">
-                        <Sparkles className="w-5 h-5 text-accent" />
-                      </div>
-                      <div>
-                        <p className="text-sm text-muted-foreground">Current Streak</p>
-                        <p className="text-2xl font-semibold text-foreground" data-testid="text-dashboard-streak">{profile?.currentStreak || 0} days</p>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-              </div>
             </div>
           ) : null}
 
