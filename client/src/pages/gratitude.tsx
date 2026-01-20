@@ -14,6 +14,8 @@ import { StreakDisplay } from "@/components/streak-display";
 import { Skeleton } from "@/components/ui/skeleton";
 import { UserHeader } from "@/components/user-header";
 
+const clientGratitudeSchema = insertGratitudeEntrySchema.omit({ userId: true });
+
 export default function GratitudePage() {
   const [, setLocation] = useLocation();
   const { toast } = useToast();
@@ -24,7 +26,7 @@ export default function GratitudePage() {
   });
 
   const form = useForm({
-    resolver: zodResolver(insertGratitudeEntrySchema),
+    resolver: zodResolver(clientGratitudeSchema),
     defaultValues: {
       entryDate: new Date().toISOString().split('T')[0],
       item1: "",
