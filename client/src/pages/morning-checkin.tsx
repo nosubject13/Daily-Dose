@@ -15,6 +15,8 @@ import { StreakDisplay } from "@/components/streak-display";
 import { Skeleton } from "@/components/ui/skeleton";
 import { UserHeader } from "@/components/user-header";
 
+const clientMorningCheckinSchema = insertMorningCheckinSchema.omit({ userId: true });
+
 export default function MorningCheckinPage() {
   const [, setLocation] = useLocation();
   const { toast } = useToast();
@@ -25,7 +27,7 @@ export default function MorningCheckinPage() {
   });
 
   const form = useForm({
-    resolver: zodResolver(insertMorningCheckinSchema),
+    resolver: zodResolver(clientMorningCheckinSchema),
     defaultValues: {
       entryDate: new Date().toISOString().split('T')[0],
       rememberWorstDay: null as any,

@@ -16,6 +16,8 @@ import { StreakDisplay } from "@/components/streak-display";
 import { Skeleton } from "@/components/ui/skeleton";
 import { UserHeader } from "@/components/user-header";
 
+const clientSpotCheckinSchema = insertSpotCheckinSchema.omit({ userId: true });
+
 export default function SpotCheckinPage() {
   const [, setLocation] = useLocation();
   const { toast } = useToast();
@@ -30,7 +32,7 @@ export default function SpotCheckinPage() {
   });
 
   const form = useForm({
-    resolver: zodResolver(insertSpotCheckinSchema),
+    resolver: zodResolver(clientSpotCheckinSchema),
     defaultValues: {
       entryDate: new Date().toISOString().split('T')[0],
       wasIClean: null as any,
