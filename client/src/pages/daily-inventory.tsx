@@ -17,6 +17,8 @@ import { StreakDisplay } from "@/components/streak-display";
 import { Skeleton } from "@/components/ui/skeleton";
 import { UserHeader } from "@/components/user-header";
 
+const clientDailyEntrySchema = insertDailyEntrySchema.omit({ userId: true });
+
 const inventoryQuestions = [
   { id: "amICleanToday", label: "Am I clean today?", type: "boolean" },
   { id: "actedDifferently", label: "How have I acted differently?", type: "text" },
@@ -71,7 +73,7 @@ export default function DailyInventoryPage() {
   });
 
   const form = useForm({
-    resolver: zodResolver(insertDailyEntrySchema),
+    resolver: zodResolver(clientDailyEntrySchema),
     defaultValues: {
       entryDate: new Date().toISOString().split('T')[0],
       notes: "",
