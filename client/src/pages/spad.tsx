@@ -67,15 +67,19 @@ export default function SPADPage() {
               </CardHeader>
 
               <CardContent className="p-6 md:p-10 space-y-10">
-                <div className="relative rounded-2xl bg-muted/30 p-6">
-                  <div className="absolute -left-2 top-2 text-6xl text-primary/20 font-serif leading-none">"</div>
-                  <blockquote className="text-lg md:text-xl text-foreground/90 font-medium italic leading-relaxed pl-6">
-                    {spad.quote}
-                  </blockquote>
-                  <p className="mt-4 text-sm text-muted-foreground font-medium text-right italic">
-                    {spad.source}
-                  </p>
-                </div>
+                {spad.quote && (
+                  <div className="relative rounded-2xl bg-muted/30 p-6">
+                    <div className="absolute -left-2 top-2 text-6xl text-primary/20 font-serif leading-none">"</div>
+                    <blockquote className="text-lg md:text-xl text-foreground/90 font-medium italic leading-relaxed pl-6">
+                      {spad.quote}
+                    </blockquote>
+                    {spad.source && (
+                      <p className="mt-4 text-sm text-muted-foreground font-medium text-right italic">
+                        {spad.source}
+                      </p>
+                    )}
+                  </div>
+                )}
 
                 <div className="space-y-6">
                   {spad.reading.split('\n\n').map((paragraph, i) => (
