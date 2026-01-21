@@ -6,7 +6,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
-import { Loader2, Leaf, Eye, EyeOff } from "lucide-react";
+import { Loader2, Eye, EyeOff } from "lucide-react";
+import logoImage from "@assets/dailydoese_1769021877535.jpg";
 
 export default function Login() {
   const [, setLocation] = useLocation();
@@ -48,8 +49,8 @@ export default function Login() {
       </div>
       <Card className="relative w-full max-w-md glass-card border-0 shadow-xl animate-scale-in">
         <CardHeader className="text-center pb-4">
-          <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-primary to-primary/80 flex items-center justify-center mx-auto mb-4 shadow-lg shadow-primary/20">
-            <Leaf className="w-7 h-7 text-primary-foreground" />
+          <div className="w-14 h-14 rounded-2xl overflow-hidden mx-auto mb-4 shadow-lg">
+            <img src={logoImage} alt="Daily Dose" className="w-14 h-14 object-cover" />
           </div>
           <CardTitle className="text-2xl font-semibold">Welcome Back</CardTitle>
           <CardDescription className="text-base">

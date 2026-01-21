@@ -1,5 +1,5 @@
-import { Leaf } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
+import logoImage from "@assets/dailydoese_1769021877535.jpg";
 
 interface CleanTimeDisplayProps {
   sobrietyDate: string | null;
@@ -27,8 +27,8 @@ export function CleanTimeDisplay({ sobrietyDate, className }: CleanTimeDisplayPr
     <Card className={`glass-card border-0 shadow-sm overflow-hidden ${className}`} data-testid="card-clean-time">
       <CardContent className="p-6 bg-gradient-to-br from-primary/10 via-primary/5 to-transparent">
         <div className="flex items-center gap-5 flex-wrap">
-          <div className="w-16 h-16 rounded-2xl bg-primary/20 flex items-center justify-center flex-shrink-0 shadow-sm">
-            <Leaf className="w-8 h-8 text-primary" />
+          <div className="w-16 h-16 rounded-2xl overflow-hidden flex-shrink-0 shadow-sm">
+            <img src={logoImage} alt="Daily Dose" className="w-16 h-16 object-cover" />
           </div>
           <div className="space-y-1">
             <p className="text-sm font-medium text-muted-foreground uppercase tracking-wider">Clean Time</p>

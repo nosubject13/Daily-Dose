@@ -2,7 +2,9 @@ import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { Heart, Calendar, Shield, Leaf, Users, BookOpen, Sparkles, ArrowRight } from "lucide-react";
+import { Heart, Calendar, Shield, Users, BookOpen, Sparkles, ArrowRight } from "lucide-react";
+import logoImage from "@assets/dailydoese_1769021877535.jpg";
+import { Sun } from "lucide-react";
 
 export default function Landing() {
   return (
@@ -11,9 +13,7 @@ export default function Landing() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16 gap-4">
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-primary to-primary/80 flex items-center justify-center shadow-lg shadow-primary/20">
-                <Leaf className="w-5 h-5 text-primary-foreground" />
-              </div>
+              <img src={logoImage} alt="Daily Dose" className="w-9 h-9 rounded-xl shadow-lg" />
               <span className="font-semibold text-lg tracking-tight">Daily Dose</span>
             </div>
             <div className="flex items-center gap-2">
@@ -43,7 +43,7 @@ export default function Landing() {
           <div className="grid lg:grid-cols-2 gap-12 items-center min-h-[calc(100vh-12rem)]">
             <div className="space-y-8 animate-slide-up">
               <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-medium">
-                <Leaf className="w-4 h-4" />
+                <Sun className="w-4 h-4" />
                 <span>Recovery Made Simple</span>
               </div>
               
@@ -92,8 +92,8 @@ export default function Landing() {
               <Card className="relative glass-card border-0 shadow-xl">
                 <CardContent className="p-8 space-y-6">
                   <div className="text-center space-y-3">
-                    <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-primary/20 to-primary/10 mb-4">
-                      <Leaf className="w-8 h-8 text-primary" />
+                    <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl overflow-hidden mb-4">
+                      <img src={logoImage} alt="Daily Dose" className="w-16 h-16 object-cover" />
                     </div>
                     <h3 className="text-2xl font-semibold">Today's Reflection</h3>
                     <p className="text-muted-foreground">Take a moment to reflect on your day</p>
