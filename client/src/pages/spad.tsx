@@ -54,12 +54,16 @@ export default function SPADPage() {
                 <div className="w-12 h-12 rounded-2xl bg-accent/20 flex items-center justify-center mx-auto mb-2">
                   <Sparkles className="w-6 h-6 text-accent" />
                 </div>
-                <p className="text-sm font-medium text-primary uppercase tracking-wider">
-                  {spad.date}
-                </p>
-                <CardTitle className="text-3xl md:text-4xl font-semibold text-foreground">
-                  {spad.title}
-                </CardTitle>
+                {spad.date && (
+                  <p className="text-sm font-medium text-primary uppercase tracking-wider">
+                    {spad.date}
+                  </p>
+                )}
+                {spad.title && (
+                  <CardTitle className="text-3xl md:text-4xl font-semibold text-foreground">
+                    {spad.title}
+                  </CardTitle>
+                )}
               </CardHeader>
 
               <CardContent className="p-6 md:p-10 space-y-10">
