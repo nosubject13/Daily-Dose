@@ -42,7 +42,6 @@ export default function SpotCheckinPage() {
       focusedOnPresent: null as any,
       lostSpiritualPerspective: null as any,
       holdingResentments: null as any,
-      doForOthers: "",
       meetingsAttended: 0,
     }
   });
@@ -70,7 +69,6 @@ export default function SpotCheckinPage() {
     { id: "focusedOnPresent", label: "Was I focused on the present?", type: "boolean" },
     { id: "lostSpiritualPerspective", label: "Did I lose spiritual perspective today?", type: "boolean" },
     { id: "holdingResentments", label: "Am I holding on to resentments?", type: "boolean" },
-    { id: "doForOthers", label: "What will I do for others today?", type: "text" },
     { id: "meetingsAttended", label: "How many meetings did I attend today?", type: "number" },
   ];
 
