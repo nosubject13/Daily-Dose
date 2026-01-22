@@ -9,8 +9,9 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useMutation, useQueryClient, useQuery } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
-import { Loader2, ArrowLeft, Sun } from "lucide-react";
+import { Loader2, ArrowLeft } from "lucide-react";
 import { useLocation } from "wouter";
+import morningSunriseIcon from "@/assets/icons/morning-sunrise-3d.png";
 import { StreakDisplay } from "@/components/streak-display";
 import { Skeleton } from "@/components/ui/skeleton";
 import { UserHeader } from "@/components/user-header";
@@ -80,8 +81,8 @@ export default function MorningCheckinPage() {
         <Card className="glass-card border-0 shadow-lg">
           <CardHeader className="pb-4">
             <div className="flex items-center gap-4 mb-2">
-              <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-chart-3/20 to-chart-3/10 flex items-center justify-center shadow-lg ring-1 ring-chart-3/20" style={{ filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.3))' }}>
-                <Sun className="w-6 h-6 text-chart-3 drop-shadow-sm" />
+              <div className="w-12 h-12 rounded-2xl overflow-hidden shadow-lg" style={{ filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.3))' }}>
+                <img src={morningSunriseIcon} alt="Morning Check-in" className="w-full h-full object-cover" />
               </div>
               <CardTitle className="text-2xl font-semibold">Morning Check-in</CardTitle>
             </div>

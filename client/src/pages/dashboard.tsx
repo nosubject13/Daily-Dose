@@ -10,8 +10,12 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { ClipboardCheck, History, BookOpen, Sparkles, Heart, Sun, Target } from "lucide-react";
+import { ClipboardCheck, History, BookOpen, Sparkles } from "lucide-react";
 import { Link } from "wouter";
+import morningSunriseIcon from "@/assets/icons/morning-sunrise-3d.png";
+import gratitudeHeartIcon from "@/assets/icons/gratitude-heart-3d.png";
+import nightlyMoonIcon from "@/assets/icons/nightly-moon-3d.png";
+import inventoryChecklistIcon from "@/assets/icons/inventory-checklist-3d.png";
 import type { UserProfile, DailyEntry } from "@shared/schema";
 
 export default function Dashboard() {
@@ -32,28 +36,28 @@ export default function Dashboard() {
   const tools = [
     { 
       href: "/morning", 
-      icon: Sun, 
+      iconSrc: morningSunriseIcon, 
       title: "Morning Check-in", 
       description: "Start your day right",
       streak: profile?.currentStreak || 0
     },
     { 
       href: "/gratitude", 
-      icon: Heart, 
+      iconSrc: gratitudeHeartIcon, 
       title: "Gratitude List", 
       description: "Count your blessings",
       streak: profile?.currentStreak || 0
     },
     { 
       href: "/spot", 
-      icon: Target, 
+      iconSrc: nightlyMoonIcon, 
       title: "Nightly Check-in", 
       description: "End your day right",
       streak: profile?.currentStreak || 0
     },
     { 
       href: "/inventory", 
-      icon: ClipboardCheck, 
+      iconSrc: inventoryChecklistIcon, 
       title: "10th Step Inventory", 
       description: "Daily reflection",
       streak: profile?.currentStreak || 0
@@ -144,8 +148,8 @@ export default function Dashboard() {
                       >
                         <CardContent className="p-6 flex flex-col h-full">
                           <div className="flex items-start justify-between gap-2 flex-wrap mb-4">
-                            <div className="p-3 rounded-xl bg-gradient-to-br from-primary/20 to-primary/10 shadow-lg ring-1 ring-primary/20" style={{ filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.3))' }}>
-                              <tool.icon className="w-6 h-6 text-primary drop-shadow-sm" />
+                            <div className="w-14 h-14 rounded-xl overflow-hidden shadow-lg" style={{ filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.3))' }}>
+                              <img src={tool.iconSrc} alt={tool.title} className="w-full h-full object-cover" />
                             </div>
                             {tool.streak > 0 && (
                               <div className="px-2.5 py-1 rounded-full bg-primary/10 text-primary text-xs font-medium">

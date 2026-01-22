@@ -9,8 +9,9 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useMutation, useQueryClient, useQuery } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
-import { Loader2, ArrowLeft, ClipboardCheck } from "lucide-react";
+import { Loader2, ArrowLeft } from "lucide-react";
 import { useLocation } from "wouter";
+import inventoryChecklistIcon from "@/assets/icons/inventory-checklist-3d.png";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { useState } from "react";
 import { StreakDisplay } from "@/components/streak-display";
@@ -119,8 +120,8 @@ export default function DailyInventoryPage() {
         <Card className="glass-card border-0 shadow-lg overflow-hidden">
           <CardHeader className="pb-4">
             <div className="flex items-center gap-4 mb-2">
-              <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-primary/20 to-primary/10 flex items-center justify-center shadow-lg ring-1 ring-primary/20" style={{ filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.3))' }}>
-                <ClipboardCheck className="w-6 h-6 text-primary drop-shadow-sm" />
+              <div className="w-12 h-12 rounded-2xl overflow-hidden shadow-lg" style={{ filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.3))' }}>
+                <img src={inventoryChecklistIcon} alt="10th Step Inventory" className="w-full h-full object-cover" />
               </div>
               <CardTitle className="text-2xl font-semibold">10th Step Inventory</CardTitle>
             </div>
