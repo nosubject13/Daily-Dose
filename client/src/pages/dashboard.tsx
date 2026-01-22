@@ -10,8 +10,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { ClipboardCheck, History, BookOpen, Sparkles, Sun, Target } from "lucide-react";
-import gratitudeLogo from "@assets/gratitude_2_1769103849374.png";
+import { ClipboardCheck, History, BookOpen, Sparkles, Heart, Sun, Target } from "lucide-react";
 import { Link } from "wouter";
 import type { UserProfile, DailyEntry } from "@shared/schema";
 
@@ -40,8 +39,7 @@ export default function Dashboard() {
     },
     { 
       href: "/gratitude", 
-      icon: null, 
-      image: gratitudeLogo,
+      icon: Heart, 
       title: "Gratitude List", 
       description: "Count your blessings",
       streak: profile?.currentStreak || 0
@@ -147,11 +145,7 @@ export default function Dashboard() {
                         <CardContent className="p-6 flex flex-col h-full">
                           <div className="flex items-start justify-between gap-2 flex-wrap mb-4">
                             <div className="p-3 rounded-xl bg-primary/10">
-                              {tool.image ? (
-                                <img src={tool.image} alt={tool.title} className="w-6 h-6 object-contain" />
-                              ) : (
-                                tool.icon && <tool.icon className="w-6 h-6 text-primary" />
-                              )}
+                              <tool.icon className="w-6 h-6 text-primary" />
                             </div>
                             {tool.streak > 0 && (
                               <div className="px-2.5 py-1 rounded-full bg-primary/10 text-primary text-xs font-medium">

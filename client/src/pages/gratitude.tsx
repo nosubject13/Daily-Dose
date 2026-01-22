@@ -8,8 +8,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useMutation, useQueryClient, useQuery } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
-import { Loader2, ArrowLeft } from "lucide-react";
-import gratitudeLogo from "@assets/gratitude_2_1769103849374.png";
+import { Loader2, ArrowLeft, Heart } from "lucide-react";
 import { useLocation } from "wouter";
 import { StreakDisplay } from "@/components/streak-display";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -72,7 +71,9 @@ export default function GratitudePage() {
         <Card className="glass-card border-0 shadow-lg">
           <CardHeader className="pb-4">
             <div className="flex items-center gap-4 mb-2">
-              <img src={gratitudeLogo} alt="Gratitude" className="w-12 h-12 object-contain" />
+              <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-accent/20 to-accent/10 flex items-center justify-center">
+                <Heart className="w-6 h-6 text-accent" />
+              </div>
               <CardTitle className="text-2xl font-semibold">Gratitude List</CardTitle>
             </div>
             <p className="text-muted-foreground leading-relaxed">List 5 things you are grateful for today.</p>
