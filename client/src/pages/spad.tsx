@@ -3,8 +3,9 @@ import { UserHeader } from "@/components/user-header";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { ArrowLeft, Sparkles } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { useLocation } from "wouter";
+import spadIcon from "@/assets/icons/spad-icon.png";
 
 interface SPADContent {
   date: string;
@@ -51,8 +52,8 @@ export default function SPADPage() {
           ) : spad ? (
             <Card className="glass-card border-0 shadow-xl overflow-hidden">
               <CardHeader className="text-center space-y-3 pb-8 border-b border-border/50 bg-gradient-to-br from-accent/10 to-transparent">
-                <div className="w-12 h-12 rounded-2xl bg-accent/20 flex items-center justify-center mx-auto mb-2">
-                  <Sparkles className="w-6 h-6 text-accent" />
+                <div className="w-16 h-16 rounded-2xl overflow-hidden mx-auto mb-2 shadow-lg" style={{ filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.3))' }}>
+                  <img src={spadIcon} alt="SPAD" className="w-full h-full object-cover" />
                 </div>
                 {spad.date && (
                   <p className="text-sm font-medium text-primary uppercase tracking-wider">

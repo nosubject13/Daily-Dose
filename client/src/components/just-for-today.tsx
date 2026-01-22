@@ -1,7 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
-import { BookOpen, Quote, Sparkles } from "lucide-react";
+import { BookOpen, Sparkles } from "lucide-react";
+import jftIcon from "@/assets/icons/jft-icon.png";
 
 interface JFTContent {
   date: string;
@@ -63,8 +64,8 @@ export function JustForToday() {
               <p className="text-sm text-muted-foreground">Page {jft.page}</p>
             )}
           </div>
-          <div className="w-12 h-12 rounded-2xl bg-primary/20 flex items-center justify-center flex-shrink-0 shadow-sm">
-            <BookOpen className="w-6 h-6 text-primary" />
+          <div className="w-14 h-14 rounded-2xl overflow-hidden flex-shrink-0 shadow-lg" style={{ filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.3))' }}>
+            <img src={jftIcon} alt="Just For Today" className="w-full h-full object-cover" />
           </div>
         </div>
       </CardHeader>

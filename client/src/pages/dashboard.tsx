@@ -10,9 +10,11 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { ClipboardCheck, History, BookOpen, Sparkles } from "lucide-react";
+import { ClipboardCheck, History } from "lucide-react";
 import { Link } from "wouter";
 import morningSunriseIcon from "@/assets/icons/morning-sunrise-3d.png";
+import jftIcon from "@/assets/icons/jft-icon.png";
+import spadIcon from "@/assets/icons/spad-icon.png";
 import gratitudeHeartIcon from "@/assets/icons/gratitude-heart-3d.png";
 import nightlyMoonIcon from "@/assets/icons/nightly-moon-3d.png";
 import inventoryChecklistIcon from "@/assets/icons/inventory-checklist-3d.png";
@@ -83,8 +85,8 @@ export default function Dashboard() {
             <Link href="/jft" data-testid="link-jft">
               <Card className="glass-card hover-elevate cursor-pointer border-0 shadow-sm" data-testid="card-jft-nav">
                 <CardContent className="p-5 flex items-center gap-4 flex-wrap">
-                  <div className="p-3 rounded-xl bg-primary/10">
-                    <BookOpen className="w-6 h-6 text-primary" />
+                  <div className="w-12 h-12 rounded-xl overflow-hidden shadow-lg" style={{ filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.3))' }}>
+                    <img src={jftIcon} alt="Just For Today" className="w-full h-full object-cover" />
                   </div>
                   <div>
                     <p className="font-semibold text-foreground">Just For Today</p>
@@ -96,8 +98,8 @@ export default function Dashboard() {
             <Link href="/spad" data-testid="link-spad">
               <Card className="glass-card hover-elevate cursor-pointer border-0 shadow-sm" data-testid="card-spad-nav">
                 <CardContent className="p-5 flex items-center gap-4 flex-wrap">
-                  <div className="p-3 rounded-xl bg-accent/10">
-                    <Sparkles className="w-6 h-6 text-accent" />
+                  <div className="w-12 h-12 rounded-xl overflow-hidden shadow-lg" style={{ filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.3))' }}>
+                    <img src={spadIcon} alt="SPAD" className="w-full h-full object-cover" />
                   </div>
                   <div>
                     <p className="font-semibold text-foreground">SPAD</p>
