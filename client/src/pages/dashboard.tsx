@@ -16,6 +16,7 @@ import morningSunriseIcon from "@/assets/icons/morning-sunrise-3d.png";
 import gratitudeHeartIcon from "@/assets/icons/gratitude-heart-3d.png";
 import nightlyMoonIcon from "@/assets/icons/nightly-moon-3d.png";
 import inventoryChecklistIcon from "@/assets/icons/inventory-checklist-3d.png";
+import emergencyIcon from "@/assets/icons/emergency-response-3d.png";
 import type { UserProfile, DailyEntry } from "@shared/schema";
 
 export default function Dashboard() {
@@ -176,6 +177,25 @@ export default function Dashboard() {
               <EntryHistory />
             </TabsContent>
           </Tabs>
+
+          <div className="animate-slide-up" style={{ animationDelay: '0.3s' }}>
+            <Link href="/emergency" data-testid="link-emergency">
+              <Card className="glass-card hover-elevate cursor-pointer border-0 shadow-sm border-l-4 border-l-destructive/50" data-testid="card-emergency">
+                <CardContent className="p-6 flex items-center gap-4 flex-wrap">
+                  <div className="w-14 h-14 rounded-xl overflow-hidden shadow-lg" style={{ filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.3))' }}>
+                    <img src={emergencyIcon} alt="4th Step Emergency Response" className="w-full h-full object-cover" />
+                  </div>
+                  <div className="flex-1">
+                    <h3 className="font-semibold text-lg text-foreground">4th Step Emergency Response</h3>
+                    <p className="text-sm text-muted-foreground">When you're activated, work through 7 grounding questions</p>
+                  </div>
+                  <Button className="btn-glow" data-testid="button-start-emergency">
+                    Start
+                  </Button>
+                </CardContent>
+              </Card>
+            </Link>
+          </div>
         </div>
       </main>
     </div>

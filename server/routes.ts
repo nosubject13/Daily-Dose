@@ -554,5 +554,21 @@ export async function registerRoutes(
     }
   });
 
+  app.post("/api/emergency-response", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.session.userId;
+      const today = new Date().toISOString().split('T')[0];
+      const response = await storage.createEmergencyResponse({ 
+        ...req.body, 
+        userId,
+        entryDate: today 
+      });
+      res.status(201).json(response);
+    } catch (error) {
+      console.error("Error creating emergency response:", error);
+      res.status(500).json({ message: "Failed to create emergency response" });
+    }
+  });
+
   return httpServer;
 }

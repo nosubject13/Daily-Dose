@@ -180,6 +180,23 @@ export const spotCheckinsRelations = relations(spotCheckins, ({ one }) => ({
   user: one(userProfiles, { fields: [spotCheckins.userId], references: [userProfiles.userId] }),
 }));
 
+export const emergencyResponses = pgTable("emergency_responses", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").notNull(),
+  entryDate: date("entry_date").notNull(),
+  whatHappened: text("what_happened"),
+  currentFeelings: text("current_feelings"),
+  partThreatened: text("part_threatened"),
+  dishonestFearfulSelfCentered: text("dishonest_fearful_self_centered"),
+  myPartNotMyPart: text("my_part_not_my_part"),
+  surrenderLooksLike: text("surrender_looks_like"),
+  recoveryAction: text("recovery_action"),
+});
+
+export const emergencyResponsesRelations = relations(emergencyResponses, ({ one }) => ({
+  user: one(userProfiles, { fields: [emergencyResponses.userId], references: [userProfiles.userId] }),
+}));
+
 export const insertUserProfileSchema = createInsertSchema(userProfiles).omit({
   id: true,
 });
@@ -191,6 +208,7 @@ export const insertDailyEntrySchema = createInsertSchema(dailyEntries).omit({
 export const insertGratitudeEntrySchema = createInsertSchema(gratitudeEntries).omit({ id: true });
 export const insertMorningCheckinSchema = createInsertSchema(morningCheckins).omit({ id: true });
 export const insertSpotCheckinSchema = createInsertSchema(spotCheckins).omit({ id: true });
+export const insertEmergencyResponseSchema = createInsertSchema(emergencyResponses).omit({ id: true });
 
 export type InsertUserProfile = z.infer<typeof insertUserProfileSchema>;
 export type UserProfile = typeof userProfiles.$inferSelect;
@@ -199,3 +217,4 @@ export type DailyEntry = typeof dailyEntries.$inferSelect;
 export type GratitudeEntry = typeof gratitudeEntries.$inferSelect;
 export type MorningCheckin = typeof morningCheckins.$inferSelect;
 export type SpotCheckin = typeof spotCheckins.$inferSelect;
+export type EmergencyResponse = typeof emergencyResponses.$inferSelect;

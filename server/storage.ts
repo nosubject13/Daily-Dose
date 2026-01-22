@@ -4,6 +4,7 @@ import {
   gratitudeEntries,
   morningCheckins,
   spotCheckins,
+  emergencyResponses,
   type UserProfile, 
   type InsertUserProfile,
   type DailyEntry,
@@ -11,12 +12,13 @@ import {
   type GratitudeEntry,
   type MorningCheckin,
   type SpotCheckin,
+  type EmergencyResponse,
   insertMorningCheckinSchema,
   insertSpotCheckinSchema,
   insertGratitudeEntrySchema
 } from "@shared/schema";
 import { db } from "./db";
-import { eq, and, desc } from "drizzle-orm";
+import { eq, and, desc, sql } from "drizzle-orm";
 
 export interface IStorage {
   getProfile(userId: string): Promise<UserProfile | undefined>;
@@ -37,6 +39,8 @@ export interface IStorage {
   getSpotCheckin(userId: string, date: string): Promise<SpotCheckin | undefined>;
   createSpotCheckin(checkin: any): Promise<SpotCheckin>;
   getMeetingsCountLast30Days(userId: string): Promise<number>;
+  
+  createEmergencyResponse(response: any): Promise<EmergencyResponse>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -132,6 +136,11 @@ export class DatabaseStorage implements IStorage {
       );
     
     return results.reduce((acc, curr) => acc + (curr.meetingsAttended || 0), 0);
+  }
+
+  async createEmergencyResponse(response: any): Promise<EmergencyResponse> {
+    const [newResponse] = await db.insert(emergencyResponses).values(response).returning();
+    return newResponse;
   }
 }
 
