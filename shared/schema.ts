@@ -150,7 +150,7 @@ export const morningCheckins = pgTable("morning_checkins", {
   focusedOnClean: boolean("focused_on_clean"),
   askForGuidance: boolean("ask_for_guidance"),
   willingStayClean: boolean("willing_stay_clean"),
-  actSelfless: boolean("act_selfless"),
+  actSelfless: text("act_selfless"),
 });
 
 export const spotCheckins = pgTable("spot_checkins", {

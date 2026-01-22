@@ -34,7 +34,7 @@ export default function MorningCheckinPage() {
       focusedOnClean: null as any,
       askForGuidance: null as any,
       willingStayClean: null as any,
-      actSelfless: null as any,
+      actSelfless: "",
     }
   });
 
@@ -57,7 +57,7 @@ export default function MorningCheckinPage() {
     { id: "focusedOnClean", label: "Am I focused on staying clean just for today?", type: "boolean" },
     { id: "askForGuidance", label: "Did I ask for guidance from a Higher Power?", type: "boolean" },
     { id: "willingStayClean", label: "Am I willing to do whatever it takes to stay clean?", type: "boolean" },
-    { id: "actSelfless", label: "Will I act selfless today and make the world a better place?", type: "boolean" },
+    { id: "actSelfless", label: "How will I act selflessly today?", type: "text" },
   ];
 
   return (
