@@ -13,7 +13,7 @@ export default function Landing() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16 gap-4">
             <div className="flex items-center gap-3">
-              <img src={logoImage} alt="Daily Dose" className="w-9 h-9 rounded-xl shadow-lg" />
+              <img src={logoImage} alt="Daily Dose" className="w-9 h-9 rounded-xl shadow-lg ring-1 ring-black/10 dark:ring-white/10" style={{ filter: 'drop-shadow(0 4px 6px rgba(0,0,0,0.3))' }} />
               <span className="font-semibold text-lg tracking-tight">Daily Dose</span>
             </div>
             <div className="flex items-center gap-2">
@@ -93,7 +93,7 @@ export default function Landing() {
                 <CardContent className="p-8 space-y-6">
                   <div className="text-center space-y-3">
                     <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl overflow-hidden mb-4">
-                      <img src={logoImage} alt="Daily Dose" className="w-16 h-16 object-cover" />
+                      <img src={logoImage} alt="Daily Dose" className="w-16 h-16 object-cover rounded-2xl shadow-lg ring-1 ring-black/10 dark:ring-white/10" style={{ filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.3))' }} />
                     </div>
                     <h3 className="text-2xl font-semibold">Today's Reflection</h3>
                     <p className="text-muted-foreground">Take a moment to reflect on your day</p>
