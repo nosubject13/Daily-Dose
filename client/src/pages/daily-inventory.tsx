@@ -119,8 +119,8 @@ export default function DailyInventoryPage() {
         <Card className="glass-card border-0 shadow-lg overflow-hidden">
           <CardHeader className="pb-4">
             <div className="flex items-center gap-4 mb-2">
-              <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-primary/20 to-primary/10 flex items-center justify-center">
-                <ClipboardCheck className="w-6 h-6 text-primary" />
+              <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-primary/20 to-primary/10 flex items-center justify-center shadow-lg ring-1 ring-primary/20" style={{ filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.3))' }}>
+                <ClipboardCheck className="w-6 h-6 text-primary drop-shadow-sm" />
               </div>
               <CardTitle className="text-2xl font-semibold">10th Step Inventory</CardTitle>
             </div>

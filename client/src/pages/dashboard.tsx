@@ -144,8 +144,8 @@ export default function Dashboard() {
                       >
                         <CardContent className="p-6 flex flex-col h-full">
                           <div className="flex items-start justify-between gap-2 flex-wrap mb-4">
-                            <div className="p-3 rounded-xl bg-primary/10">
-                              <tool.icon className="w-6 h-6 text-primary" />
+                            <div className="p-3 rounded-xl bg-gradient-to-br from-primary/20 to-primary/10 shadow-lg ring-1 ring-primary/20" style={{ filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.3))' }}>
+                              <tool.icon className="w-6 h-6 text-primary drop-shadow-sm" />
                             </div>
                             {tool.streak > 0 && (
                               <div className="px-2.5 py-1 rounded-full bg-primary/10 text-primary text-xs font-medium">

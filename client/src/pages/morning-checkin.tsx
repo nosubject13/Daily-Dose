@@ -80,8 +80,8 @@ export default function MorningCheckinPage() {
         <Card className="glass-card border-0 shadow-lg">
           <CardHeader className="pb-4">
             <div className="flex items-center gap-4 mb-2">
-              <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-chart-3/20 to-chart-3/10 flex items-center justify-center">
-                <Sun className="w-6 h-6 text-chart-3" />
+              <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-chart-3/20 to-chart-3/10 flex items-center justify-center shadow-lg ring-1 ring-chart-3/20" style={{ filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.3))' }}>
+                <Sun className="w-6 h-6 text-chart-3 drop-shadow-sm" />
               </div>
               <CardTitle className="text-2xl font-semibold">Morning Check-in</CardTitle>
             </div>

@@ -71,8 +71,8 @@ export default function GratitudePage() {
         <Card className="glass-card border-0 shadow-lg">
           <CardHeader className="pb-4">
             <div className="flex items-center gap-4 mb-2">
-              <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-accent/20 to-accent/10 flex items-center justify-center">
-                <Heart className="w-6 h-6 text-accent" />
+              <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-accent/20 to-accent/10 flex items-center justify-center shadow-lg ring-1 ring-accent/20" style={{ filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.3))' }}>
+                <Heart className="w-6 h-6 text-accent drop-shadow-sm" />
               </div>
               <CardTitle className="text-2xl font-semibold">Gratitude List</CardTitle>
             </div>
