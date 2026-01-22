@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { LogOut, Loader2 } from "lucide-react";
+import { Link } from "wouter";
 import logoImage from "@assets/dailydoese_1769021877535.jpg";
 
 export function UserHeader() {
@@ -26,10 +27,10 @@ export function UserHeader() {
     <header className="sticky top-0 z-50 glass-subtle border-b border-border/50">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 gap-4">
-          <div className="flex items-center gap-3">
+          <Link href="/" data-testid="link-home" className="flex items-center gap-3 hover-elevate rounded-lg px-2 py-1 -ml-2 cursor-pointer transition-all">
             <img src={logoImage} alt="Daily Dose" className="w-9 h-9 rounded-xl shadow-2xl ring-2 ring-black/20 dark:ring-white/20" style={{ filter: 'drop-shadow(0 8px 12px rgba(0,0,0,0.5))', transform: 'translateY(-2px)' }} />
             <span className="font-semibold text-lg hidden sm:block tracking-tight">Daily Dose</span>
-          </div>
+          </Link>
           
           <div className="flex items-center gap-3">
             <ThemeToggle />
