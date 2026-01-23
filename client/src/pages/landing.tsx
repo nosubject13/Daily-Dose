@@ -90,28 +90,45 @@ export default function Landing() {
               <div className="absolute inset-0 bg-gradient-to-br from-primary/20 via-accent/10 to-transparent rounded-3xl blur-3xl" />
               <div className="absolute -top-8 -right-8 w-48 h-48 bg-accent/10 rounded-full blur-3xl" />
               <Card className="relative glass-card border-0 shadow-xl">
-                <CardContent className="p-8 space-y-6">
-                  <div className="text-center space-y-3">
-                    <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl overflow-hidden mb-4">
-                      <img src={logoImage} alt="Daily Dose" className="w-16 h-16 object-cover rounded-2xl shadow-2xl ring-2 ring-black/20 dark:ring-white/20" style={{ filter: 'drop-shadow(0 8px 16px rgba(0,0,0,0.5))', transform: 'translateY(-2px)' }} />
+                <CardContent className="p-6 space-y-5">
+                  <div className="text-center space-y-2">
+                    <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl overflow-hidden mb-2">
+                      <img src={logoImage} alt="Daily Dose" className="w-14 h-14 object-cover rounded-2xl shadow-2xl ring-2 ring-black/20 dark:ring-white/20" style={{ filter: 'drop-shadow(0 8px 16px rgba(0,0,0,0.5))', transform: 'translateY(-2px)' }} />
                     </div>
-                    <h3 className="text-2xl font-semibold">Today's Reflection</h3>
-                    <p className="text-muted-foreground">Take a moment to reflect on your day</p>
+                    <h3 className="text-xl font-semibold">Your Daily Tools</h3>
                   </div>
-                  <div className="space-y-3">
-                    {[
-                      "Was I resentful?",
-                      "Was I dishonest?",
-                      "Did I think of what I could do for others?",
-                    ].map((question, i) => (
-                      <div key={i} className="flex items-center gap-3 p-4 rounded-xl bg-muted/30 hover:bg-muted/50 transition-colors">
-                        <div className="w-5 h-5 rounded-full border-2 border-primary/30" />
-                        <span className="text-sm font-medium">{question}</span>
+                  <div className="grid grid-cols-2 gap-3">
+                    <div className="p-4 rounded-xl bg-muted/30 text-center space-y-2">
+                      <div className="w-10 h-10 rounded-xl bg-primary/20 flex items-center justify-center mx-auto">
+                        <BookOpen className="w-5 h-5 text-primary" />
                       </div>
-                    ))}
-                    <div className="text-center text-sm text-muted-foreground pt-2">
-                      + many more reflection questions
+                      <p className="text-sm font-medium">Just For Today</p>
+                      <p className="text-xs text-muted-foreground">Daily meditation</p>
                     </div>
+                    <div className="p-4 rounded-xl bg-muted/30 text-center space-y-2">
+                      <div className="w-10 h-10 rounded-xl bg-accent/20 flex items-center justify-center mx-auto">
+                        <Sparkles className="w-5 h-5 text-accent" />
+                      </div>
+                      <p className="text-sm font-medium">SPAD</p>
+                      <p className="text-xs text-muted-foreground">Spiritual principle</p>
+                    </div>
+                    <div className="p-4 rounded-xl bg-muted/30 text-center space-y-2">
+                      <div className="w-10 h-10 rounded-xl bg-chart-3/20 flex items-center justify-center mx-auto">
+                        <Heart className="w-5 h-5 text-chart-3" />
+                      </div>
+                      <p className="text-sm font-medium">Gratitude</p>
+                      <p className="text-xs text-muted-foreground">Daily blessings</p>
+                    </div>
+                    <div className="p-4 rounded-xl bg-muted/30 text-center space-y-2">
+                      <div className="w-10 h-10 rounded-xl bg-chart-4/20 flex items-center justify-center mx-auto">
+                        <Calendar className="w-5 h-5 text-chart-4" />
+                      </div>
+                      <p className="text-sm font-medium">Inventory</p>
+                      <p className="text-xs text-muted-foreground">Self-reflection</p>
+                    </div>
+                  </div>
+                  <div className="pt-2 text-center">
+                    <p className="text-sm text-muted-foreground">+ Morning & nightly check-ins</p>
                   </div>
                 </CardContent>
               </Card>
