@@ -53,8 +53,8 @@ export default function Landing() {
                   <span className="block gradient-text">in Recovery</span>
                 </h1>
                 <p className="text-lg text-muted-foreground max-w-lg leading-relaxed">
-                  Track your tenth step inventory each day. Reflect on your actions, 
-                  build healthy habits, and celebrate your progress in recovery.
+                  Your daily recovery companion with meditations and inventories. 
+                  Build healthy habits and celebrate your progress in recovery.
                 </p>
               </div>
               
@@ -135,8 +135,8 @@ export default function Landing() {
                 </div>
                 <h3 className="font-semibold text-lg">Daily Check-In</h3>
                 <p className="text-muted-foreground">
-                  Answer reflection questions each day based on the NA tenth step. 
-                  Build a habit of self-reflection.
+                  Answer daily reflection questions to build a habit of 
+                  self-awareness and personal growth.
                 </p>
               </CardContent>
             </Card>

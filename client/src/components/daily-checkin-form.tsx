@@ -98,7 +98,7 @@ export function DailyCheckinForm({ existingEntry }: DailyCheckinFormProps) {
       queryClient.invalidateQueries({ queryKey: ["/api/entries"] });
       toast({
         title: "Entry saved",
-        description: "Your tenth step has been recorded for today.",
+        description: "Your daily check-in has been recorded.",
       });
     },
     onError: () => {
@@ -148,7 +148,7 @@ export function DailyCheckinForm({ existingEntry }: DailyCheckinFormProps) {
           <div className="space-y-2">
             <h3 className="font-semibold text-lg">Today's Check-In Complete</h3>
             <p className="text-muted-foreground">
-              You've already completed your tenth step for today. Great work staying accountable!
+              You've already completed your daily check-in. Great work staying accountable!
             </p>
           </div>
           <Button
@@ -178,7 +178,7 @@ export function DailyCheckinForm({ existingEntry }: DailyCheckinFormProps) {
     <Card>
       <CardHeader className="pb-4">
         <CardTitle className="flex items-center gap-2">
-          <span>Daily Tenth Step</span>
+          <span>Daily Check-In</span>
           <span className="text-sm font-normal text-muted-foreground">
             {new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}
           </span>

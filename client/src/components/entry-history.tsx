@@ -66,7 +66,7 @@ export function EntryHistory({ limit }: EntryHistoryProps) {
           <div className="text-center py-8 text-muted-foreground">
             <FileText className="w-12 h-12 mx-auto mb-4 opacity-50" />
             <p>No entries yet</p>
-            <p className="text-sm mt-1">Complete your first tenth step to see it here</p>
+            <p className="text-sm mt-1">Complete your first daily check-in to see it here</p>
           </div>
         </CardContent>
       </Card>

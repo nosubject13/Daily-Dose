@@ -74,7 +74,7 @@ export default function Register() {
           </div>
           <CardTitle className="text-2xl font-semibold">Create Account</CardTitle>
           <CardDescription className="text-base">
-            Start your recovery journey with Tenth Step Tracker
+            Start your recovery journey with Daily Dose
           </CardDescription>
         </CardHeader>
         <CardContent>
