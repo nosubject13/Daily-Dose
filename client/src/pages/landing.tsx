@@ -165,7 +165,7 @@ export default function Landing() {
                 </div>
                 <h3 className="font-semibold text-lg">Clean Time Counter</h3>
                 <p className="text-muted-foreground">
-                  Set your sobriety date and see your clean time displayed 
+                  Set your clean date and see your clean time displayed 
                   prominently each day you log in.
                 </p>
               </CardContent>

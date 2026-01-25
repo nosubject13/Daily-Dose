@@ -1,8 +1,8 @@
-# Tenth Step Tracker
+# Daily Dose - Recovery Companion
 
 ## Overview
 
-A daily recovery journal web application designed for Narcotics Anonymous members to track their tenth step inventory. Users can log daily check-ins answering recovery-focused questions, track their clean time from a sobriety date, and maintain streaks for consistent journaling. The app provides a supportive, calming interface for reflection and recovery progress tracking.
+A daily recovery journal web application designed for Narcotics Anonymous members to track their tenth step inventory. Users can log daily check-ins answering recovery-focused questions, track their clean time from a clean date, and maintain streaks for consistent journaling. The app provides a supportive, calming interface for reflection and recovery progress tracking.
 
 ## User Preferences
 
@@ -31,7 +31,7 @@ Preferred communication style: Simple, everyday language.
   - `users`: Stores email and password hash (email used as login identifier)
   - `sessions`: Session storage for authenticated users
   - `password_reset_tokens`: Stores reset tokens with 1-hour expiration
-  - `user_profiles`: Stores sobriety date and streak information
+  - `user_profiles`: Stores clean date and streak information
   - `daily_entries`: Stores daily check-in responses with boolean questions, elaboration text for morally wrong answers, and notes
 
 ### Authentication Flow

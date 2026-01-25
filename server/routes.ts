@@ -279,7 +279,7 @@ export async function registerRoutes(
         const today = new Date();
         today.setHours(0, 0, 0, 0);
         if (dateObj > today) {
-          return res.status(400).json({ message: "Sobriety date cannot be in the future" });
+          return res.status(400).json({ message: "Clean date cannot be in the future" });
         }
       }
       

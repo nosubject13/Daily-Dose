@@ -26,7 +26,7 @@ export function SobrietyDateSetup({ currentDate, onComplete }: SobrietyDateSetup
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/profile"] });
       toast({
-        title: "Sobriety date saved",
+        title: "Clean date saved",
         description: "Your clean time will now be displayed on your dashboard.",
       });
       setIsEditing(false);
@@ -35,7 +35,7 @@ export function SobrietyDateSetup({ currentDate, onComplete }: SobrietyDateSetup
     onError: (error: Error) => {
       toast({
         title: "Error",
-        description: error.message || "Failed to save your sobriety date. Please try again.",
+        description: error.message || "Failed to save your clean date. Please try again.",
         variant: "destructive",
       });
     },
@@ -46,7 +46,7 @@ export function SobrietyDateSetup({ currentDate, onComplete }: SobrietyDateSetup
     if (!date) {
       toast({
         title: "Required",
-        description: "Please select your sobriety date.",
+        description: "Please select your clean date.",
         variant: "destructive",
       });
       return;
@@ -59,7 +59,7 @@ export function SobrietyDateSetup({ currentDate, onComplete }: SobrietyDateSetup
     if (selectedDate > today) {
       toast({
         title: "Invalid date",
-        description: "Sobriety date cannot be in the future.",
+        description: "Clean date cannot be in the future.",
         variant: "destructive",
       });
       return;
@@ -74,7 +74,7 @@ export function SobrietyDateSetup({ currentDate, onComplete }: SobrietyDateSetup
         <div className="flex items-center gap-3">
           <Calendar className="w-5 h-5 text-muted-foreground" />
           <div>
-            <p className="text-sm font-medium">Sobriety Date</p>
+            <p className="text-sm font-medium">Clean Date</p>
             <p className="text-sm text-muted-foreground">
               {new Date(currentDate).toLocaleDateString('en-US', { 
                 year: 'numeric', 
@@ -104,7 +104,7 @@ export function SobrietyDateSetup({ currentDate, onComplete }: SobrietyDateSetup
             <Sparkles className="w-5 h-5 text-primary" />
           </div>
           <div>
-            <CardTitle className="text-lg">Set Your Sobriety Date</CardTitle>
+            <CardTitle className="text-lg">Set Your Clean Date</CardTitle>
             <CardDescription>
               We'll calculate and display your clean time
             </CardDescription>
@@ -114,9 +114,9 @@ export function SobrietyDateSetup({ currentDate, onComplete }: SobrietyDateSetup
       <CardContent>
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="space-y-2">
-            <Label htmlFor="sobriety-date">When did your recovery journey begin?</Label>
+            <Label htmlFor="clean-date">When did your recovery journey begin?</Label>
             <Input
-              id="sobriety-date"
+              id="clean-date"
               type="date"
               value={date}
               onChange={(e) => setDate(e.target.value)}
