@@ -322,6 +322,24 @@ export async function registerRoutes(
     }
   });
 
+  app.get("/api/entries/:date", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.session.userId;
+      const { date } = req.params;
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+        return res.status(400).json({ message: "Invalid date format. Use YYYY-MM-DD." });
+      }
+      const entry = await storage.getEntry(userId, date);
+      if (!entry) {
+        return res.status(404).json({ message: "Entry not found" });
+      }
+      res.json(entry);
+    } catch (error) {
+      console.error("Error fetching entry:", error);
+      res.status(500).json({ message: "Failed to fetch entry" });
+    }
+  });
+
   const createEntrySchema = z.object({
     entryDate: z.string(),
     wasResentful: z.boolean().nullable().optional(),
