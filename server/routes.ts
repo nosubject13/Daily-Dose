@@ -2,7 +2,7 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { setupAuth, isAuthenticated, registerAuthRoutes } from "./auth";
-import { insertDailyEntrySchema, insertEmergencyResponseSchema } from "@shared/schema";
+import { insertDailyEntrySchema } from "@shared/schema";
 import { z } from "zod";
 
 const jftCache: { date: string; content: JFTContent | null } = { date: "", content: null };
@@ -322,24 +322,6 @@ export async function registerRoutes(
     }
   });
 
-  app.get("/api/entries/:date", isAuthenticated, async (req: any, res) => {
-    try {
-      const userId = req.session.userId;
-      const { date } = req.params;
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
-        return res.status(400).json({ message: "Invalid date format. Use YYYY-MM-DD." });
-      }
-      const entry = await storage.getEntry(userId, date);
-      if (!entry) {
-        return res.status(404).json({ message: "Entry not found" });
-      }
-      res.json(entry);
-    } catch (error) {
-      console.error("Error fetching entry:", error);
-      res.status(500).json({ message: "Failed to fetch entry" });
-    }
-  });
-
   const createEntrySchema = z.object({
     entryDate: z.string(),
     wasResentful: z.boolean().nullable().optional(),
@@ -572,19 +554,12 @@ export async function registerRoutes(
     }
   });
 
-  const emergencyBodySchema = insertEmergencyResponseSchema.omit({ userId: true, entryDate: true });
-
   app.post("/api/emergency-response", isAuthenticated, async (req: any, res) => {
     try {
-      const parsed = emergencyBodySchema.safeParse(req.body);
-      if (!parsed.success) {
-        return res.status(400).json({ message: "Invalid request body", errors: parsed.error.errors });
-      }
-      
       const userId = req.session.userId;
       const today = new Date().toISOString().split('T')[0];
       const response = await storage.createEmergencyResponse({ 
-        ...parsed.data, 
+        ...req.body, 
         userId,
         entryDate: today 
       });
@@ -592,32 +567,6 @@ export async function registerRoutes(
     } catch (error) {
       console.error("Error creating emergency response:", error);
       res.status(500).json({ message: "Failed to create emergency response" });
-    }
-  });
-
-  app.get("/api/emergency-responses", isAuthenticated, async (req: any, res) => {
-    try {
-      const userId = req.session.userId;
-      const responses = await storage.getEmergencyResponses(userId);
-      res.json(responses);
-    } catch (error) {
-      console.error("Error fetching emergency responses:", error);
-      res.status(500).json({ message: "Failed to fetch emergency responses" });
-    }
-  });
-
-  app.get("/api/emergency-response/:id", isAuthenticated, async (req: any, res) => {
-    try {
-      const userId = req.session.userId;
-      const { id } = req.params;
-      const response = await storage.getEmergencyResponseById(id, userId);
-      if (!response) {
-        return res.status(404).json({ message: "Response not found" });
-      }
-      res.json(response);
-    } catch (error) {
-      console.error("Error fetching emergency response:", error);
-      res.status(500).json({ message: "Failed to fetch emergency response" });
     }
   });
 

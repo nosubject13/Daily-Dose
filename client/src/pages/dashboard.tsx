@@ -181,7 +181,7 @@ export default function Dashboard() {
           </Tabs>
 
           <div className="animate-slide-up" style={{ animationDelay: '0.3s' }}>
-            <Link href="/emergency-response" data-testid="link-emergency">
+            <Link href="/emergency" data-testid="link-emergency">
               <Card className="glass-card hover-elevate cursor-pointer border-0 shadow-sm border-l-4 border-l-destructive/50" data-testid="card-emergency">
                 <CardContent className="p-6 flex items-center gap-4 flex-wrap">
                   <div className="w-14 h-14 rounded-xl overflow-hidden shadow-lg" style={{ filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.3))' }}>

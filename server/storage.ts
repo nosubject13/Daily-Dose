@@ -41,8 +41,6 @@ export interface IStorage {
   getMeetingsCountLast30Days(userId: string): Promise<number>;
   
   createEmergencyResponse(response: any): Promise<EmergencyResponse>;
-  getEmergencyResponses(userId: string): Promise<EmergencyResponse[]>;
-  getEmergencyResponseById(id: string, userId: string): Promise<EmergencyResponse | undefined>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -143,20 +141,6 @@ export class DatabaseStorage implements IStorage {
   async createEmergencyResponse(response: any): Promise<EmergencyResponse> {
     const [newResponse] = await db.insert(emergencyResponses).values(response).returning();
     return newResponse;
-  }
-
-  async getEmergencyResponses(userId: string): Promise<EmergencyResponse[]> {
-    return await db.select()
-      .from(emergencyResponses)
-      .where(eq(emergencyResponses.userId, userId))
-      .orderBy(desc(emergencyResponses.entryDate));
-  }
-
-  async getEmergencyResponseById(id: string, userId: string): Promise<EmergencyResponse | undefined> {
-    const [response] = await db.select()
-      .from(emergencyResponses)
-      .where(and(eq(emergencyResponses.id, id), eq(emergencyResponses.userId, userId)));
-    return response || undefined;
   }
 }
 

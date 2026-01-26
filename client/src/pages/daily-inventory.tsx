@@ -9,11 +9,11 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useMutation, useQueryClient, useQuery } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
-import { Loader2, ArrowLeft, Copy, Mail, Check, History, PenLine } from "lucide-react";
+import { Loader2, ArrowLeft } from "lucide-react";
 import { useLocation } from "wouter";
 import inventoryChecklistIcon from "@/assets/icons/inventory-checklist-3d.png";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { StreakDisplay } from "@/components/streak-display";
 import { Skeleton } from "@/components/ui/skeleton";
 import { UserHeader } from "@/components/user-header";
@@ -63,180 +63,20 @@ const inventoryQuestions = [
   { id: "rememberChoice", label: "Did I consciously remember that I have a choice today?", type: "boolean" },
 ];
 
-function formatEntryText(entry: DailyEntry): string {
-  const date = new Date(entry.entryDate).toLocaleDateString('en-US', {
-    weekday: 'long',
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric'
-  });
-  
-  let text = `10th Step Inventory - ${date}\n\n`;
-  
-  inventoryQuestions.forEach((q) => {
-    const key = q.id as keyof DailyEntry;
-    const value = entry[key];
-    const elaborationKey = `${q.id}Elaboration` as keyof DailyEntry;
-    const elaboration = entry[elaborationKey];
-    
-    if (value !== null && value !== undefined && value !== '') {
-      const displayValue = typeof value === 'boolean' ? (value ? 'Yes' : 'No') : value;
-      text += `${q.label}\n${displayValue}\n`;
-      if (elaboration) {
-        text += `Details: ${elaboration}\n`;
-      }
-      text += '\n';
-    }
-  });
-  
-  if (entry.notes) {
-    text += `NOTES\n${entry.notes}\n`;
-  }
-  
-  return text;
-}
-
-interface SavedViewProps {
-  entry: DailyEntry;
-  onNewEntry: () => void;
-}
-
-function SavedView({ entry, onNewEntry }: SavedViewProps) {
-  const [, setLocation] = useLocation();
-  const { toast } = useToast();
-  const [copied, setCopied] = useState(false);
-
-  const handleCopy = async () => {
-    const text = formatEntryText(entry);
-    await navigator.clipboard.writeText(text);
-    setCopied(true);
-    toast({
-      title: "Copied to clipboard",
-      description: "Your inventory has been copied.",
-    });
-    setTimeout(() => setCopied(false), 2000);
-  };
-
-  const handleEmail = () => {
-    const text = formatEntryText(entry);
-    const subject = encodeURIComponent(`10th Step Inventory - ${new Date(entry.entryDate).toLocaleDateString()}`);
-    const body = encodeURIComponent(text);
-    window.location.href = `mailto:?subject=${subject}&body=${body}`;
-  };
-
-  return (
-    <div className="min-h-screen bg-gradient-to-br from-background via-background to-muted/30">
-      <UserHeader />
-
-      <main className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <Button
-          variant="ghost"
-          onClick={() => setLocation("/")}
-          className="mb-6 gap-2"
-          data-testid="button-back"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          Back to Dashboard
-        </Button>
-
-        <Card className="glass-card border-0 shadow-lg">
-          <CardHeader className="pb-4">
-            <div className="flex items-center gap-4 mb-2">
-              <div className="w-12 h-12 rounded-2xl overflow-hidden shadow-lg" style={{ filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.3))' }}>
-                <img src={inventoryChecklistIcon} alt="10th Step Inventory" className="w-full h-full object-cover" />
-              </div>
-              <div className="flex-1">
-                <CardTitle className="text-2xl font-semibold">Inventory Saved</CardTitle>
-                <p className="text-sm text-muted-foreground">
-                  {new Date(entry.entryDate).toLocaleDateString('en-US', {
-                    weekday: 'long',
-                    year: 'numeric',
-                    month: 'long',
-                    day: 'numeric'
-                  })}
-                </p>
-              </div>
-            </div>
-          </CardHeader>
-          <CardContent className="space-y-6">
-            <div className="flex flex-wrap gap-2">
-              <Button onClick={handleCopy} variant="outline" className="gap-2" data-testid="button-copy">
-                {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
-                {copied ? "Copied!" : "Copy Text"}
-              </Button>
-              <Button onClick={handleEmail} variant="outline" className="gap-2" data-testid="button-email">
-                <Mail className="w-4 h-4" />
-                Email Inventory
-              </Button>
-              <Button onClick={() => setLocation("/inventory-history")} variant="outline" className="gap-2" data-testid="button-history">
-                <History className="w-4 h-4" />
-                View History
-              </Button>
-              <Button onClick={onNewEntry} variant="outline" className="gap-2" data-testid="button-new-entry">
-                <PenLine className="w-4 h-4" />
-                Edit Entry
-              </Button>
-            </div>
-
-            <div className="space-y-6 pt-4">
-              {inventoryQuestions.map((q) => {
-                const key = q.id as keyof DailyEntry;
-                const value = entry[key];
-                const elaborationKey = `${q.id}Elaboration` as keyof DailyEntry;
-                const elaboration = entry[elaborationKey];
-                
-                if (value === null || value === undefined || value === '') return null;
-                
-                const displayValue = typeof value === 'boolean' ? (value ? 'Yes' : 'No') : value;
-                
-                return (
-                  <div key={q.id} className="space-y-2">
-                    <p className="font-medium">{q.label}</p>
-                    <div className="p-4 rounded-lg bg-muted/30">
-                      <p className="whitespace-pre-wrap">{displayValue}</p>
-                      {elaboration && (
-                        <p className="mt-2 text-sm text-muted-foreground italic border-l-2 border-muted pl-3">{elaboration}</p>
-                      )}
-                    </div>
-                  </div>
-                );
-              })}
-              {entry.notes && (
-                <div className="space-y-2 pt-4 border-t">
-                  <p className="font-medium">Notes</p>
-                  <div className="p-4 rounded-lg bg-muted/30">
-                    <p className="whitespace-pre-wrap">{entry.notes}</p>
-                  </div>
-                </div>
-              )}
-            </div>
-          </CardContent>
-        </Card>
-      </main>
-    </div>
-  );
-}
-
 export default function DailyInventoryPage() {
   const [, setLocation] = useLocation();
   const { toast } = useToast();
   const queryClient = useQueryClient();
   const [openSections, setOpenSections] = useState<Record<string, boolean>>({});
-  const [isEditing, setIsEditing] = useState(false);
-  const today = new Date().toISOString().split('T')[0];
 
   const { data: profile, isLoading: profileLoading } = useQuery<UserProfile>({
     queryKey: ["/api/profile"],
   });
 
-  const { data: existingEntry, isLoading: entryLoading } = useQuery<DailyEntry | null>({
-    queryKey: ["/api/entries/today"],
-  });
-
   const form = useForm({
     resolver: zodResolver(clientDailyEntrySchema),
     defaultValues: {
-      entryDate: today,
+      entryDate: new Date().toISOString().split('T')[0],
       notes: "",
       ...inventoryQuestions.reduce((acc, q) => {
         if (q.type === 'boolean') acc[q.id as keyof typeof acc] = null as any;
@@ -246,71 +86,27 @@ export default function DailyInventoryPage() {
     }
   });
 
-  useEffect(() => {
-    if (existingEntry) {
-      const formData: any = { entryDate: today };
-      inventoryQuestions.forEach((q) => {
-        const key = q.id as keyof DailyEntry;
-        const elaborationKey = `${q.id}Elaboration` as keyof DailyEntry;
-        formData[key] = existingEntry[key] ?? null;
-        formData[elaborationKey] = existingEntry[elaborationKey] ?? "";
-      });
-      formData.notes = existingEntry.notes ?? "";
-      form.reset(formData);
-    }
-  }, [existingEntry, form, today]);
-
   const mutation = useMutation({
     mutationFn: async (values: any) => {
-      const method = existingEntry ? "PATCH" : "POST";
-      const res = await apiRequest(method, "/api/entries", values);
-      return res.json();
+      return apiRequest("POST", "/api/entries", values);
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/entries"] });
-      queryClient.invalidateQueries({ queryKey: ["/api/entries/today"] });
-      queryClient.invalidateQueries({ queryKey: ["/api/profile"] });
       toast({ title: "Inventory Saved", description: "Your daily inventory has been recorded." });
-      setIsEditing(false);
+      setLocation("/");
     },
     onError: (error: Error) => {
       toast({ title: "Error", description: error.message, variant: "destructive" });
     }
   });
 
-  const handleEdit = () => {
-    setIsEditing(true);
-  };
-
-  if (existingEntry && !isEditing) {
-    return <SavedView entry={existingEntry} onNewEntry={handleEdit} />;
-  }
-
-  if (entryLoading) {
-    return (
-      <div className="min-h-screen bg-gradient-to-br from-background via-background to-muted/30 pb-8">
-        <UserHeader />
-        <main className="max-w-2xl mx-auto px-4 pt-8 space-y-6">
-          <Skeleton className="h-10 w-40" />
-          <Skeleton className="h-24 w-full rounded-2xl" />
-          <Skeleton className="h-96 w-full rounded-2xl" />
-        </main>
-      </div>
-    );
-  }
-
   return (
     <div className="min-h-screen bg-gradient-to-br from-background via-background to-muted/30 pb-8">
       <UserHeader />
       <main className="max-w-2xl mx-auto px-4 pt-8 space-y-6 animate-fade-in">
-        <div className="flex items-center justify-between">
-          <Button variant="ghost" onClick={() => setLocation("/")} className="gap-2" data-testid="button-back">
-            <ArrowLeft className="w-4 h-4" /> Back to Dashboard
-          </Button>
-          <Button variant="ghost" onClick={() => setLocation("/inventory-history")} className="gap-2" data-testid="button-view-history">
-            <History className="w-4 h-4" /> View History
-          </Button>
-        </div>
+        <Button variant="ghost" onClick={() => setLocation("/")} className="gap-2" data-testid="button-back">
+          <ArrowLeft className="w-4 h-4" /> Back to Dashboard
+        </Button>
 
         {profileLoading ? (
           <Skeleton className="h-24 w-full rounded-2xl" />
@@ -347,7 +143,6 @@ export default function DailyInventoryPage() {
                               <FormControl>
                                 <RadioGroup
                                   onValueChange={(val) => field.onChange(val === "true")}
-                                  value={field.value === true ? "true" : field.value === false ? "false" : undefined}
                                   className="flex gap-4"
                                   data-testid={`radio-${q.id}`}
                                 >
@@ -404,7 +199,7 @@ export default function DailyInventoryPage() {
                           <FormItem>
                             <FormLabel className="text-base">{q.label}</FormLabel>
                             <FormControl>
-                              <Textarea {...field} value={field.value ?? ""} className="min-h-[100px]" data-testid={`input-${q.id}`} />
+                              <Textarea {...field} className="min-h-[100px]" data-testid={`input-${q.id}`} />
                             </FormControl>
                             <FormMessage />
                           </FormItem>
@@ -437,7 +232,7 @@ export default function DailyInventoryPage() {
                       Saving Inventory...
                     </>
                   ) : (
-                    existingEntry ? "Update Daily Inventory" : "Save Daily Inventory"
+                    "Save Daily Inventory"
                   )}
                 </Button>
               </form>
