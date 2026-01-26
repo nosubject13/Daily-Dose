@@ -222,7 +222,7 @@ export default function DailyInventoryPage() {
   const { toast } = useToast();
   const queryClient = useQueryClient();
   const [openSections, setOpenSections] = useState<Record<string, boolean>>({});
-  const [savedEntry, setSavedEntry] = useState<DailyEntry | null>(null);
+  const [isEditing, setIsEditing] = useState(false);
   const today = new Date().toISOString().split('T')[0];
 
   const { data: profile, isLoading: profileLoading } = useQuery<UserProfile>({
@@ -266,24 +266,24 @@ export default function DailyInventoryPage() {
       const res = await apiRequest(method, "/api/entries", values);
       return res.json();
     },
-    onSuccess: (data: DailyEntry) => {
+    onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/entries"] });
       queryClient.invalidateQueries({ queryKey: ["/api/entries/today"] });
       queryClient.invalidateQueries({ queryKey: ["/api/profile"] });
       toast({ title: "Inventory Saved", description: "Your daily inventory has been recorded." });
-      setSavedEntry(data);
+      setIsEditing(false);
     },
     onError: (error: Error) => {
       toast({ title: "Error", description: error.message, variant: "destructive" });
     }
   });
 
-  const handleNewEntry = () => {
-    setSavedEntry(null);
+  const handleEdit = () => {
+    setIsEditing(true);
   };
 
-  if (savedEntry) {
-    return <SavedView entry={savedEntry} onNewEntry={handleNewEntry} />;
+  if (existingEntry && !isEditing) {
+    return <SavedView entry={existingEntry} onNewEntry={handleEdit} />;
   }
 
   if (entryLoading) {
