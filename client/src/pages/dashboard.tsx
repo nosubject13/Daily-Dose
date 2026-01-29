@@ -115,12 +115,6 @@ export default function Dashboard() {
               <ClipboardCheck className="w-5 h-5" />
               Today's Tools
             </h2>
-            <Link href="/history">
-              <Button variant="outline" className="gap-2" data-testid="button-view-history">
-                <History className="w-4 h-4" />
-                History
-              </Button>
-            </Link>
           </div>
 
           <div className="animate-slide-up" style={{ animationDelay: '0.2s' }}>
@@ -179,6 +173,25 @@ export default function Dashboard() {
                   </div>
                   <Button className="btn-glow" data-testid="button-start-emergency">
                     Start
+                  </Button>
+                </CardContent>
+              </Card>
+            </Link>
+          </div>
+
+          <div className="animate-slide-up" style={{ animationDelay: '0.4s' }}>
+            <Link href="/history" data-testid="link-history">
+              <Card className="glass-card hover-elevate cursor-pointer border-0 shadow-sm bg-gradient-to-r from-primary/5 to-accent/5" data-testid="card-history">
+                <CardContent className="p-6 flex items-center gap-4 flex-wrap">
+                  <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center shadow-lg">
+                    <History className="w-7 h-7 text-primary" />
+                  </div>
+                  <div className="flex-1">
+                    <h3 className="font-semibold text-lg text-foreground">Your Recovery Journey</h3>
+                    <p className="text-sm text-muted-foreground">Review your past 30 days of check-ins, gratitude lists, inventories, and reflections</p>
+                  </div>
+                  <Button variant="outline" className="gap-2" data-testid="button-view-history">
+                    View History
                   </Button>
                 </CardContent>
               </Card>
