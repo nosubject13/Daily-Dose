@@ -102,11 +102,12 @@ export default function EmergencyResponsePage() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/profile"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/history/emergency"] });
       toast({
         title: "Response saved",
         description: "Your 4th Step emergency response has been recorded.",
       });
-      setLocation("/");
+      setLocation("/history/emergency");
     },
     onError: (error: Error) => {
       toast({

@@ -92,8 +92,9 @@ export default function DailyInventoryPage() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/entries"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/history/inventory"] });
       toast({ title: "Inventory Saved", description: "Your daily inventory has been recorded." });
-      setLocation("/");
+      setLocation("/history/inventory");
     },
     onError: (error: Error) => {
       toast({ title: "Error", description: error.message, variant: "destructive" });

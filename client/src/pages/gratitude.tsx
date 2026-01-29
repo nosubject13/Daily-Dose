@@ -44,8 +44,9 @@ export default function GratitudePage() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/profile"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/history/gratitude"] });
       toast({ title: "Gratitude Saved", description: "Your gratitude list has been recorded." });
-      setLocation("/");
+      setLocation("/history/gratitude");
     },
     onError: (error: Error) => {
       toast({ title: "Error", description: error.message, variant: "destructive" });

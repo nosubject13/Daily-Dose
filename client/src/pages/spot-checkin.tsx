@@ -54,8 +54,9 @@ export default function SpotCheckinPage() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/profile"] });
       queryClient.invalidateQueries({ queryKey: ["/api/spot/meetings-count"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/history/nightly"] });
       toast({ title: "Nightly Check-in Saved", description: "Your nightly check-in has been recorded." });
-      setLocation("/");
+      setLocation("/history/nightly");
     },
     onError: (error: Error) => {
       toast({ title: "Error", description: error.message, variant: "destructive" });

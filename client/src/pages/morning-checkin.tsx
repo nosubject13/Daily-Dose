@@ -45,8 +45,9 @@ export default function MorningCheckinPage() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/profile"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/history/morning"] });
       toast({ title: "Check-in Saved", description: "Your morning check-in has been recorded." });
-      setLocation("/");
+      setLocation("/history/morning");
     },
     onError: (error: Error) => {
       toast({ title: "Error", description: error.message, variant: "destructive" });
