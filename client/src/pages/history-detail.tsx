@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { ArrowLeft, Calendar, Check, X, ChevronDown, ChevronUp, FileText } from "lucide-react";
+import { ArrowLeft, Calendar, Check, X, ChevronDown, ChevronUp, FileText, AlertCircle } from "lucide-react";
 import { useState } from "react";
 import logoImage from "@assets/dailydoese_1769021877535.jpg";
 import morningIcon from "@/assets/icons/morning-sunrise-3d.png";
@@ -132,13 +132,13 @@ interface HistoryDetailProps {
 
 export function HistoryDetail({ type }: HistoryDetailProps) {
   const config = historyConfig[type];
-  const [expandedIds, setExpandedIds] = useState<Set<string>>(new Set());
+  const [expandedIds, setExpandedIds] = useState<Set<number>>(new Set());
 
-  const { data: entries, isLoading } = useQuery<any[]>({
+  const { data: entries, isLoading, isError } = useQuery<any[]>({
     queryKey: [config.apiPath],
   });
 
-  const toggleExpanded = (id: string) => {
+  const toggleExpanded = (id: number) => {
     setExpandedIds(prev => {
       const next = new Set(prev);
       if (next.has(id)) {
@@ -220,11 +220,11 @@ export function HistoryDetail({ type }: HistoryDetailProps) {
 
       <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="text-center mb-8">
-          <div className={`inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-gradient-to-br ${config.gradient} mb-4`}>
+          <div className={`inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-gradient-to-br ${config.gradient} mb-4`} data-testid={`icon-history-${type}`}>
             <img src={config.icon} alt={config.title} className="w-12 h-12 object-contain drop-shadow-lg" />
           </div>
-          <h1 className="text-2xl font-bold mb-1">{config.title} History</h1>
-          <p className="text-muted-foreground">Last 30 days of responses</p>
+          <h1 className="text-2xl font-bold mb-1" data-testid={`text-history-title-${type}`}>{config.title} History</h1>
+          <p className="text-muted-foreground" data-testid="text-history-subtitle">Last 30 days of responses</p>
         </div>
 
         {isLoading ? (
@@ -233,6 +233,14 @@ export function HistoryDetail({ type }: HistoryDetailProps) {
               <Skeleton key={i} className="h-24 w-full rounded-xl" />
             ))}
           </div>
+        ) : isError ? (
+          <Card className="border-0 bg-destructive/10">
+            <CardContent className="py-12 text-center" data-testid="text-history-error">
+              <AlertCircle className="w-12 h-12 mx-auto mb-4 text-destructive opacity-70" />
+              <p className="text-lg font-medium mb-1">Unable to load history</p>
+              <p className="text-muted-foreground">Please try again later</p>
+            </CardContent>
+          </Card>
         ) : !entries?.length ? (
           <Card className="border-0 bg-muted/30">
             <CardContent className="py-12 text-center">
@@ -249,7 +257,7 @@ export function HistoryDetail({ type }: HistoryDetailProps) {
               const { answered, total } = getAnsweredCount(entry);
 
               return (
-                <Card key={entry.id} className="border-0 bg-card/50 backdrop-blur-sm overflow-visible">
+                <Card key={entry.id} className="border-0 bg-card/50 backdrop-blur-sm overflow-visible" data-testid={`card-entry-${entry.id}`}>
                   <button
                     onClick={() => toggleExpanded(entry.id)}
                     className="w-full p-4 flex items-center justify-between gap-4 text-left hover-elevate rounded-lg"
@@ -257,30 +265,30 @@ export function HistoryDetail({ type }: HistoryDetailProps) {
                   >
                     <div className="flex items-center gap-4">
                       <div className="text-center min-w-[3rem]">
-                        <p className="text-2xl font-bold">{dateInfo.day}</p>
+                        <p className="text-2xl font-bold" data-testid={`text-entry-day-${entry.id}`}>{dateInfo.day}</p>
                         <p className="text-xs text-muted-foreground uppercase">{dateInfo.month}</p>
                       </div>
                       <div>
-                        <p className="font-medium">{dateInfo.weekday}</p>
-                        <p className="text-sm text-muted-foreground">{answered}/{total} answered</p>
+                        <p className="font-medium" data-testid={`text-entry-weekday-${entry.id}`}>{dateInfo.weekday}</p>
+                        <p className="text-sm text-muted-foreground" data-testid={`text-entry-count-${entry.id}`}>{answered}/{total} answered</p>
                       </div>
                     </div>
                     {isExpanded ? (
-                      <ChevronUp className="w-5 h-5 text-muted-foreground" />
+                      <ChevronUp className="w-5 h-5 text-muted-foreground" data-testid={`icon-collapse-${entry.id}`} />
                     ) : (
-                      <ChevronDown className="w-5 h-5 text-muted-foreground" />
+                      <ChevronDown className="w-5 h-5 text-muted-foreground" data-testid={`icon-expand-${entry.id}`} />
                     )}
                   </button>
 
                   {isExpanded && (
-                    <CardContent className="pt-0 pb-4 px-4 border-t border-border/50">
+                    <CardContent className="pt-0 pb-4 px-4 border-t border-border/50" data-testid={`content-entry-${entry.id}`}>
                       <div className="space-y-4 pt-4">
                         {config.questions.map(q => {
                           const value = entry[q.id];
                           if (value === null || value === undefined || value === "") return null;
                           
                           return (
-                            <div key={q.id} className="space-y-1">
+                            <div key={q.id} className="space-y-1" data-testid={`qa-${q.id}-${entry.id}`}>
                               <p className="text-sm text-muted-foreground">{q.label}</p>
                               <div className="pl-0">
                                 {renderValue(q, value)}
