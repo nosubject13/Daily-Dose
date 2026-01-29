@@ -110,22 +110,23 @@ export default function Dashboard() {
 
           {showSobrietySetup && <SobrietyDateSetup />}
 
-          <div className="flex items-center justify-between gap-4 mb-6 animate-slide-up flex-wrap" style={{ animationDelay: '0.2s' }}>
-            <h2 className="text-xl font-semibold flex items-center gap-2">
-              <ClipboardCheck className="w-5 h-5" />
-              Today's Tools
-            </h2>
-            <Link href="/history" data-testid="link-history">
-              <Card className="glass-card hover-elevate cursor-pointer border-0 shadow-sm bg-gradient-to-r from-primary/5 to-accent/5" data-testid="card-history">
-                <CardContent className="p-3 sm:p-4 flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center shadow-md">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6 animate-slide-up" style={{ animationDelay: '0.2s' }}>
+            <div className="flex items-center">
+              <h2 className="text-xl font-semibold flex items-center gap-2">
+                <ClipboardCheck className="w-5 h-5" />
+                Today's Tools
+              </h2>
+            </div>
+            <Link href="/history" data-testid="link-history" className="w-full">
+              <Card className="glass-card hover-elevate cursor-pointer border-0 shadow-sm bg-gradient-to-r from-primary/5 to-accent/5 h-full" data-testid="card-history">
+                <CardContent className="p-4 flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center shadow-md flex-shrink-0">
                     <History className="w-5 h-5 text-primary" />
                   </div>
-                  <div className="hidden sm:block">
+                  <div className="flex-1 min-w-0">
                     <p className="font-medium text-sm text-foreground">Your Recovery Journey</p>
                     <p className="text-xs text-muted-foreground">Review past 30 days</p>
                   </div>
-                  <span className="sm:hidden font-medium text-sm text-foreground">History</span>
                 </CardContent>
               </Card>
             </Link>
