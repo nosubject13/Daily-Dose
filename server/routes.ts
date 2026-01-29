@@ -570,5 +570,56 @@ export async function registerRoutes(
     }
   });
 
+  // History endpoints (30 days)
+  app.get("/api/history/morning", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.session.userId;
+      const entries = await storage.getMorningHistory(userId);
+      res.json(entries);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch morning history" });
+    }
+  });
+
+  app.get("/api/history/gratitude", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.session.userId;
+      const entries = await storage.getGratitudeHistory(userId);
+      res.json(entries);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch gratitude history" });
+    }
+  });
+
+  app.get("/api/history/nightly", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.session.userId;
+      const entries = await storage.getNightlyHistory(userId);
+      res.json(entries);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch nightly history" });
+    }
+  });
+
+  app.get("/api/history/inventory", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.session.userId;
+      const entries = await storage.getInventoryHistory(userId);
+      res.json(entries);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch inventory history" });
+    }
+  });
+
+  app.get("/api/history/emergency", isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.session.userId;
+      const entries = await storage.getEmergencyHistory(userId);
+      res.json(entries);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch emergency history" });
+    }
+  });
+
   return httpServer;
 }

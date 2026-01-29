@@ -41,6 +41,13 @@ export interface IStorage {
   getMeetingsCountLast30Days(userId: string): Promise<number>;
   
   createEmergencyResponse(response: any): Promise<EmergencyResponse>;
+  
+  // History methods (30 days)
+  getMorningHistory(userId: string): Promise<MorningCheckin[]>;
+  getGratitudeHistory(userId: string): Promise<GratitudeEntry[]>;
+  getNightlyHistory(userId: string): Promise<SpotCheckin[]>;
+  getInventoryHistory(userId: string): Promise<DailyEntry[]>;
+  getEmergencyHistory(userId: string): Promise<EmergencyResponse[]>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -141,6 +148,57 @@ export class DatabaseStorage implements IStorage {
   async createEmergencyResponse(response: any): Promise<EmergencyResponse> {
     const [newResponse] = await db.insert(emergencyResponses).values(response).returning();
     return newResponse;
+  }
+
+  // History methods (30 days)
+  async getMorningHistory(userId: string): Promise<MorningCheckin[]> {
+    const thirtyDaysAgo = new Date();
+    thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
+    const dateStr = thirtyDaysAgo.toISOString().split('T')[0];
+    
+    return db.select().from(morningCheckins)
+      .where(and(eq(morningCheckins.userId, userId), sql`${morningCheckins.entryDate} >= ${dateStr}`))
+      .orderBy(desc(morningCheckins.entryDate));
+  }
+
+  async getGratitudeHistory(userId: string): Promise<GratitudeEntry[]> {
+    const thirtyDaysAgo = new Date();
+    thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
+    const dateStr = thirtyDaysAgo.toISOString().split('T')[0];
+    
+    return db.select().from(gratitudeEntries)
+      .where(and(eq(gratitudeEntries.userId, userId), sql`${gratitudeEntries.entryDate} >= ${dateStr}`))
+      .orderBy(desc(gratitudeEntries.entryDate));
+  }
+
+  async getNightlyHistory(userId: string): Promise<SpotCheckin[]> {
+    const thirtyDaysAgo = new Date();
+    thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
+    const dateStr = thirtyDaysAgo.toISOString().split('T')[0];
+    
+    return db.select().from(spotCheckins)
+      .where(and(eq(spotCheckins.userId, userId), sql`${spotCheckins.entryDate} >= ${dateStr}`))
+      .orderBy(desc(spotCheckins.entryDate));
+  }
+
+  async getInventoryHistory(userId: string): Promise<DailyEntry[]> {
+    const thirtyDaysAgo = new Date();
+    thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
+    const dateStr = thirtyDaysAgo.toISOString().split('T')[0];
+    
+    return db.select().from(dailyEntries)
+      .where(and(eq(dailyEntries.userId, userId), sql`${dailyEntries.entryDate} >= ${dateStr}`))
+      .orderBy(desc(dailyEntries.entryDate));
+  }
+
+  async getEmergencyHistory(userId: string): Promise<EmergencyResponse[]> {
+    const thirtyDaysAgo = new Date();
+    thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
+    const dateStr = thirtyDaysAgo.toISOString().split('T')[0];
+    
+    return db.select().from(emergencyResponses)
+      .where(and(eq(emergencyResponses.userId, userId), sql`${emergencyResponses.entryDate} >= ${dateStr}`))
+      .orderBy(desc(emergencyResponses.entryDate));
   }
 }
 
