@@ -110,11 +110,25 @@ export default function Dashboard() {
 
           {showSobrietySetup && <SobrietyDateSetup />}
 
-          <div className="flex items-center justify-between mb-6 animate-slide-up" style={{ animationDelay: '0.2s' }}>
+          <div className="flex items-center justify-between gap-4 mb-6 animate-slide-up flex-wrap" style={{ animationDelay: '0.2s' }}>
             <h2 className="text-xl font-semibold flex items-center gap-2">
               <ClipboardCheck className="w-5 h-5" />
               Today's Tools
             </h2>
+            <Link href="/history" data-testid="link-history">
+              <Card className="glass-card hover-elevate cursor-pointer border-0 shadow-sm bg-gradient-to-r from-primary/5 to-accent/5" data-testid="card-history">
+                <CardContent className="p-3 sm:p-4 flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center shadow-md">
+                    <History className="w-5 h-5 text-primary" />
+                  </div>
+                  <div className="hidden sm:block">
+                    <p className="font-medium text-sm text-foreground">Your Recovery Journey</p>
+                    <p className="text-xs text-muted-foreground">Review past 30 days</p>
+                  </div>
+                  <span className="sm:hidden font-medium text-sm text-foreground">History</span>
+                </CardContent>
+              </Card>
+            </Link>
           </div>
 
           <div className="animate-slide-up" style={{ animationDelay: '0.2s' }}>
@@ -179,24 +193,6 @@ export default function Dashboard() {
             </Link>
           </div>
 
-          <div className="animate-slide-up" style={{ animationDelay: '0.4s' }}>
-            <Link href="/history" data-testid="link-history">
-              <Card className="glass-card hover-elevate cursor-pointer border-0 shadow-sm bg-gradient-to-r from-primary/5 to-accent/5" data-testid="card-history">
-                <CardContent className="p-6 flex items-center gap-4 flex-wrap">
-                  <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center shadow-lg">
-                    <History className="w-7 h-7 text-primary" />
-                  </div>
-                  <div className="flex-1">
-                    <h3 className="font-semibold text-lg text-foreground">Your Recovery Journey</h3>
-                    <p className="text-sm text-muted-foreground">Review your past 30 days of check-ins, gratitude lists, inventories, and reflections</p>
-                  </div>
-                  <Button variant="outline" className="gap-2" data-testid="button-view-history">
-                    View History
-                  </Button>
-                </CardContent>
-              </Card>
-            </Link>
-          </div>
         </div>
       </main>
     </div>
