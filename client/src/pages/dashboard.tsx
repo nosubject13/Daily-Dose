@@ -5,9 +5,7 @@ import { CleanTimeDisplay } from "@/components/clean-time-display";
 import { StreakDisplay } from "@/components/streak-display";
 import { DailyCheckinForm } from "@/components/daily-checkin-form";
 import { SobrietyDateSetup } from "@/components/sobriety-date-setup";
-import { EntryHistory } from "@/components/entry-history";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { ClipboardCheck, History } from "lucide-react";
@@ -112,73 +110,61 @@ export default function Dashboard() {
 
           {showSobrietySetup && <SobrietyDateSetup />}
 
-          <Tabs defaultValue="today" className="w-full animate-slide-up" style={{ animationDelay: '0.2s' }}>
-            <TabsList className="grid w-full grid-cols-2 bg-muted/50 backdrop-blur-sm p-1 rounded-xl">
-              <TabsTrigger 
-                value="today" 
-                className="gap-2 rounded-lg data-[state=active]:bg-background data-[state=active]:shadow-sm transition-all" 
-                data-testid="tab-today"
-              >
-                <ClipboardCheck className="w-4 h-4" />
-                Today
-              </TabsTrigger>
-              <TabsTrigger 
-                value="history" 
-                className="gap-2 rounded-lg data-[state=active]:bg-background data-[state=active]:shadow-sm transition-all" 
-                data-testid="tab-history"
-              >
+          <div className="flex items-center justify-between mb-6 animate-slide-up" style={{ animationDelay: '0.2s' }}>
+            <h2 className="text-xl font-semibold flex items-center gap-2">
+              <ClipboardCheck className="w-5 h-5" />
+              Today's Tools
+            </h2>
+            <Link href="/history">
+              <Button variant="outline" className="gap-2" data-testid="button-view-history">
                 <History className="w-4 h-4" />
                 History
-              </TabsTrigger>
-            </TabsList>
+              </Button>
+            </Link>
+          </div>
 
-            <TabsContent value="today" className="mt-6">
-              {todayLoading ? (
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <Skeleton className="h-40 rounded-2xl" />
-                  <Skeleton className="h-40 rounded-2xl" />
-                  <Skeleton className="h-40 rounded-2xl" />
-                  <Skeleton className="h-40 rounded-2xl" />
-                </div>
-              ) : (
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  {tools.map((tool, index) => (
-                    <Link key={tool.href} href={tool.href} data-testid={`link-tool-${tool.href.replace('/', '')}`}>
-                      <Card 
-                        className="glass-card hover-elevate cursor-pointer border-0 shadow-sm h-full"
-                        style={{ animationDelay: `${0.1 * index}s` }}
-                        data-testid={`card-tool-${tool.href.replace('/', '')}`}
-                      >
-                        <CardContent className="p-6 flex flex-col h-full">
-                          <div className="flex items-start justify-between gap-2 flex-wrap mb-4">
-                            <div className="w-14 h-14 rounded-xl overflow-hidden shadow-lg" style={{ filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.3))' }}>
-                              <img src={tool.iconSrc} alt={tool.title} className="w-full h-full object-cover" />
+          <div className="animate-slide-up" style={{ animationDelay: '0.2s' }}>
+            {todayLoading ? (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <Skeleton className="h-40 rounded-2xl" />
+                <Skeleton className="h-40 rounded-2xl" />
+                <Skeleton className="h-40 rounded-2xl" />
+                <Skeleton className="h-40 rounded-2xl" />
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {tools.map((tool, index) => (
+                  <Link key={tool.href} href={tool.href} data-testid={`link-tool-${tool.href.replace('/', '')}`}>
+                    <Card 
+                      className="glass-card hover-elevate cursor-pointer border-0 shadow-sm h-full"
+                      style={{ animationDelay: `${0.1 * index}s` }}
+                      data-testid={`card-tool-${tool.href.replace('/', '')}`}
+                    >
+                      <CardContent className="p-6 flex flex-col h-full">
+                        <div className="flex items-start justify-between gap-2 flex-wrap mb-4">
+                          <div className="w-14 h-14 rounded-xl overflow-hidden shadow-lg" style={{ filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.3))' }}>
+                            <img src={tool.iconSrc} alt={tool.title} className="w-full h-full object-cover" />
+                          </div>
+                          {tool.streak > 0 && (
+                            <div className="px-2.5 py-1 rounded-full bg-primary/10 text-primary text-xs font-medium">
+                              {tool.streak} day streak
                             </div>
-                            {tool.streak > 0 && (
-                              <div className="px-2.5 py-1 rounded-full bg-primary/10 text-primary text-xs font-medium">
-                                {tool.streak} day streak
-                              </div>
-                            )}
-                          </div>
-                          <div className="flex-1">
-                            <h3 className="font-semibold text-lg text-foreground mb-1">{tool.title}</h3>
-                            <p className="text-sm text-muted-foreground">{tool.description}</p>
-                          </div>
-                          <Button className="w-full mt-4 btn-glow" data-testid={`button-start-${tool.href.replace('/', '')}`}>
-                            Start
-                          </Button>
-                        </CardContent>
-                      </Card>
-                    </Link>
-                  ))}
-                </div>
-              )}
-            </TabsContent>
-
-            <TabsContent value="history" className="mt-6">
-              <EntryHistory />
-            </TabsContent>
-          </Tabs>
+                          )}
+                        </div>
+                        <div className="flex-1">
+                          <h3 className="font-semibold text-lg text-foreground mb-1">{tool.title}</h3>
+                          <p className="text-sm text-muted-foreground">{tool.description}</p>
+                        </div>
+                        <Button className="w-full mt-4 btn-glow" data-testid={`button-start-${tool.href.replace('/', '')}`}>
+                          Start
+                        </Button>
+                      </CardContent>
+                    </Card>
+                  </Link>
+                ))}
+              </div>
+            )}
+          </div>
 
           <div className="animate-slide-up" style={{ animationDelay: '0.3s' }}>
             <Link href="/emergency" data-testid="link-emergency">

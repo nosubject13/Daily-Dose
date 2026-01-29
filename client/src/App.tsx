@@ -15,6 +15,7 @@ import GratitudePage from "@/pages/gratitude";
 import MorningCheckinPage from "@/pages/morning-checkin";
 import SpotCheckinPage from "@/pages/spot-checkin";
 import EmergencyResponsePage from "@/pages/emergency-response";
+import HistoryPage from "@/pages/history";
 import Login from "@/pages/login";
 import Register from "@/pages/register";
 import ForgotPassword from "@/pages/forgot-password";
@@ -58,6 +59,9 @@ function Router() {
       </Route>
       <Route path="/emergency">
         {user ? <EmergencyResponsePage /> : <Login />}
+      </Route>
+      <Route path="/history">
+        {user ? <HistoryPage /> : <Login />}
       </Route>
       <Route path="/jft">
         <JFTPage />
