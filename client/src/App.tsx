@@ -16,6 +16,7 @@ import MorningCheckinPage from "@/pages/morning-checkin";
 import SpotCheckinPage from "@/pages/spot-checkin";
 import EmergencyResponsePage from "@/pages/emergency-response";
 import HistoryPage from "@/pages/history";
+import { MorningHistory, GratitudeHistory, NightlyHistory, InventoryHistory, EmergencyHistory } from "@/pages/history-detail";
 import Login from "@/pages/login";
 import Register from "@/pages/register";
 import ForgotPassword from "@/pages/forgot-password";
@@ -62,6 +63,21 @@ function Router() {
       </Route>
       <Route path="/history">
         {user ? <HistoryPage /> : <Login />}
+      </Route>
+      <Route path="/history/morning">
+        {user ? <MorningHistory /> : <Login />}
+      </Route>
+      <Route path="/history/gratitude">
+        {user ? <GratitudeHistory /> : <Login />}
+      </Route>
+      <Route path="/history/nightly">
+        {user ? <NightlyHistory /> : <Login />}
+      </Route>
+      <Route path="/history/inventory">
+        {user ? <InventoryHistory /> : <Login />}
+      </Route>
+      <Route path="/history/emergency">
+        {user ? <EmergencyHistory /> : <Login />}
       </Route>
       <Route path="/jft">
         <JFTPage />
