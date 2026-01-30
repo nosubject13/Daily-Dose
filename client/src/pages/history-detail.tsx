@@ -204,15 +204,10 @@ export function HistoryDetail({ type }: HistoryDetailProps) {
       <nav className="sticky top-0 z-50 bg-background/80 backdrop-blur-lg border-b border-border/50">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16 gap-4">
-            <div className="flex items-center gap-3">
-              <Link href="/history">
-                <Button variant="ghost" size="icon" data-testid="button-back-history">
-                  <ArrowLeft className="w-5 h-5" />
-                </Button>
-              </Link>
+            <Link href="/" className="flex items-center gap-3 hover-elevate rounded-lg px-2 py-1 -ml-2 cursor-pointer transition-all" data-testid="link-home-history-detail">
               <img src={logoImage} alt="Daily Dose" className="w-8 h-8 rounded-lg" />
               <span className="font-semibold text-lg">{config.title}</span>
-            </div>
+            </Link>
             <ThemeToggle />
           </div>
         </div>
