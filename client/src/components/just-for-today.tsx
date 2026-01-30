@@ -64,7 +64,7 @@ export function JustForToday() {
               <p className="text-sm text-muted-foreground">Page {jft.page}</p>
             )}
           </div>
-          <div className="w-14 h-14 rounded-2xl overflow-hidden flex-shrink-0 shadow-lg" style={{ filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.3))' }}>
+          <div className="w-14 h-14 rounded-2xl overflow-hidden flex-shrink-0">
             <img src={jftIcon} alt="Just For Today" className="w-full h-full object-cover" />
           </div>
         </div>

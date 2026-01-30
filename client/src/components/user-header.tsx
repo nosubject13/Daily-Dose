@@ -28,7 +28,7 @@ export function UserHeader() {
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 gap-4">
           <Link href="/" data-testid="link-home" className="flex items-center gap-3 hover-elevate rounded-lg px-2 py-1 -ml-2 cursor-pointer transition-all">
-            <img src={logoImage} alt="Daily Dose" className="w-9 h-9 rounded-xl shadow-2xl ring-2 ring-black/20 dark:ring-white/20" style={{ filter: 'drop-shadow(0 8px 12px rgba(0,0,0,0.5))', transform: 'translateY(-2px)' }} />
+            <img src={logoImage} alt="Daily Dose" className="w-9 h-9 rounded-xl ring-2 ring-black/20 dark:ring-white/20" />
             <span className="font-semibold text-lg hidden sm:block tracking-tight">Daily Dose</span>
           </Link>
           

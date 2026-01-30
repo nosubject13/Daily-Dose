@@ -65,7 +65,7 @@ export default function HistoryPage() {
                   <ArrowLeft className="w-5 h-5" />
                 </Button>
               </Link>
-              <img src={logoImage} alt="Daily Dose" className="w-8 h-8 rounded-lg shadow-lg" />
+              <img src={logoImage} alt="Daily Dose" className="w-8 h-8 rounded-lg" />
               <span className="font-semibold text-lg">History</span>
             </div>
             <ThemeToggle />
@@ -97,7 +97,7 @@ export default function HistoryPage() {
                     <img 
                       src={category.icon} 
                       alt={category.title}
-                      className="w-16 h-16 object-contain drop-shadow-lg group-hover:scale-110 transition-transform duration-300"
+                      className="w-16 h-16 object-contain group-hover:scale-110 transition-transform duration-300"
                     />
                   </div>
                   <div className="space-y-1">

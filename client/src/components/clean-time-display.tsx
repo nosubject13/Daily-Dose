@@ -27,8 +27,8 @@ export function CleanTimeDisplay({ sobrietyDate, className }: CleanTimeDisplayPr
     <Card className={`glass-card border-0 shadow-sm overflow-hidden ${className}`} data-testid="card-clean-time">
       <CardContent className="p-6 bg-gradient-to-br from-primary/10 via-primary/5 to-transparent">
         <div className="flex items-center gap-5 flex-wrap">
-          <div className="w-16 h-16 rounded-2xl overflow-hidden flex-shrink-0 shadow-sm">
-            <img src={logoImage} alt="Daily Dose" className="w-16 h-16 object-cover rounded-2xl shadow-2xl ring-2 ring-black/20 dark:ring-white/20" style={{ filter: 'drop-shadow(0 8px 16px rgba(0,0,0,0.5))', transform: 'translateY(-2px)' }} />
+          <div className="w-16 h-16 rounded-2xl overflow-hidden flex-shrink-0">
+            <img src={logoImage} alt="Daily Dose" className="w-16 h-16 object-cover rounded-2xl ring-2 ring-black/20 dark:ring-white/20" />
           </div>
           <div className="space-y-1">
             <p className="text-sm font-medium text-muted-foreground uppercase tracking-wider">Clean Time</p>

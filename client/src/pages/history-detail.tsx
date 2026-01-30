@@ -210,7 +210,7 @@ export function HistoryDetail({ type }: HistoryDetailProps) {
                   <ArrowLeft className="w-5 h-5" />
                 </Button>
               </Link>
-              <img src={logoImage} alt="Daily Dose" className="w-8 h-8 rounded-lg shadow-lg" />
+              <img src={logoImage} alt="Daily Dose" className="w-8 h-8 rounded-lg" />
               <span className="font-semibold text-lg">{config.title}</span>
             </div>
             <ThemeToggle />
@@ -221,7 +221,7 @@ export function HistoryDetail({ type }: HistoryDetailProps) {
       <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="text-center mb-8">
           <div className={`inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-gradient-to-br ${config.gradient} mb-4`} data-testid={`icon-history-${type}`}>
-            <img src={config.icon} alt={config.title} className="w-12 h-12 object-contain drop-shadow-lg" />
+            <img src={config.icon} alt={config.title} className="w-12 h-12 object-contain" />
           </div>
           <h1 className="text-2xl font-bold mb-1" data-testid={`text-history-title-${type}`}>{config.title} History</h1>
           <p className="text-muted-foreground" data-testid="text-history-subtitle">Last 30 days of responses</p>

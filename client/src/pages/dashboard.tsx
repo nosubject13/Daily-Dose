@@ -83,7 +83,7 @@ export default function Dashboard() {
             <Link href="/jft" data-testid="link-jft">
               <Card className="glass-card hover-elevate cursor-pointer border-0 shadow-sm" data-testid="card-jft-nav">
                 <CardContent className="p-5 flex items-center gap-4 flex-wrap">
-                  <div className="w-12 h-12 rounded-xl overflow-hidden shadow-lg" style={{ filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.3))' }}>
+                  <div className="w-12 h-12 rounded-xl overflow-hidden">
                     <img src={jftIcon} alt="Just For Today" className="w-full h-full object-cover" />
                   </div>
                   <div>
@@ -96,7 +96,7 @@ export default function Dashboard() {
             <Link href="/spad" data-testid="link-spad">
               <Card className="glass-card hover-elevate cursor-pointer border-0 shadow-sm" data-testid="card-spad-nav">
                 <CardContent className="p-5 flex items-center gap-4 flex-wrap">
-                  <div className="w-12 h-12 rounded-xl overflow-hidden shadow-lg" style={{ filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.3))' }}>
+                  <div className="w-12 h-12 rounded-xl overflow-hidden">
                     <img src={spadIcon} alt="SPAD" className="w-full h-full object-cover" />
                   </div>
                   <div>
@@ -120,7 +120,7 @@ export default function Dashboard() {
             <Link href="/history" data-testid="link-history" className="w-full">
               <Card className="glass-card hover-elevate cursor-pointer border-0 shadow-sm bg-gradient-to-r from-primary/5 to-accent/5 h-full" data-testid="card-history">
                 <CardContent className="p-4 flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center shadow-md flex-shrink-0">
+                  <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center flex-shrink-0">
                     <History className="w-5 h-5 text-primary" />
                   </div>
                   <div className="flex-1 min-w-0">
@@ -151,7 +151,7 @@ export default function Dashboard() {
                     >
                       <CardContent className="p-6 flex flex-col h-full">
                         <div className="flex items-start justify-between gap-2 flex-wrap mb-4">
-                          <div className="w-14 h-14 rounded-xl overflow-hidden shadow-lg" style={{ filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.3))' }}>
+                          <div className="w-14 h-14 rounded-xl overflow-hidden">
                             <img src={tool.iconSrc} alt={tool.title} className="w-full h-full object-cover" />
                           </div>
                           {tool.streak > 0 && (
@@ -179,7 +179,7 @@ export default function Dashboard() {
             <Link href="/emergency" data-testid="link-emergency">
               <Card className="glass-card hover-elevate cursor-pointer border-0 shadow-sm border-l-4 border-l-destructive/50" data-testid="card-emergency">
                 <CardContent className="p-6 flex items-center gap-4 flex-wrap">
-                  <div className="w-14 h-14 rounded-xl overflow-hidden shadow-lg" style={{ filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.3))' }}>
+                  <div className="w-14 h-14 rounded-xl overflow-hidden">
                     <img src={emergencyIcon} alt="4th Step Emergency Response" className="w-full h-full object-cover" />
                   </div>
                   <div className="flex-1">

@@ -69,8 +69,8 @@ export default function Register() {
       </div>
       <Card className="relative w-full max-w-md glass-card border-0 shadow-xl animate-scale-in">
         <CardHeader className="text-center pb-4">
-          <div className="w-14 h-14 rounded-2xl overflow-hidden mx-auto mb-4 shadow-lg">
-            <img src={logoImage} alt="Daily Dose" className="w-14 h-14 object-cover rounded-2xl shadow-2xl ring-2 ring-black/20 dark:ring-white/20" style={{ filter: 'drop-shadow(0 8px 16px rgba(0,0,0,0.5))', transform: 'translateY(-2px)' }} />
+          <div className="w-14 h-14 rounded-2xl overflow-hidden mx-auto mb-4">
+            <img src={logoImage} alt="Daily Dose" className="w-14 h-14 object-cover rounded-2xl ring-2 ring-black/20 dark:ring-white/20" />
           </div>
           <CardTitle className="text-2xl font-semibold">Create Account</CardTitle>
           <CardDescription className="text-base">

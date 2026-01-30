@@ -121,7 +121,7 @@ export default function DailyInventoryPage() {
         <Card className="glass-card border-0 shadow-lg overflow-hidden">
           <CardHeader className="pb-4">
             <div className="flex items-center gap-4 mb-2">
-              <div className="w-12 h-12 rounded-2xl overflow-hidden shadow-lg" style={{ filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.3))' }}>
+              <div className="w-12 h-12 rounded-2xl overflow-hidden">
                 <img src={inventoryChecklistIcon} alt="10th Step Inventory" className="w-full h-full object-cover" />
               </div>
               <CardTitle className="text-2xl font-semibold">10th Step Inventory</CardTitle>
