@@ -1,27 +1,29 @@
 import { Switch, Route } from "wouter";
+import { Suspense, lazy } from "react";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { ThemeProvider } from "@/components/theme-provider";
 import { useAuth } from "@/hooks/use-auth";
-import NotFound from "@/pages/not-found";
-import Landing from "@/pages/landing";
-import Dashboard from "@/pages/dashboard";
-import JFTPage from "@/pages/jft";
-import SPADPage from "@/pages/spad";
-import DailyInventory from "@/pages/daily-inventory";
-import GratitudePage from "@/pages/gratitude";
-import MorningCheckinPage from "@/pages/morning-checkin";
-import SpotCheckinPage from "@/pages/spot-checkin";
-import EmergencyResponsePage from "@/pages/emergency-response";
-import HistoryPage from "@/pages/history";
-import { MorningHistory, GratitudeHistory, NightlyHistory, InventoryHistory, EmergencyHistory } from "@/pages/history-detail";
-import Login from "@/pages/login";
-import Register from "@/pages/register";
-import ForgotPassword from "@/pages/forgot-password";
-import ResetPassword from "@/pages/reset-password";
 import { Loader2 } from "lucide-react";
+
+const NotFound = lazy(() => import("@/pages/not-found"));
+const Landing = lazy(() => import("@/pages/landing"));
+const Dashboard = lazy(() => import("@/pages/dashboard"));
+const JFTPage = lazy(() => import("@/pages/jft"));
+const SPADPage = lazy(() => import("@/pages/spad"));
+const DailyInventory = lazy(() => import("@/pages/daily-inventory"));
+const GratitudePage = lazy(() => import("@/pages/gratitude"));
+const MorningCheckinPage = lazy(() => import("@/pages/morning-checkin"));
+const SpotCheckinPage = lazy(() => import("@/pages/spot-checkin"));
+const EmergencyResponsePage = lazy(() => import("@/pages/emergency-response"));
+const HistoryPage = lazy(() => import("@/pages/history"));
+const HistoryDetail = lazy(() => import("@/pages/history-detail"));
+const Login = lazy(() => import("@/pages/login"));
+const Register = lazy(() => import("@/pages/register"));
+const ForgotPassword = lazy(() => import("@/pages/forgot-password"));
+const ResetPassword = lazy(() => import("@/pages/reset-password"));
 
 function LoadingScreen() {
   return (
@@ -34,6 +36,10 @@ function LoadingScreen() {
   );
 }
 
+function LazyRoute({ children }: { children: React.ReactNode }) {
+  return <Suspense fallback={<LoadingScreen />}>{children}</Suspense>;
+}
+
 function Router() {
   const { user, isLoading } = useAuth();
 
@@ -44,60 +50,62 @@ function Router() {
   return (
     <Switch>
       <Route path="/">
-        {user ? <Dashboard /> : <Landing />}
+        <LazyRoute>{user ? <Dashboard /> : <Landing />}</LazyRoute>
       </Route>
       <Route path="/inventory">
-        {user ? <DailyInventory /> : <Login />}
+        <LazyRoute>{user ? <DailyInventory /> : <Login />}</LazyRoute>
       </Route>
       <Route path="/gratitude">
-        {user ? <GratitudePage /> : <Login />}
+        <LazyRoute>{user ? <GratitudePage /> : <Login />}</LazyRoute>
       </Route>
       <Route path="/morning">
-        {user ? <MorningCheckinPage /> : <Login />}
+        <LazyRoute>{user ? <MorningCheckinPage /> : <Login />}</LazyRoute>
       </Route>
       <Route path="/spot">
-        {user ? <SpotCheckinPage /> : <Login />}
+        <LazyRoute>{user ? <SpotCheckinPage /> : <Login />}</LazyRoute>
       </Route>
       <Route path="/emergency">
-        {user ? <EmergencyResponsePage /> : <Login />}
+        <LazyRoute>{user ? <EmergencyResponsePage /> : <Login />}</LazyRoute>
       </Route>
       <Route path="/history">
-        {user ? <HistoryPage /> : <Login />}
+        <LazyRoute>{user ? <HistoryPage /> : <Login />}</LazyRoute>
       </Route>
       <Route path="/history/morning">
-        {user ? <MorningHistory /> : <Login />}
+        <LazyRoute>{user ? <HistoryDetail type="morning" /> : <Login />}</LazyRoute>
       </Route>
       <Route path="/history/gratitude">
-        {user ? <GratitudeHistory /> : <Login />}
+        <LazyRoute>{user ? <HistoryDetail type="gratitude" /> : <Login />}</LazyRoute>
       </Route>
       <Route path="/history/nightly">
-        {user ? <NightlyHistory /> : <Login />}
+        <LazyRoute>{user ? <HistoryDetail type="nightly" /> : <Login />}</LazyRoute>
       </Route>
       <Route path="/history/inventory">
-        {user ? <InventoryHistory /> : <Login />}
+        <LazyRoute>{user ? <HistoryDetail type="inventory" /> : <Login />}</LazyRoute>
       </Route>
       <Route path="/history/emergency">
-        {user ? <EmergencyHistory /> : <Login />}
+        <LazyRoute>{user ? <HistoryDetail type="emergency" /> : <Login />}</LazyRoute>
       </Route>
       <Route path="/jft">
-        <JFTPage />
+        <LazyRoute><JFTPage /></LazyRoute>
       </Route>
       <Route path="/spad">
-        <SPADPage />
+        <LazyRoute><SPADPage /></LazyRoute>
       </Route>
       <Route path="/login">
-        {user ? <Dashboard /> : <Login />}
+        <LazyRoute>{user ? <Dashboard /> : <Login />}</LazyRoute>
       </Route>
       <Route path="/register">
-        {user ? <Dashboard /> : <Register />}
+        <LazyRoute>{user ? <Dashboard /> : <Register />}</LazyRoute>
       </Route>
       <Route path="/forgot-password">
-        {user ? <Dashboard /> : <ForgotPassword />}
+        <LazyRoute>{user ? <Dashboard /> : <ForgotPassword />}</LazyRoute>
       </Route>
       <Route path="/reset-password">
-        <ResetPassword />
+        <LazyRoute><ResetPassword /></LazyRoute>
       </Route>
-      <Route component={NotFound} />
+      <Route>
+        <LazyRoute><NotFound /></LazyRoute>
+      </Route>
     </Switch>
   );
 }

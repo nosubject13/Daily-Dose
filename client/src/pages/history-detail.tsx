@@ -318,23 +318,5 @@ export function HistoryDetail({ type }: HistoryDetailProps) {
   );
 }
 
-// Individual page exports
-export function MorningHistory() {
-  return <HistoryDetail type="morning" />;
-}
-
-export function GratitudeHistory() {
-  return <HistoryDetail type="gratitude" />;
-}
-
-export function NightlyHistory() {
-  return <HistoryDetail type="nightly" />;
-}
-
-export function InventoryHistory() {
-  return <HistoryDetail type="inventory" />;
-}
-
-export function EmergencyHistory() {
-  return <HistoryDetail type="emergency" />;
-}
+// Default export for lazy loading
+export default HistoryDetail;
