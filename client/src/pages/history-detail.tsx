@@ -36,7 +36,7 @@ const historyConfig: Record<HistoryType, {
     questions: [
       { id: "recoveryPlan", label: "What will I do for my recovery today?", type: "text" },
       { id: "focusedOnClean", label: "Am I focused on staying clean just for today?", type: "boolean" },
-      { id: "askForGuidance", label: "Did I ask for guidance from a Higher Power?", type: "boolean" },
+      { id: "askForGuidance", label: "Am I willing to accept guidance from a power greater than me?", type: "boolean" },
       { id: "willingStayClean", label: "Am I willing to do whatever it takes to stay clean?", type: "boolean" },
       { id: "actSelfless", label: "How will I act selflessly today?", type: "text" },
     ],
