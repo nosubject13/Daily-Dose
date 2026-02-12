@@ -13,10 +13,14 @@ import { Loader2, ArrowLeft } from "lucide-react";
 import { useLocation } from "wouter";
 import inventoryChecklistIcon from "@/assets/icons/inventory-checklist-3d.png";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
-import { useState } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { StreakDisplay } from "@/components/streak-display";
 import { Skeleton } from "@/components/ui/skeleton";
 import { UserHeader } from "@/components/user-header";
+
+const INVENTORY_STORAGE_KEY = "daily-inventory-draft";
+const INVENTORY_TIMESTAMP_KEY = "daily-inventory-draft-timestamp";
+const DRAFT_EXPIRY_MS = 60 * 60 * 1000;
 
 const clientDailyEntrySchema = insertDailyEntrySchema.omit({ userId: true });
 
@@ -73,9 +77,8 @@ export default function DailyInventoryPage() {
     queryKey: ["/api/profile"],
   });
 
-  const form = useForm({
-    resolver: zodResolver(clientDailyEntrySchema),
-    defaultValues: {
+  const getDefaultValues = useCallback(() => {
+    const defaults: any = {
       entryDate: new Date().toISOString().split('T')[0],
       notes: "",
       ...inventoryQuestions.reduce((acc, q) => {
@@ -83,14 +86,51 @@ export default function DailyInventoryPage() {
         acc[`${q.id}Elaboration` as keyof typeof acc] = "";
         return acc;
       }, {} as any)
-    }
+    };
+    try {
+      const timestamp = localStorage.getItem(INVENTORY_TIMESTAMP_KEY);
+      const saved = localStorage.getItem(INVENTORY_STORAGE_KEY);
+      if (timestamp && saved) {
+        const elapsed = Date.now() - Number(timestamp);
+        if (elapsed < DRAFT_EXPIRY_MS) {
+          return { ...defaults, ...JSON.parse(saved) };
+        } else {
+          localStorage.removeItem(INVENTORY_STORAGE_KEY);
+          localStorage.removeItem(INVENTORY_TIMESTAMP_KEY);
+        }
+      }
+    } catch {}
+    return defaults;
+  }, []);
+
+  const form = useForm({
+    resolver: zodResolver(clientDailyEntrySchema),
+    defaultValues: getDefaultValues()
   });
+
+  useEffect(() => {
+    const subscription = form.watch((values) => {
+      try {
+        localStorage.setItem(INVENTORY_STORAGE_KEY, JSON.stringify(values));
+        if (!localStorage.getItem(INVENTORY_TIMESTAMP_KEY)) {
+          localStorage.setItem(INVENTORY_TIMESTAMP_KEY, String(Date.now()));
+        }
+      } catch {}
+    });
+    return () => subscription.unsubscribe();
+  }, [form]);
+
+  const clearDraft = useCallback(() => {
+    localStorage.removeItem(INVENTORY_STORAGE_KEY);
+    localStorage.removeItem(INVENTORY_TIMESTAMP_KEY);
+  }, []);
 
   const mutation = useMutation({
     mutationFn: async (values: any) => {
       return apiRequest("POST", "/api/entries", values);
     },
     onSuccess: () => {
+      clearDraft();
       queryClient.invalidateQueries({ queryKey: ["/api/entries"] });
       queryClient.invalidateQueries({ queryKey: ["/api/history/inventory"] });
       toast({ title: "Inventory Saved", description: "Your daily inventory has been recorded." });
