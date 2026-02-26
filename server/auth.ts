@@ -46,7 +46,7 @@ export function setupAuth(app: Express) {
       store: new PgSession({ 
         pool,
         tableName: "sessions",
-        createTableIfMissing: false,
+        createTableIfMissing: true,
       }),
       secret: sessionSecret || "development-secret-change-in-prod",
       resave: false,
