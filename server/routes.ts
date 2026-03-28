@@ -116,18 +116,19 @@ async function fetchJFT(): Promise<JFTContent | null> {
     const titleMatch = html.match(/<h1>([^<]+)<\/h1>/);
     const pageMatch = html.match(/>Page\s+(\d+)</);
     const quoteMatch = html.match(/"<i>([^<]+)<\/i>"/);
-    const sourceMatch = html.match(/Basic Text,\s*p\.\s*(\d+)/);
+    const sourceMatch = html.match(/<td[^>]*align="center"[^>]*>\s*((?:Basic Text|IP|It Works|Living Clean|Guiding Principles)[^<]*)/i);
     
-    const readingStartIndex = html.indexOf('Basic Text, p');
-    const readingEndIndex = html.indexOf('<b>Just for Today:');
+    const rows = html.match(/<td[^>]*align="left"[^>]*>([\s\S]*?)<\/td>/gi) || [];
     let reading = "";
-    if (readingStartIndex !== -1 && readingEndIndex !== -1) {
-      // Find the end of the source line (Basic Text, p. XX)
-      const afterSource = html.indexOf('<br>', readingStartIndex);
-      if (afterSource !== -1) {
-        reading = html.substring(afterSource, readingEndIndex);
-      } else {
-        reading = html.substring(readingStartIndex, readingEndIndex);
+    for (const row of rows) {
+      const text = row
+        .replace(/<br\s*\/?>/gi, '\n')
+        .replace(/<\/?[^>]+>/g, '')
+        .replace(/&nbsp;/g, ' ')
+        .trim();
+      if (text.length > 200 && !text.startsWith('"')) {
+        reading = text;
+        break;
       }
     }
     
@@ -150,7 +151,7 @@ async function fetchJFT(): Promise<JFTContent | null> {
       title: titleMatch?.[1]?.trim() || "",
       page: pageMatch?.[1] || "",
       quote: quoteMatch?.[1]?.replace(/\.\.\./g, '...').replace(/\s+/g, ' ').trim() || "",
-      source: sourceMatch ? `Basic Text, p. ${sourceMatch[1]}` : "",
+      source: sourceMatch?.[1]?.trim() || "",
       reading: reading,
       justForToday: jftMatch?.[1]?.trim() || "",
     };
