@@ -85,10 +85,12 @@ export function JustForToday() {
         )}
 
         {jft.reading && (
-          <div className="prose prose-sm dark:prose-invert max-w-none">
-            <p className="text-base leading-relaxed text-foreground/80" data-testid="text-jft-reading">
-              {jft.reading}
-            </p>
+          <div className="prose prose-sm dark:prose-invert max-w-none space-y-4" data-testid="text-jft-reading">
+            {jft.reading.split('\n\n').map((paragraph, i) => (
+              <p key={i} className="text-base leading-relaxed text-foreground/80">
+                {paragraph}
+              </p>
+            ))}
           </div>
         )}
 
