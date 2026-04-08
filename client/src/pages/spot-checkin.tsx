@@ -10,7 +10,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useMutation, useQueryClient, useQuery } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
-import { Loader2, ArrowLeft, Calendar } from "lucide-react";
+import { Loader2, ArrowLeft } from "lucide-react";
 import { useLocation } from "wouter";
 import nightlyMoonIcon from "@/assets/icons/nightly-moon-3d.png";
 import { StreakDisplay } from "@/components/streak-display";
@@ -26,10 +26,6 @@ export default function SpotCheckinPage() {
 
   const { data: profile, isLoading: profileLoading } = useQuery<UserProfile>({
     queryKey: ["/api/profile"],
-  });
-
-  const { data: meetingsData, isLoading: meetingsLoading } = useQuery<{ count: number }>({
-    queryKey: ["/api/spot/meetings-count"],
   });
 
   const form = useForm({
@@ -53,7 +49,6 @@ export default function SpotCheckinPage() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/profile"] });
-      queryClient.invalidateQueries({ queryKey: ["/api/spot/meetings-count"] });
       queryClient.invalidateQueries({ queryKey: ["/api/history/nightly"] });
       toast({ title: "Nightly Check-in Saved", description: "Your nightly check-in has been recorded." });
       setLocation("/history/nightly");
@@ -82,28 +77,13 @@ export default function SpotCheckinPage() {
           <ArrowLeft className="w-4 h-4" /> Back to Dashboard
         </Button>
 
-        {profileLoading || meetingsLoading ? (
+        {profileLoading ? (
           <Skeleton className="h-24 w-full rounded-2xl" />
         ) : (
-          <div className="space-y-4">
-            <StreakDisplay
-              currentStreak={profile?.currentStreak || 0}
-              longestStreak={profile?.longestStreak || 0}
-            />
-            <Card className="glass-card border-0 shadow-sm" data-testid="card-meetings-count">
-              <CardContent className="p-5 bg-gradient-to-br from-primary/10 to-transparent">
-                <div className="flex items-center gap-4 flex-wrap">
-                  <div className="w-12 h-12 rounded-2xl bg-primary/20 flex items-center justify-center">
-                    <Calendar className="w-6 h-6 text-primary" />
-                  </div>
-                  <div>
-                    <span className="text-sm font-medium text-muted-foreground uppercase tracking-wider">Meetings (Last 30 Days)</span>
-                    <p className="text-3xl font-bold text-foreground">{meetingsData?.count || 0}</p>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          </div>
+          <StreakDisplay
+            currentStreak={profile?.currentStreak || 0}
+            longestStreak={profile?.longestStreak || 0}
+          />
         )}
 
         <Card className="glass-card border-0 shadow-lg">
