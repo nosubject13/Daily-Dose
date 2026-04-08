@@ -38,9 +38,9 @@ export async function sendPasswordResetEmail(toEmail: string, resetLink: string)
   const resend = new Resend(apiKey);
 
   const { data, error } = await resend.emails.send({
-    from: fromEmail || 'Tenth Step Tracker <noreply@resend.dev>',
+    from: 'Daily Dose <onboarding@resend.dev>',
     to: [toEmail],
-    subject: 'Reset Your Password - Tenth Step Tracker',
+    subject: 'Reset Your Password - Daily Dose',
     html: `
       <div style="font-family: system-ui, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
         <h1 style="color: #0d9488; margin-bottom: 24px;">Reset Your Password</h1>
