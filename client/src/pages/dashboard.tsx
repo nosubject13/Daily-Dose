@@ -52,7 +52,7 @@ export default function Dashboard() {
     { 
       href: "/spot", 
       iconSrc: nightlyMoonIcon, 
-      title: "Nightly Check-in", 
+      title: "Nightly Check-In Spot Inventory", 
       description: "End your day right",
       streak: profile?.currentStreak || 0
     },

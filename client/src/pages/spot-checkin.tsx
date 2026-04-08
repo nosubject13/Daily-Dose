@@ -112,7 +112,7 @@ export default function SpotCheckinPage() {
               <div className="w-12 h-12 rounded-2xl overflow-hidden">
                 <img src={nightlyMoonIcon} alt="Nightly Check-in" className="w-full h-full object-cover" />
               </div>
-              <CardTitle className="text-2xl font-semibold">Nightly Check-in</CardTitle>
+              <CardTitle className="text-2xl font-semibold">Nightly Check-In Spot Inventory</CardTitle>
             </div>
             <p className="text-muted-foreground leading-relaxed">End your day with a quick reflection on your recovery.</p>
           </CardHeader>
