@@ -63,7 +63,7 @@ const historyConfig: Record<HistoryType, {
       { id: "wasIClean", label: "Was I clean today?", type: "boolean" },
       { id: "gratefulToBeAlive", label: "Am I grateful to be alive?", type: "boolean" },
       { id: "oweAmends", label: "Do I owe amends?", type: "boolean" },
-      { id: "didIObsess", label: "Did I obsess today?", type: "boolean" },
+      { id: "didIObsess", label: "Was I loving?", type: "boolean" },
       { id: "focusedOnPresent", label: "Was I focused on the present?", type: "boolean" },
       { id: "lostSpiritualPerspective", label: "Did I lose spiritual perspective today?", type: "boolean" },
       { id: "holdingResentments", label: "Am I holding on to resentments?", type: "boolean" },
