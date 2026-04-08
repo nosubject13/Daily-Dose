@@ -67,7 +67,7 @@ const historyConfig: Record<HistoryType, {
       { id: "focusedOnPresent", label: "Was I focused on the present?", type: "boolean" },
       { id: "lostSpiritualPerspective", label: "Did I lose spiritual perspective today?", type: "boolean" },
       { id: "holdingResentments", label: "Am I holding on to resentments?", type: "boolean" },
-      { id: "meetingsAttended", label: "How many meetings did I attend today?", type: "number" },
+      { id: "meetingsAttended", label: "Did I experience the full love and beauty the day offered us?", type: "boolean" },
     ],
   },
   inventory: {
