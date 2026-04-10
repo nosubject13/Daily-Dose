@@ -1,5 +1,5 @@
-import { Switch, Route } from "wouter";
-import { Suspense, lazy } from "react";
+import { Switch, Route, useLocation } from "wouter";
+import { Suspense, lazy, useEffect } from "react";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
@@ -40,6 +40,14 @@ function LazyRoute({ children }: { children: React.ReactNode }) {
   return <Suspense fallback={<LoadingScreen />}>{children}</Suspense>;
 }
 
+function ScrollToTop() {
+  const [location] = useLocation();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [location]);
+  return null;
+}
+
 function Router() {
   const { user, isLoading } = useAuth();
 
@@ -48,6 +56,8 @@ function Router() {
   }
 
   return (
+    <>
+    <ScrollToTop />
     <Switch>
       <Route path="/">
         <LazyRoute>{user ? <Dashboard /> : <Landing />}</LazyRoute>
@@ -107,6 +117,7 @@ function Router() {
         <LazyRoute><NotFound /></LazyRoute>
       </Route>
     </Switch>
+    </>
   );
 }
 
