@@ -202,9 +202,9 @@ export function registerAuthRoutes(app: Express) {
         expiresAt,
       });
 
-      const baseUrl = process.env.REPLIT_DEV_DOMAIN 
-        ? `https://${process.env.REPLIT_DEV_DOMAIN}` 
-        : "http://localhost:5000";
+      const host = req.headers.host || "";
+      const protocol = req.headers["x-forwarded-proto"] || (host.includes("localhost") ? "http" : "https");
+      const baseUrl = `${protocol}://${host}`;
       const resetLink = `${baseUrl}/reset-password?token=${token}`;
 
       try {
