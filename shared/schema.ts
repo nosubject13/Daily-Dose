@@ -165,7 +165,7 @@ export const spotCheckins = pgTable("spot_checkins", {
   lostSpiritualPerspective: boolean("lost_spiritual_perspective"),
   holdingResentments: boolean("holding_resentments"),
   doForOthers: text("do_for_others"),
-  meetingsAttended: integer("meetings_attended").default(0),
+  meetingsAttended: boolean("meetings_attended"),
 });
 
 export const gratitudeEntriesRelations = relations(gratitudeEntries, ({ one }) => ({

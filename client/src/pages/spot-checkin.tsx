@@ -39,7 +39,7 @@ export default function SpotCheckinPage() {
       focusedOnPresent: null as any,
       lostSpiritualPerspective: null as any,
       holdingResentments: null as any,
-      meetingsAttended: 0,
+      meetingsAttended: null as any,
     }
   });
 
