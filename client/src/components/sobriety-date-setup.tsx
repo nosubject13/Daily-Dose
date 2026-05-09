@@ -76,7 +76,7 @@ export function SobrietyDateSetup({ currentDate, onComplete }: SobrietyDateSetup
           <div>
             <p className="text-sm font-medium">Clean Date</p>
             <p className="text-sm text-muted-foreground">
-              {new Date(currentDate).toLocaleDateString('en-US', { 
+              {new Date(currentDate + 'T12:00:00').toLocaleDateString('en-US', { 
                 year: 'numeric', 
                 month: 'long', 
                 day: 'numeric' 

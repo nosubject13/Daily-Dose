@@ -37,7 +37,7 @@ export function CleanTimeDisplay({ sobrietyDate, className }: CleanTimeDisplayPr
 
   const today = new Date();
   today.setHours(0, 0, 0, 0);
-  const sobriety = new Date(sobrietyDate);
+  const sobriety = new Date(sobrietyDate + 'T12:00:00');
   sobriety.setHours(0, 0, 0, 0);
 
   const diffTime = today.getTime() - sobriety.getTime();

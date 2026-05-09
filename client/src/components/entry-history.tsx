@@ -116,15 +116,15 @@ export function EntryHistory({ limit }: EntryHistoryProps) {
                 <div className="flex items-center gap-3">
                   <div className="text-center">
                     <p className="text-2xl font-bold">
-                      {new Date(entry.entryDate).getDate()}
+                      {new Date(entry.entryDate + 'T12:00:00').getDate()}
                     </p>
                     <p className="text-xs text-muted-foreground uppercase">
-                      {new Date(entry.entryDate).toLocaleDateString('en-US', { month: 'short' })}
+                      {new Date(entry.entryDate + 'T12:00:00').toLocaleDateString('en-US', { month: 'short' })}
                     </p>
                   </div>
                   <div>
                     <p className="font-medium">
-                      {new Date(entry.entryDate).toLocaleDateString('en-US', { weekday: 'long' })}
+                      {new Date(entry.entryDate + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'long' })}
                     </p>
                     <div className="flex items-center gap-2 mt-1">
                       <Badge

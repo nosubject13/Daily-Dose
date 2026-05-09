@@ -151,7 +151,7 @@ export function HistoryDetail({ type }: HistoryDetailProps) {
   };
 
   const formatDate = (dateStr: string) => {
-    const date = new Date(dateStr);
+    const date = new Date(dateStr + 'T12:00:00');
     return {
       day: date.getDate(),
       month: date.toLocaleDateString('en-US', { month: 'short' }),
