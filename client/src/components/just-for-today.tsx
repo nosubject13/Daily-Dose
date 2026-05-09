@@ -109,6 +109,21 @@ export function JustForToday() {
             </div>
           </div>
         )}
+
+        <div className="pt-2 border-t border-border/30 text-center">
+          <p className="text-xs text-muted-foreground">
+            Content sourced from{" "}
+            <a
+              href="https://www.jftna.org/jft/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline underline-offset-2 hover:text-foreground transition-colors"
+            >
+              jftna.org
+            </a>
+            . All rights reserved by NA World Services.
+          </p>
+        </div>
       </CardContent>
     </Card>
   );
