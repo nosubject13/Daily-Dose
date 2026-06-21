@@ -119,32 +119,41 @@ async function fetchJFT(): Promise<JFTContent | null> {
     const sourceMatch = html.match(/<td[^>]*align="center"[^>]*>\s*((?:Basic Text|IP|It Works|Living Clean|Guiding Principles)[^<]*)/i);
     
     const rows = html.match(/<td[^>]*align="left"[^>]*>([\s\S]*?)<\/td>/gi) || [];
-    let reading = "";
+    const readingParagraphs: string[] = [];
+    let jftRaw = "";
+
     for (const row of rows) {
+      // Skip the "Just for Today" row — capture it separately
+      if (/<b>Just for Today/i.test(row)) {
+        jftRaw = row;
+        continue;
+      }
+      // Skip the italic quote row (contains <i> tags)
+      if (/<i>/i.test(row)) continue;
+      // Skip the date/header row (contains <h2>)
+      if (/<h2>/i.test(row)) continue;
+
       const text = row
         .replace(/<br\s*\/?>/gi, '\n')
-        .replace(/<\/?[^>]+>/g, '')
+        .replace(/<[^>]+>/g, '')
         .replace(/&nbsp;/g, ' ')
+        .replace(/[ \t]+/g, ' ')
+        .split('\n')
+        .map((l: string) => l.trim())
+        .filter((l: string) => l.length > 0)
+        .join('\n\n')
         .trim();
-      if (text.length > 200 && !text.startsWith('"')) {
-        reading = text;
-        break;
+
+      if (text.length > 50) {
+        readingParagraphs.push(text);
       }
     }
-    
-    const jftMatch = html.match(/<b>Just for Today:\s*<\/b>([^<]+)/);
-    
-    reading = reading
-      .replace(/<br\s*\/?>/gi, '\n')
-      .replace(/<\/?i>/gi, '')
-      .replace(/<[^>]+>/g, '')
-      .replace(/&nbsp;/g, ' ')
-      .replace(/[ \t]+/g, ' ')
-      .split('\n')
-      .map(line => line.trim())
-      .filter(line => line.length > 0)
-      .join('\n\n')
-      .trim();
+
+    const jftMatch = jftRaw
+      ? jftRaw.match(/<b>Just for Today:\s*<\/b>([^<]+)/i)
+      : html.match(/<b>Just for Today:\s*<\/b>([^<]+)/i);
+
+    const reading = readingParagraphs.join('\n\n');
     
     const content: JFTContent = {
       date: dateMatch?.[1]?.trim() || "",
