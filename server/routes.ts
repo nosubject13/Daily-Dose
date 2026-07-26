@@ -128,8 +128,8 @@ async function fetchJFT(): Promise<JFTContent | null> {
         jftRaw = row;
         continue;
       }
-      // Skip the italic quote row (contains <i> tags)
-      if (/<i>/i.test(row)) continue;
+      // Skip the italic quote row — it starts with a quoted <i> block, not inline emphasis
+      if (/^\s*<td[^>]*>\s*"<i>/i.test(row)) continue;
       // Skip the date/header row (contains <h2>)
       if (/<h2>/i.test(row)) continue;
 
