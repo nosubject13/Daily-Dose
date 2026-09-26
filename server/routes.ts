@@ -4,18 +4,9 @@ import { storage } from "./storage";
 import { setupAuth, isAuthenticated, registerAuthRoutes } from "./auth";
 import { insertDailyEntrySchema } from "@shared/schema";
 import { z } from "zod";
+import { parseJFT, type JFTContent } from "./jft";
 
 const jftCache: { date: string; content: JFTContent | null } = { date: "", content: null };
-
-interface JFTContent {
-  date: string;
-  title: string;
-  page: string;
-  quote: string;
-  source: string;
-  reading: string;
-  justForToday: string;
-}
 
 interface SPADContent {
   date: string;
@@ -109,61 +100,10 @@ async function fetchJFT(): Promise<JFTContent | null> {
   }
   
   try {
-    const response = await fetch('https://www.jftna.org/jft/');
-    const html = await response.text();
-    
-    const dateMatch = html.match(/<h2>([^<]+)<\/h2>/);
-    const titleMatch = html.match(/<h1>([^<]+)<\/h1>/);
-    const pageMatch = html.match(/>Page\s+(\d+)</);
-    const quoteMatch = html.match(/"<i>([^<]+)<\/i>"/);
-    const sourceMatch = html.match(/<td[^>]*align="center"[^>]*>\s*((?:Basic Text|IP|It Works|Living Clean|Guiding Principles)[^<]*)/i);
-    
-    const rows = html.match(/<td[^>]*align="left"[^>]*>([\s\S]*?)<\/td>/gi) || [];
-    const readingParagraphs: string[] = [];
-    let jftRaw = "";
-
-    for (const row of rows) {
-      // Skip the "Just for Today" row — capture it separately
-      if (/<b>Just for Today/i.test(row)) {
-        jftRaw = row;
-        continue;
-      }
-      // Skip the italic quote row — it starts with a quoted <i> block, not inline emphasis
-      if (/^\s*<td[^>]*>\s*"<i>/i.test(row)) continue;
-      // Skip the date/header row (contains <h2>)
-      if (/<h2>/i.test(row)) continue;
-
-      const text = row
-        .replace(/<br\s*\/?>/gi, '\n')
-        .replace(/<[^>]+>/g, '')
-        .replace(/&nbsp;/g, ' ')
-        .replace(/[ \t]+/g, ' ')
-        .split('\n')
-        .map((l: string) => l.trim())
-        .filter((l: string) => l.length > 0)
-        .join('\n\n')
-        .trim();
-
-      if (text.length > 50) {
-        readingParagraphs.push(text);
-      }
-    }
-
-    const jftMatch = jftRaw
-      ? jftRaw.match(/<b>Just for Today:\s*<\/b>([^<]+)/i)
-      : html.match(/<b>Just for Today:\s*<\/b>([^<]+)/i);
-
-    const reading = readingParagraphs.join('\n\n');
-    
-    const content: JFTContent = {
-      date: dateMatch?.[1]?.trim() || "",
-      title: titleMatch?.[1]?.trim() || "",
-      page: pageMatch?.[1] || "",
-      quote: quoteMatch?.[1]?.replace(/\.\.\./g, '...').replace(/\s+/g, ' ').trim() || "",
-      source: sourceMatch?.[1]?.trim() || "",
-      reading: reading,
-      justForToday: jftMatch?.[1]?.trim() || "",
-    };
+    const response = await fetch('https://jft.na.org/', { signal: AbortSignal.timeout(10000) });
+    if (!response.ok) throw new Error(`JFT source returned ${response.status}`);
+    const content = parseJFT(await response.text());
+    if (!content) throw new Error("JFT source returned an incomplete reading");
     
     jftCache.date = today;
     jftCache.content = content;

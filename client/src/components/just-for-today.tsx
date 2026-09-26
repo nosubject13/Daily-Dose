@@ -44,6 +44,9 @@ export function JustForToday() {
             <BookOpen className="w-6 h-6 opacity-50" />
           </div>
           <p>Unable to load today's meditation. Please try again later.</p>
+          <a href="https://jft.na.org/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
+            Read it on the NA website
+          </a>
         </CardContent>
       </Card>
     );
@@ -114,12 +117,12 @@ export function JustForToday() {
           <p className="text-xs text-muted-foreground">
             Content sourced from{" "}
             <a
-              href="https://www.jftna.org/jft/"
+              href="https://jft.na.org/"
               target="_blank"
               rel="noopener noreferrer"
               className="underline underline-offset-2 hover:text-foreground transition-colors"
             >
-              jftna.org
+              jft.na.org
             </a>
             . All rights reserved by NA World Services.
           </p>
