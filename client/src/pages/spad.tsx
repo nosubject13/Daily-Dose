@@ -6,6 +6,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { ArrowLeft } from "lucide-react";
 import { useLocation } from "wouter";
 import spadIcon from "@/assets/icons/spad-icon.png";
+import { isEarlierLocalDay } from "@/lib/reading-date";
 
 interface SPADContent {
   date: string;
@@ -21,7 +22,8 @@ export default function SPADPage() {
 
   const { data: spad, isLoading, error } = useQuery<SPADContent>({
     queryKey: ["/api/spad"],
-    staleTime: 1000 * 60 * 60 * 24,
+    staleTime: 5 * 60 * 1000,
+    refetchInterval: 5 * 60 * 1000,
   });
 
   return (
@@ -68,6 +70,12 @@ export default function SPADPage() {
               </CardHeader>
 
               <CardContent className="p-6 md:p-10 space-y-10">
+                {isEarlierLocalDay(spad.date) && (
+                  <p role="status" className="text-sm text-muted-foreground">
+                    NA has not posted the reading for your local date yet. Showing the latest available reading from {spad.date}.
+                    This page checks again automatically.
+                  </p>
+                )}
                 {spad.quote && (
                   <div className="relative rounded-2xl bg-muted/30 p-6">
                     <div className="absolute -left-2 top-2 text-6xl text-primary/20 font-serif leading-none">"</div>

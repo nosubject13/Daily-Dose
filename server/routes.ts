@@ -6,7 +6,7 @@ import { insertDailyEntrySchema } from "@shared/schema";
 import { z } from "zod";
 import { parseJFT, type JFTContent } from "./jft";
 
-const jftCache: { date: string; content: JFTContent | null } = { date: "", content: null };
+const jftCache: { fetchedAt: number; content: JFTContent | null } = { fetchedAt: 0, content: null };
 
 interface SPADContent {
   date: string;
@@ -93,9 +93,7 @@ async function fetchSPAD(): Promise<SPADContent | null> {
 }
 
 async function fetchJFT(): Promise<JFTContent | null> {
-  const today = new Date().toISOString().split('T')[0];
-  
-  if (jftCache.date === today && jftCache.content) {
+  if (jftCache.content && Date.now() - jftCache.fetchedAt < 5 * 60 * 1000) {
     return jftCache.content;
   }
   
@@ -105,7 +103,7 @@ async function fetchJFT(): Promise<JFTContent | null> {
     const content = parseJFT(await response.text());
     if (!content) throw new Error("JFT source returned an incomplete reading");
     
-    jftCache.date = today;
+    jftCache.fetchedAt = Date.now();
     jftCache.content = content;
     
     return content;

@@ -3,6 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { BookOpen, Sparkles } from "lucide-react";
 import jftIcon from "@/assets/icons/jft-icon.png";
+import { isEarlierLocalDay } from "@/lib/reading-date";
 
 interface JFTContent {
   date: string;
@@ -17,7 +18,8 @@ interface JFTContent {
 export function JustForToday() {
   const { data: jft, isLoading, isError } = useQuery<JFTContent>({
     queryKey: ["/api/jft"],
-    staleTime: 1000 * 60 * 60,
+    staleTime: 5 * 60 * 1000,
+    refetchInterval: 5 * 60 * 1000,
     retry: 2,
   });
 
@@ -73,6 +75,12 @@ export function JustForToday() {
         </div>
       </CardHeader>
       <CardContent className="space-y-8 p-6 md:p-8">
+        {isEarlierLocalDay(jft.date) && (
+          <p role="status" className="text-sm text-muted-foreground">
+            NA has not posted the reading for your local date yet. Showing the latest available reading from {jft.date}.
+            This page checks again automatically.
+          </p>
+        )}
         {jft.quote && (
           <div className="relative rounded-2xl bg-muted/30 p-6">
             <div className="absolute -left-2 top-2 text-5xl text-primary/20 font-serif leading-none">"</div>
