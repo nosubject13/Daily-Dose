@@ -5,87 +5,17 @@ import { setupAuth, isAuthenticated, registerAuthRoutes } from "./auth";
 import { insertDailyEntrySchema } from "@shared/schema";
 import { z } from "zod";
 import { parseJFT, type JFTContent } from "./jft";
+import { parseSPAD, type SPADContent } from "./spad";
 
 const jftCache: { fetchedAt: number; content: JFTContent | null } = { fetchedAt: 0, content: null };
 
-interface SPADContent {
-  date: string;
-  title: string;
-  quote: string;
-  source: string;
-  reading: string;
-  reflection: string;
-}
-
 async function fetchSPAD(): Promise<SPADContent | null> {
   try {
-    const response = await fetch('https://www.spadna.org/');
-    const html = await response.text();
-    
-    // SPAD structure extraction
-    const dateMatch = html.match(/<h2[^>]*>([^<]+)<\/h2>/i);
-    const titleMatch = html.match(/<h1[^>]*>([^<]+)<\/h1>/i);
-    
-    const quoteMatch = html.match(/<blockquote[^>]*>([\s\S]*?)<\/blockquote>/i);
-    const sourceMatch = html.match(/<cite[^>]*>([\s\S]*?)<\/cite>/i) || html.match(/<p class="source"[^>]*>([\s\S]*?)<\/p>/i);
-    
-    // Find the reading content
-    // Based on the web_fetch results, the reading is often between the quote/source and the separator (———)
-    const readingSeparator = '———';
-    const readingSeparatorIndex = html.indexOf(readingSeparator);
-    const justForTodayIndex = html.indexOf('Just for today:');
-    
-    let reading = "";
-    if (readingSeparatorIndex !== -1) {
-      // Content before the separator
-      const readingStart = sourceMatch ? html.indexOf(sourceMatch[0]) + sourceMatch[0].length : html.indexOf('</h1>') + 5;
-      reading = html.substring(readingStart, readingSeparatorIndex);
-    } else if (justForTodayIndex !== -1) {
-      const readingStart = sourceMatch ? html.indexOf(sourceMatch[0]) + sourceMatch[0].length : html.indexOf('</h1>') + 5;
-      reading = html.substring(readingStart, justForTodayIndex);
-    }
-
-    const jftMatch = html.match(/Just for today:([\s\S]*?)(?:<\/p>|<div>|———|$)/i) || 
-                   html.match(/———[\s\S]*?———[\s\S]*?([\s\S]*?)(?:<\/p>|<div>|$)/i) ||
-                   html.match(/Regardless of the circumstances[\s\S]*?today/i);
-
-    const clean = (text: string) => text
-      ?.replace(/<br\s*\/?>/gi, '\n')
-      .replace(/<[^>]+>/g, '')
-      .replace(/&nbsp;/g, ' ')
-      .replace(/[ \t]+/g, ' ')
-      .replace(/———/g, '')
-      .split('\n')
-      .map(line => line.trim())
-      .filter(line => line.length > 0)
-      .join('\n\n')
-      .trim() || "";
-
-    // If the regex didn't catch the full "Just for today" reflection, try a fallback for that specific line
-    let justForToday = clean(jftMatch?.[0] || "");
-    if (!justForToday.toLowerCase().includes("regardless of the circumstances") && html.includes("Regardless of the circumstances")) {
-      const fallbackMatch = html.match(/Regardless of the circumstances[\s\S]*?today/i);
-      if (fallbackMatch) {
-        justForToday = clean(fallbackMatch[0]);
-      }
-    }
-
-    // Remove copyright information if it accidentally got captured
-    const removeCopyright = (text: string) => text
-      .replace(/Copyright\s*\(c\)[\s\S]*?Rights\s*Reserved/gi, '')
-      .replace(/Copyright\s*©[\s\S]*?Rights\s*Reserved/gi, '')
-      .replace(/\[Copyright[\s\S]*?\]\(https:\/\/www\.na\.org\/\)/gi, '')
-      .replace(/—+\s*—+/g, '') // Remove long horizontal separators
-      .trim();
-
-    return {
-      date: dateMatch?.[1]?.trim() || "",
-      title: titleMatch?.[1]?.trim() || "",
-      quote: clean(quoteMatch?.[1] || ""),
-      source: clean(sourceMatch?.[1] || ""),
-      reading: removeCopyright(clean(reading)),
-      reflection: removeCopyright(justForToday),
-    };
+    const response = await fetch('https://spad.na.org/', { signal: AbortSignal.timeout(10000) });
+    if (!response.ok) throw new Error(`SPAD source returned ${response.status}`);
+    const content = parseSPAD(await response.text());
+    if (!content) throw new Error("SPAD source returned an incomplete reading");
+    return content;
   } catch (error) {
     console.error("Error fetching SPAD:", error);
     return null;
